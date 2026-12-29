@@ -21,6 +21,7 @@
 var NAV=[["./#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda","agenda.html"],["./#artikel","📰 Artikel",""],
 ["quran.html","📖 Quran","quran.html"],["sholat.html?v=20261226c","🧎 Sholat","sholat.html"],["kiblat.html","🧭 Kiblat","kiblat.html"],["masjid.html","🕌 Masjid","masjid.html"],
 ["makkah-madinah.html","🕋 Makkah & Madinah","makkah-madinah.html"],["doa.html","🤲 Doa","doa.html"],
+["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 Asmaul Husna","asmaul-husna.html"],
 ["https://farizgenz.github.io/farizgenz/","🏠 farizgenz",""]];
 var BAWAH=[["quran.html","quran","📖","Quran"],
 ["sholat.html?v=20261226c","sholat","🧎","Sholat"],
@@ -104,7 +105,7 @@ siap(function(){
     "#menuApung.buka .ma-items{visibility:visible;pointer-events:auto}"+
     "#menuApung a,#menuApung .ma-items button{width:56px;height:56px;border-radius:50%;border:1.5px solid #e8c96a;background:rgba(255,253,245,.97);box-shadow:0 10px 24px rgba(138,101,8,.30);color:#8a6508;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.52rem;font-weight:800;line-height:1;cursor:pointer;padding:0;font-family:inherit;opacity:0;transform:translateY(14px) scale(.75);transition:opacity .22s ease,transform .22s ease}"+
     "#menuApung.buka a,#menuApung.buka .ma-items button{opacity:1;transform:none}"+
-    "#menuApung.buka .ma-items>*:nth-child(4){transition-delay:0s}#menuApung.buka .ma-items>*:nth-child(3){transition-delay:.04s}#menuApung.buka .ma-items>*:nth-child(2){transition-delay:.08s}#menuApung.buka .ma-items>*:nth-child(1){transition-delay:.12s}"+
+    "#menuApung.buka .ma-items>*:nth-child(6){transition-delay:0s}#menuApung.buka .ma-items>*:nth-child(5){transition-delay:.04s}#menuApung.buka .ma-items>*:nth-child(4){transition-delay:.08s}#menuApung.buka .ma-items>*:nth-child(3){transition-delay:.12s}#menuApung.buka .ma-items>*:nth-child(2){transition-delay:.16s}#menuApung.buka .ma-items>*:nth-child(1){transition-delay:.2s}"+
     "#btnApung{width:58px;height:58px;border-radius:50%;border:1.5px solid #e8c96a;background:linear-gradient(145deg,#1e7a46,#14532d);box-shadow:0 12px 26px rgba(20,83,45,.42);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.52rem;font-weight:800;line-height:1;cursor:pointer;padding:0;font-family:inherit}"+
     "#btnApung .ma-ikon{transition:transform .25s ease}"+
     "#menuApung.buka #btnApung .ma-ikon{transform:rotate(45deg)}"+
@@ -203,10 +204,11 @@ siap(function(){
      klik mengembang Kiblat, Masjid, Makkah, Doa; klik lagi menutup. */
   if(!document.getElementById("menuApung")){
     var apung=document.createElement("nav");apung.id="menuApung";apung.setAttribute("aria-label","Menu cepat Religizz");
-    var APUNG=[["kiblat","🧭","Kiblat","kiblat.html"],["masjid","🕌","Masjid","masjid.html"],
+    var APUNG=[["tasbih","📿","Tasbih","tasbih.html"],["asma","🌟","Asmaul Husna","asmaul-husna.html"],
+      ["kiblat","🧭","Kiblat","kiblat.html"],["masjid","🕌","Masjid","masjid.html"],
       ["makkah","🕋","Makkah","makkah-madinah.html"],["doa","🤲","Doa","doa.html"]];
     apung.innerHTML='<div class="ma-items">'+APUNG.map(function(n){
-      var aktif=(n[0]==="kiblat"&&path.indexOf("kiblat.html")>-1)||(n[0]==="masjid"&&path.indexOf("masjid.html")>-1)||(n[0]==="makkah"&&path.indexOf("makkah-madinah.html")>-1)||(n[0]==="doa"&&(path.indexOf("doa.html")>-1||path.indexOf("doa-detail.html")>-1));
+      var aktif=(n[0]==="tasbih"&&path.indexOf("tasbih.html")>-1)||(n[0]==="asma"&&path.indexOf("asmaul-husna.html")>-1)||(n[0]==="kiblat"&&path.indexOf("kiblat.html")>-1)||(n[0]==="masjid"&&path.indexOf("masjid.html")>-1)||(n[0]==="makkah"&&path.indexOf("makkah-madinah.html")>-1)||(n[0]==="doa"&&(path.indexOf("doa.html")>-1||path.indexOf("doa-detail.html")>-1));
       var isi='<span class="ma-ikon">'+n[1]+"</span>"+n[2];
       return '<a href="'+n[3]+'" data-apung="'+n[0]+'"'+(aktif?' class="aktif"':"")+" aria-label=\""+n[2]+"\">"+isi+"</a>";
     }).join("")+'</div><button type="button" id="btnApung" aria-expanded="false" aria-label="Buka menu cepat"><span class="ma-ikon">➕</span>Menu</button>';

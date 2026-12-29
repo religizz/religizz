@@ -46,7 +46,7 @@ h1{color:#8a6508;margin:6px 0}
 .chip-radius.aktif,.chip-jenis.aktif,.chip-urut.aktif{background:linear-gradient(135deg,#d4a017,#1e7a46);color:#fff;border-color:#1e7a46}
 html[data-tema="gelap"] .chip-radius,html[data-tema="gelap"] .chip-jenis,html[data-tema="gelap"] .chip-urut{background:#262115;color:#e8c96a}
 html[data-tema="gelap"] .chip-radius.aktif,html[data-tema="gelap"] .chip-jenis.aktif,html[data-tema="gelap"] .chip-urut.aktif{color:#fff}
-#ringkasFilter{font-weight:700;color:#8a6508;font-size:.92rem}
+#ringkasFilter{font-weight:700;color:#8a6508;font-size:.92rem} .baris-aksi-masjid{display:flex;flex-wrap:nowrap;gap:8px}.baris-aksi-masjid>*{flex:1;min-width:0;white-space:nowrap;text-align:center;text-decoration:none;padding-left:6px;padding-right:6px}@media(max-width:760px){.baris-aksi-masjid>*{font-size:.86rem}}
 #panelFilter{margin-top:14px;border:1.5px solid #ecd28a;border-radius:16px;padding:14px 16px;background:rgba(255,253,245,.85)}
 #panelFilter .filter-judul{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:900;color:#8a6508;margin-bottom:4px}
 #btnTutupFilter{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid #d4a017;background:#fff;color:#8a6508;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
@@ -129,12 +129,16 @@ html.wv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 <p class="note" style="margin:14px 0 8px">Atau cari di kota/negara mana pun di dunia:</p>
 <div class="baris">
 <div class="clearx-wrap" id="bungkusKota"><input id="cariKota" placeholder="🔍 Kota/negara… mis. Makkah, Kuala Lumpur, London, New York"><button type="button" class="clearx-btn" id="hapusKota" aria-label="Hapus pencarian">✕</button></div>
-<button id="btnCariKota" type="button" class="btn btn-garis">Cari</button>
 </div>
-<div class="baris" style="margin-top:14px">
+<!-- Cari + Filter + Tambah Masjid SATU baris (Fariz 2026-12-29).
+     Link Google Form Tambah Masjid: isi data-link-form di bawah, atau
+     simpan di Firebase religizzSite/settings/linkFormMasjid (admin). -->
+<div class="baris baris-aksi-masjid" style="margin-top:12px">
+<button id="btnCariKota" type="button" class="btn btn-garis">🔍 Cari</button>
 <button id="btnFilter" type="button" class="btn btn-garis" aria-expanded="false" aria-controls="panelFilter">🔎 Filter</button>
-<span id="ringkasFilter"></span>
+<a id="btnTambahMasjid" class="btn btn-garis" href="#" data-link-form="" target="_blank" rel="noopener">➕ Tambah Masjid</a>
 </div>
+<p style="margin:8px 0 0"><span id="ringkasFilter"></span></p>
 <div id="panelFilter" hidden>
 <div class="filter-judul"><span>🔎 Filter</span><button id="btnTutupFilter" type="button" aria-label="Tutup filter">✕</button></div>
 <p class="filter-label">📏 Radius</p>
@@ -655,8 +659,24 @@ else pakaiLokasiSaya();
 </script>
 <!-- /menuBawahReligizz -->
 <!-- headerSeragam --><!-- masjidSuperLengkap --><!-- masjidSedunia --><!-- filterLengkap -->
-<script src="ikon.js?v=20261228audit1"></script>
+<script src="ikon.js?v=20261229fitur1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
-<script src="font-arab.js?v=20261228c"></script>
-<script src="header-bersama.js?v=20261228kiblat1"></script>
+<script src="font-arab.js?v=20261229fitur1"></script>
+<script src="header-bersama.js?v=20261229fitur1"></script>
+<script>
+/* Tambah Masjid -> Google Form. Link dari data-link-form tombol, atau
+   Firebase religizzSite/settings/linkFormMasjid bila admin mengisinya.
+   Belum ada link: tombol tetap ada, ketuk = pesan jujur (Fariz 2026-12-29). */
+(function(){
+  var btn=document.getElementById("btnTambahMasjid");if(!btn)return;
+  function pasang(url){if(url&&/^https:\/\//.test(url)){btn.href=url;btn.dataset.linkForm=url;}}
+  pasang(btn.dataset.linkForm);
+  fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religizzSite/settings/linkFormMasjid.json")
+    .then(function(r){return r.json();}).then(pasang).catch(function(){});
+  btn.addEventListener("click",function(e){
+    if(!btn.dataset.linkForm){e.preventDefault();
+      alert("Form Tambah Masjid belum dipasang. Kirim link Google Form-nya, nanti langsung dipasang di tombol ini.");}
+  });
+})();
+</script>
 </body></html>

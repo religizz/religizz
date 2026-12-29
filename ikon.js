@@ -110,7 +110,9 @@ standing:'<circle cx="12" cy="4.6" r="2.1"/><path d="M12 8v6M8.5 10.5 12 9.3l3.5
 kneeling:'<circle cx="5.9" cy="15.8" r="2" fill="currentColor" stroke="none"/><path d="M7.8 14.6C10.4 11.4 12.9 9.4 15.6 8.2c1.6-.6 3.2.6 3.3 2.3l.1 3.2-1.9 5.9h3.7"/><path d="M9.8 12.7l.7 5-3.8 1.9"/><path d="M2.8 21.2h18.4"/>',
 menu:'<path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>',
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="0.8" fill="currentColor"/>',
-plus:'<path d="M12 5v14M5 12h14"/>'
+plus:'<path d="M12 5v14M5 12h14"/>',
+beads:'<circle cx="12" cy="4.6" r="2.1"/><circle cx="17.2" cy="7.4" r="2.1"/><circle cx="19" cy="12.6" r="2.1"/><circle cx="16.4" cy="17.4" r="2.1"/><circle cx="12" cy="19.4" r="2.1"/><circle cx="7.6" cy="17.4" r="2.1"/><circle cx="5" cy="12.6" r="2.1"/><circle cx="6.8" cy="7.4" r="2.1"/><path d="M12 19.4v2.2"/>',
+filter:'<path d="M4 5h16l-6.2 7.2V19l-3.6-2v-4.8Z"/>'
 };
 function svg(nama,kelas){
   var isi=P[nama]||P.sparkles;
@@ -135,7 +137,7 @@ var MAP={
 "❤️":"heart","❤":"heart","✨":"sparkles","🎉":"sparkles","🌍":"globe","🌿":"leaf","🔥":"flame","🛣️":"road","🛍️":"bag","🛍":"bag",
 "🤧":"wind","🥱":"moon","💭":"message","💬":"whatsapp","💍":"ring","🐄":"leaf","⚰️":"moon","✂️":"scissors","✂":"scissors","🔤":"type",
 "🔄":"refresh","📺":"tv","🏛️":"landmark","🏛":"landmark","🖼️":"image","🖼":"image","📧":"mail","😔":"frown","→":"arrowR",
-"←":"arrowL","⌄":"chevron","⎋":"logout","↕️":"refresh","＋":"plus","➕":"plus","ℹ️":"info","📥":"download"
+"←":"arrowL","⌄":"chevron","⎋":"logout","↕️":"refresh","＋":"plus","➕":"plus","ℹ️":"info","📥":"download","📿":"beads","🌟":"sparkles"
 };
 var KUNCI=Object.keys(MAP).sort(function(a,b){return b.length-a.length;});
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
@@ -185,6 +187,16 @@ function prosesAkar(akar){
   while((n=jalan.nextNode()))daftar.push(n);
   daftar.forEach(prosesTeks);
 }
+function pasangGradasi(){
+  if(document.getElementById("rgGrad4dSvg")||!document.body)return;
+  var d=document.createElement("div");d.id="rgGrad4dSvg";d.setAttribute("aria-hidden","true");
+  d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";
+  d.innerHTML='<svg width="0" height="0"><defs><linearGradient id="rgGrad4d" x1="0" y1="0" x2="1" y2="1">'
+    +'<stop offset="0" stop-color="#2ea35f"/><stop offset=".48" stop-color="#14532d"/>'
+    +'<stop offset=".78" stop-color="#b8860b"/><stop offset="1" stop-color="#e8c96a"/>'
+    +'</linearGradient></defs></svg>';
+  document.body.appendChild(d);
+}
 function pasangCss(){
   if(document.getElementById("ikonReligizzCss"))return;
   var st=document.createElement("style");st.id="ikonReligizzCss";
@@ -205,7 +217,28 @@ function pasangCss(){
   "#menuBawah a .rg-emerald{stroke:currentColor}"+
   "#menuBawah a.aktif .rg-ikon{color:#fff}"+
   "button .rg-ikon,a .rg-ikon{pointer-events:none}"+
-  "@media(max-width:760px){header .hdr-aksi button .rg-ikon{width:19px;height:19px}}";
+  "@media(max-width:760px){header .hdr-aksi button .rg-ikon{width:19px;height:19px}}"+
+  /* Ikon menu 4D HD modern (Fariz 2026-12-29): gradasi emerald-emas, */
+  /* bayangan berlapis, kilau kaca, terangkat saat disentuh. */
+  ".rg-ikon{filter:drop-shadow(0 1px 1px rgba(20,83,45,.35)) drop-shadow(0 3px 5px rgba(138,101,8,.28))}"+
+  "header .hdr-aksi button,header nav a,#panelMenuDesktop a,#menuBawah a,#menuApung a,#btnApung{transform-style:preserve-3d}"+
+  "header .hdr-aksi button{background:linear-gradient(145deg,#ffffff 0%,#fff6da 45%,#f3df9e 100%)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 6px rgba(138,101,8,.28),0 6px 14px rgba(138,101,8,.32)!important;transition:transform .18s ease,box-shadow .18s ease}"+
+  "header .hdr-aksi button:active{transform:translateY(2px) scale(.96);box-shadow:inset 0 2px 6px rgba(138,101,8,.4),0 2px 6px rgba(138,101,8,.3)!important}"+
+  "header .hdr-aksi button .rg-ikon{stroke:url(#rgGrad4d);stroke-width:2.05}"+
+  "#panelMenuDesktop a .rg-ikon,header nav a .rg-ikon{stroke:url(#rgGrad4d);stroke-width:2.05;width:20px;height:20px}"+
+  "#panelMenuDesktop a{transition:transform .16s ease,background .16s ease}"+
+  "#panelMenuDesktop a:hover{transform:translateX(4px)}"+
+  "#panelMenuDesktop a.aktif .rg-ikon,#menuBawah a.aktif .rg-ikon,#menuApung a.aktif .rg-ikon{stroke:#fff}"+
+  "#menuBawah a .mb-ikon{background:linear-gradient(145deg,#ffffff,#ffeec0);border:1px solid rgba(212,160,23,.55);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 5px rgba(138,101,8,.25),0 5px 12px rgba(138,101,8,.30)}"+
+  "#menuBawah a .rg-ikon{stroke:url(#rgGrad4d);stroke-width:2.05}"+
+  "#menuBawah a.aktif .mb-ikon{background:linear-gradient(145deg,#2ea35f,#14532d);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(20,83,45,.45)}"+
+  "#menuApung a .rg-ikon{stroke:url(#rgGrad4d);stroke-width:2.05;width:24px;height:24px}"+
+  "#menuApung a{background:linear-gradient(145deg,#ffffff 0%,#fff6da 50%,#f0d98c 100%)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -4px 8px rgba(138,101,8,.30),0 12px 24px rgba(138,101,8,.38)!important}"+
+  "#btnApung{background:linear-gradient(145deg,#2ea35f 0%,#1e7a46 45%,#0b3d24 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -5px 10px rgba(0,0,0,.35),0 14px 28px rgba(20,83,45,.5)!important}"+
+  "#btnApung .rg-ikon{stroke:#fff;stroke-width:2.2}"+
+  "html[data-tema=\"gelap\"] header .hdr-aksi button{background:linear-gradient(145deg,#3a2f14,#241c08)!important}"+
+  "html[data-tema=\"gelap\"] #menuBawah a .mb-ikon{background:linear-gradient(145deg,#3a2f14,#241c08)}"+
+  "html[data-tema=\"gelap\"] #menuApung a{background:linear-gradient(145deg,#3a2f14,#241c08)!important}";
   document.head.appendChild(st);
 }
 var antre=[],jadwal=false;
@@ -218,7 +251,7 @@ function antreProses(node){
   });
 }
 function mulai(){
-  pasangCss();
+  pasangCss();pasangGradasi();
   prosesAkar(document.body);
   var obs=new MutationObserver(function(muts){
     muts.forEach(function(mu){

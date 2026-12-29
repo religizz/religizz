@@ -8,7 +8,7 @@
 (function(){
 "use strict";
 var path=location.pathname;
-if(!/(doa|doa-detail|quran|surat)\.html/.test(path))return;
+if(!/(doa|doa-detail|quran|surat|asmaul-husna)\.html/.test(path))return;
 function aktif(){try{return localStorage.getItem("religizzArabSaja")==="1";}catch(e){return false;}}
 function itemSemua(){return document.querySelectorAll(".ayat,.doa-item");}
 function sinkronMata(el){
@@ -32,10 +32,15 @@ function siap(fn){if(document.readyState==="loading")document.addEventListener("
 siap(function(){
   var st=document.createElement("style");st.id="latinBersamaCss";
   st.textContent=
-  "#btnLatinGlobal{padding:8px 16px;border-radius:999px;border:1.5px solid #e8c96a;background:#fff;color:#8a6508;font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}"+
+  "#btnLatinGlobal,#btnTajwidGlobal{flex:none;white-space:nowrap;padding:8px 16px;border-radius:999px;border:1.5px solid #e8c96a;background:#fff;color:#8a6508;font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}"+
   "#btnLatinGlobal.aktif{background:linear-gradient(135deg,#1e7a46,#14532d);border-color:#14532d;color:#fff}"+
   "html[data-tema='gelap'] #btnLatinGlobal{background:#262115;color:#e8c96a;border-color:#8a6508}"+
-  "html[data-tema='gelap'] #btnLatinGlobal.aktif{background:linear-gradient(135deg,#1e7a46,#14532d);color:#fff}";
+  "html[data-tema='gelap'] #btnLatinGlobal.aktif{background:linear-gradient(135deg,#1e7a46,#14532d);color:#fff}"+
+  "#btnTajwidGlobal{border-radius:999px;border:1.5px solid #e8c96a;background:#fff;color:#8a6508;font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}"+
+  "#btnTajwidGlobal.aktif{background:linear-gradient(135deg,#9333ea,#6d28d9);border-color:#6d28d9;color:#fff}"+
+  "html[data-tema='gelap'] #btnTajwidGlobal{background:#262115;color:#e8c96a;border-color:#8a6508}"+
+  "html.tanpa-warna-tajwid .arab span{color:inherit!important}"+
+  "#pilihFontArab select{flex:none}";
   document.head.appendChild(st);
   var btn=document.createElement("button");
   btn.type="button";btn.id="btnLatinGlobal";
@@ -53,6 +58,28 @@ siap(function(){
   label();
   var box=document.getElementById("pilihFontArab");
   if(box)box.appendChild(btn);
+  /* Tombol Tajwid terpisah dari Latin (Fariz 2026-12-29): menghilangkan/
+     menampilkan WARNA tajwid saja, teks Arab tetap. Satu baris dengan
+     Huruf Arab + Latin di kotak yang sama. */
+  if(/(quran|surat)\.html/.test(path)){
+    function tajwidPolos(){try{return localStorage.getItem("religizzTajwidPolos")==="1";}catch(e){return false;}}
+    var btnT=document.createElement("button");
+    btnT.type="button";btnT.id="btnTajwidGlobal";
+    btnT.title="Hilangkan / tampilkan warna tajwid";
+    function labelT(){
+      var polos=tajwidPolos();
+      document.documentElement.classList.toggle("tanpa-warna-tajwid",polos);
+      btnT.classList.toggle("aktif",polos);
+      btnT.setAttribute("aria-pressed",polos?"true":"false");
+      btnT.innerHTML="🎨 Tajwid: "+(polos?"Polos":"Warna");
+    }
+    btnT.onclick=function(){
+      try{localStorage.setItem("religizzTajwidPolos",tajwidPolos()?"0":"1");}catch(e){}
+      labelT();
+    };
+    labelT();
+    if(box)box.appendChild(btnT);else btn.insertAdjacentElement("afterend",btnT);
+  }
   else{
     var h1=document.querySelector("main h1")||document.querySelector("h1");
     if(h1)h1.insertAdjacentElement("afterend",btn);else document.body.appendChild(btn);

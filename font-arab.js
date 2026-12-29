@@ -20,7 +20,7 @@ st.textContent="@font-face{font-family:'ReligizzKemenag';src:url(data:font/woff2
 +"html[data-font-arab='kemenag'] .arab,html[data-font-arab='kemenag'] .surah-arab{font-family:'ReligizzKemenag','Traditional Arabic',serif!important}"
 +"html[data-font-arab='utsmani'] .arab,html[data-font-arab='utsmani'] .surah-arab{font-family:'ReligizzUtsmani','Traditional Arabic',serif!important}"
 +"html[data-font-arab='indopak'] .arab,html[data-font-arab='indopak'] .surah-arab{font-family:'ReligizzIndoPak','Traditional Arabic',serif!important;line-height:2.35}"
-+"#pilihFontArab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;padding:10px 12px;border:1.5px solid #e8c96a;border-radius:16px;background:rgba(255,253,245,.95)}"
++"#pilihFontArab{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px 0;padding:10px 12px;border:1.5px solid #e8c96a;border-radius:16px;background:rgba(255,253,245,.95)}"
 +"#pilihFontArab b{color:#8a6508;font-size:.9rem}"
 +"#pilihFontArab select{padding:8px 36px 8px 14px;border:1.5px solid #e8c96a;border-radius:999px;background:#fff;color:#8a6508;font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem}"
 +"html[data-tema='gelap'] #pilihFontArab{background:rgba(24,21,14,.95);border-color:#8a6508}"
@@ -30,7 +30,7 @@ function siap(fn){if(document.readyState==="loading")document.addEventListener("
 siap(function(){
   terapkan(ambil());
   var path=location.pathname;
-  var adaPilihan=/(quran|surat|doa|doa-detail|sholat)\.html/.test(path);
+  var adaPilihan=/(quran|surat|doa|doa-detail|sholat|asmaul-husna)\.html/.test(path);
   if(!adaPilihan||document.getElementById("pilihFontArab"))return;
   var h1=document.querySelector("main h1")||document.querySelector("h1");
   if(!h1)return;
