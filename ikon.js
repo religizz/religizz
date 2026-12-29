@@ -27,7 +27,20 @@ book:'<path d="M12 6.2C10.2 4.8 8 4.2 5 4.2v14c3 0 5.2.6 7 2 1.8-1.4 4-2 7-2v-14
 books:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5"/>',
 mosque:'<path d="M12 2.8c.7 2.4 4.3 3.6 4.3 6.7H7.7c0-3.1 3.6-4.3 4.3-6.7Z"/><path d="M5.5 20.5v-8h13v8"/><path d="M3.5 20.5h17"/><path d="M10 20.5v-3.8a2 2 0 0 1 4 0v3.8"/><path d="M3.2 20.5V10M20.8 20.5V10"/><path d="M2.2 10h2M19.8 10h2M3.2 10c0-1.4.9-2 0-3.4M20.8 10c0-1.4-.9-2 0-3.4"/>',
 kaaba:'<path d="m12 3 8 4v10l-8 4-8-4V7Z"/><path d="m4 7 8 4 8-4"/><path d="M12 11v10"/><path d="m4 10.4 8 4 8-4"/>',
-hands:'<path d="M11 21v-8.4c0-.9-1.3-1.1-1.7-.3l-1.6 3.4C6.5 14.4 5.1 13.6 4 14c-.7.2-1 1-.7 1.7C4.4 18.6 6.9 21 11 21Z"/><path d="M13 21v-8.4c0-.9 1.3-1.1 1.7-.3l1.6 3.4c1.2-1.3 2.6-2.1 3.7-1.7.7.2 1 1 .7 1.7C19.6 18.6 17.1 21 13 21Z"/><path d="M12 3.2v2.4"/>',
+hands:(function(){var t='<g stroke="#a85f36" stroke-width=".8" stroke-linejoin="round">'
++'<path d="M10.2 36V19.5q0-4.6 2.9-4.6t2.9 4.6V36Z" fill="url(#rg3Skin)"/>'
++'<path d="M16.6 36V14.8q0-4.9 3-4.9t3 4.9V36Z" fill="url(#rg3Skin)"/>'
++'<path d="M23 36V12.6q0-5 3-5t3 5V36Z" fill="url(#rg3Skin)"/>'
++'<path d="M29.4 36V15.4q0-4.8 2.9-4.8t2.9 4.8V36Z" fill="url(#rg3Skin)"/>'
++'<path d="M9.4 33.5q-.4 13 4.6 19.2 2.8 3.4 7.6 3.4h6.2q6.6 0 7.2-7.4l.6-15.2q-6.8-2.2-13.1-2.2t-13.1 2.2Z" fill="url(#rg3Skin)"/>'
++'<path d="M34.6 40.5q6.2-1.6 7-7.2.6-4.4-2.4-5.4-3.4-1.1-5.6 3.2-1.8 3.6-1.2 8Z" fill="url(#rg3Skin)"/></g>'
++'<g fill="#ffe3cf" opacity=".9"><ellipse cx="13.1" cy="18.6" rx="1.7" ry="2.5"/><ellipse cx="19.6" cy="13.9" rx="1.8" ry="2.7"/><ellipse cx="26" cy="11.7" rx="1.8" ry="2.7"/><ellipse cx="32.3" cy="14.5" rx="1.7" ry="2.6"/></g>'
++'<g fill="none" stroke="#b96f43" stroke-width="1" stroke-linecap="round" opacity=".55">'
++'<path d="M13 40q4.5 3.4 10 3.2M14.5 46q4 2.6 8.6 2.2M18 34.5q.6 5-.6 9.5"/></g>'
++'<ellipse cx="17" cy="43" rx="4.6" ry="7.5" fill="#fff" opacity=".30" transform="rotate(-12 17 43)"/>'
++'<path d="M8.6 53.5h27.6v6.4q0 2.6-2.6 2.6H11.2q-2.6 0-2.6-2.6Z" fill="url(#rg3Green)"/>'
++'<path d="M8.6 53.5h27.6v2.6H8.6Z" fill="url(#rg3Gold)"/>';
+var u='<g transform="translate(1 4) scale(.85)">'+t+'</g>';return u+'<g transform="translate(64 0) scale(-1 1)">'+u+'</g>';})(),
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/>',
 alarm:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.7l2.6 1.6M5.5 3.5 3 6M18.5 3.5 21 6"/>',
 calendar:'<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -122,6 +135,23 @@ filter:'<path d="M4 5h16l-6.2 7.2V19l-3.6-2v-4.8Z"/>'
 var P3D={
 kaaba:'<polygon points="32,8 54,18 32,28 10,18" fill="url(#rg3Dark)"/><polygon points="10,18 32,28 32,54 10,44" fill="#1c1c22"/><polygon points="54,18 32,28 32,54 54,44" fill="#33333d"/><polygon points="10,23 32,33 32,39 10,29" fill="url(#rg3Gold)"/><polygon points="54,23 32,33 32,39 54,29" fill="#c9971c"/><polygon points="40,36 47,33 47,47 40,50" fill="url(#rg3Gold)"/><polygon points="14,20 30,27 30,29 14,22" fill="#ffffff" opacity=".22"/><circle cx="50" cy="13" r="10" fill="url(#rg3Cream)" stroke="url(#rg3Gold)" stroke-width="3"/><path d="M50 7v6l4.5 3" fill="none" stroke="#8a6508" stroke-width="2.4" stroke-linecap="round"/>',
 hands:'<g fill="url(#rg3Skin)"><rect x="13" y="14" width="5.4" height="20" rx="2.7"/><rect x="19.4" y="9" width="5.4" height="25" rx="2.7"/><rect x="25.8" y="12" width="5.4" height="22" rx="2.7"/><path d="M12 32c0-3 2-5 5-5h13c2.5 0 4 2 3.4 4.4L30 48c-.8 4-3.6 6-8 6h-3c-4 0-7-3-7-7Z"/><path d="M12 38c-3.4-1-5.6-4-5-7.4.4-2.4 3.4-3.2 5.4-1.4l3.6 3.4Z"/></g><g fill="url(#rg3Skin)" opacity=".96"><rect x="45.6" y="14" width="5.4" height="20" rx="2.7"/><rect x="39.2" y="9" width="5.4" height="25" rx="2.7"/><rect x="32.8" y="12" width="5.4" height="22" rx="2.7"/><path d="M52 32c0-3-2-5-5-5H34c-2.5 0-4 2-3.4 4.4L34 48c.8 4 3.6 6 8 6h3c4 0 7-3 7-7Z"/><path d="M52 38c3.4-1 5.6-4 5-7.4-.4-2.4-3.4-3.2-5.4-1.4l-3.6 3.4Z"/></g><ellipse cx="24" cy="40" rx="6" ry="9" fill="#ffffff" opacity=".28"/><ellipse cx="41" cy="40" rx="6" ry="9" fill="#ffffff" opacity=".22"/>',
+kneeling:'<polygon points="3,49 61,49 56.5,59.5 7.5,59.5" fill="url(#rg3Green)"/>'
++'<polygon points="7,51.2 57,51.2 54,57.6 10,57.6" fill="none" stroke="url(#rg3Gold)" stroke-width="1.6"/>'
++'<path d="M14 56.8q4-4.6 8 0M26 56.8q4-4.6 8 0M38 56.8q4-4.6 8 0" fill="none" stroke="#e8c96a" stroke-width="1.3" opacity=".8"/>'
++'<path d="M40 49.5h13.5q4 0 3.6-3.4-.3-2.8-3.4-3l-9.7-.6Z" fill="url(#rg3Cream)" stroke="#c9b98a" stroke-width=".8"/>'
++'<ellipse cx="56.5" cy="47.5" rx="3.4" ry="2.4" fill="url(#rg3Skin)" transform="rotate(-24 56.5 47.5)"/>'
++'<path d="M47.5 30.5q4.6 3.4 4.2 10.4-.3 6.4-5 8.6H38q-3.4 0-3.2-3.6.2-4.4 4.4-7.4l5-4.6q1.6-1.8 3.3-3.4Z" fill="url(#rg3Green)"/>'
++'<path d="M48 29.5Q38 19.5 27.5 21.5q-7.6 1.4-8.8 8.6-.9 5.4 3.6 8.2 5.4 3.4 13.4 4.4l9 .8q5.4.4 6.2-5 .7-4.6-2.9-9Z" fill="url(#rg3Cream)" stroke="#c9b98a" stroke-width=".8"/>'
++'<path d="M27.5 23.5Q36 21 44 27.5M24 33q6 4.6 13 5.4" fill="none" stroke="#d8c690" stroke-width="1.4" opacity=".8"/>'
++'<path d="M25 30.5q-4.4 6.4-3.6 13.4.4 3.8 4 4.6l6.4 1.2q3 .6 3.8-2 .7-2.4-1.8-3.8l-5-2.8q-.4-4.6 1.6-8.4Z" fill="url(#rg3Cream)" stroke="#c9b98a" stroke-width=".8"/>'
++'<ellipse cx="33.5" cy="48.6" rx="5" ry="2.5" fill="url(#rg3Skin)"/>'
++'<path d="M30.5 47.4q3-1 6 0M31 49.6q2.6.8 5.2 0" fill="none" stroke="#b96f43" stroke-width=".8" opacity=".6"/>'
++'<circle cx="15.5" cy="40.5" r="7.6" fill="url(#rg3Skin)"/>'
++'<path d="M8.6 37.5q1-7.4 8.2-8.4 6.4-.9 9 4.6-4.4-1.6-8.8-1.2-4.8.4-8.4 5Z" fill="url(#rg3Dark)"/>'
++'<path d="M10.5 33.5q5.4-3 11.4-1.4" fill="none" stroke="url(#rg3Gold)" stroke-width="1.5"/>'
++'<ellipse cx="12.5" cy="44.5" rx="2.6" ry="1.7" fill="#e8a37c" opacity=".8"/>'
++'<path d="M9 47.8q3.4 2.4 7.6 2" fill="none" stroke="#a85f36" stroke-width="1" opacity=".55"/>'
++'<ellipse cx="34" cy="27" rx="8" ry="3.6" fill="#fff" opacity=".45" transform="rotate(18 34 27)"/>',
 sparkles:'<mask id="rg3MaskBulan"><rect width="64" height="64" fill="#fff"/><circle cx="43" cy="24" r="21" fill="#000"/></mask><circle cx="30" cy="32" r="25" fill="url(#rg3Gold)" mask="url(#rg3MaskBulan)"/><path d="M36 46c-6.5-4.6-10-8.2-10-12.2 0-3.2 2.4-5.3 5.2-5.3 2 0 3.8 1.1 4.8 2.8 1-1.7 2.8-2.8 4.8-2.8 2.8 0 5.2 2.1 5.2 5.3 0 4-3.5 7.6-10 12.2Z" fill="url(#rg3Red)"/><ellipse cx="31" cy="31" rx="3" ry="2" fill="#fff" opacity=".55" transform="rotate(-25 31 31)"/>',
 beads:'<polygon points="14,34 32,28 50,34 50,52 32,46 14,52" fill="url(#rg3Green)"/><polygon points="17,36 32,31 47,36 47,49 32,44 17,49" fill="url(#rg3Cream)"/><path d="M32 31v13" stroke="#d8c690" stroke-width="2"/><g fill="url(#rg3Gold)" stroke="#8a6508" stroke-width=".7"><circle cx="32" cy="12" r="3.4"/><circle cx="40" cy="15" r="3.4"/><circle cx="45" cy="21" r="3.4"/><circle cx="45" cy="29" r="3.4"/><circle cx="40" cy="34" r="3.4"/><circle cx="32" cy="36" r="3.4"/><circle cx="24" cy="34" r="3.4"/><circle cx="19" cy="29" r="3.4"/><circle cx="19" cy="21" r="3.4"/><circle cx="24" cy="15" r="3.4"/></g><path d="M32 39v6M28.5 52l3.5-7 3.5 7" fill="none" stroke="url(#rg3Gold)" stroke-width="2.6" stroke-linecap="round"/>',
 mosque:'<path d="M32 6c1.8 6.5 11 8.5 11 17H21c0-8.5 9.2-10.5 11-17Z" fill="url(#rg3Green)"/><circle cx="32" cy="5" r="2.6" fill="url(#rg3Gold)"/><rect x="17" y="23" width="30" height="29" rx="2" fill="url(#rg3Cream)"/><rect x="17" y="23" width="30" height="5" fill="url(#rg3Gold)"/><rect x="7" y="20" width="6" height="32" rx="2" fill="url(#rg3Cream)"/><rect x="51" y="20" width="6" height="32" rx="2" fill="url(#rg3Cream)"/><path d="M10 12c.8 3 4 4 4 8H6c0-4 3.2-5 4-8Z" fill="url(#rg3Green)"/><path d="M54 12c.8 3 4 4 4 8h-8c0-4 3.2-5 4-8Z" fill="url(#rg3Green)"/><path d="M26 52V40a6 6 0 0 1 12 0v12Z" fill="url(#rg3Green)"/><rect x="20" y="33" width="5" height="8" rx="2.5" fill="#7fc8a9"/><rect x="39" y="33" width="5" height="8" rx="2.5" fill="#7fc8a9"/><ellipse cx="27" cy="16" rx="4" ry="6" fill="#fff" opacity=".35" transform="rotate(-20 27 16)"/>',
