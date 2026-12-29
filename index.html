@@ -279,6 +279,7 @@ html[data-tema="gelap"] #hasilAgendaSholat .hasil-agenda-buka{background:#17301f
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script src="lokasi-nama.js?v=20261229namatempat1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -291,9 +292,22 @@ function selisihDeg(a,b){let d=(a-b)%360;if(d>180)d-=360;if(d<-180)d+=360;return
 function paintKiblat(){/* Kiblat halaman sendiri: kiblat.html */}
 function kirimLokasiKeApk(){try{if(window.ReligizzAndroid&&window.ReligizzAndroid.simpanLokasi)window.ReligizzAndroid.simpanLokasi(lat,lon,namaLokasi);}catch(e){}
  try{if(window.akunSimpanLokasi)window.akunSimpanLokasi(lat,lon,namaLokasi);}catch(e){}}
-window.terapkanLokasiAkun=function(la,lo,nama){lat=la;lon=lo;if(nama)namaLokasi=nama;
+function tampilNamaLokasi(){$("lokasiInfo").textContent="📍 "+namaLokasi;}
+function segarkanNamaTempat(){
+  // Nama tersimpan lama bisa berupa koordinat — ganti nama tempat/kota.
+  if(!window.ReligizzNamaTempat)return;
+  const la=lat,lo=lon;
+  ReligizzNamaTempat.cari(la,lo).then(nama=>{
+    if(!nama||la!==lat||lo!==lon)return;
+    if(nama!==namaLokasi){namaLokasi=nama;kirimLokasiKeApk();}
+    tampilNamaLokasi();
+    if(!$("jadwalBulanan").hidden)muatBulanan();
+  }).catch(()=>{});
+}
+window.terapkanLokasiAkun=function(la,lo,nama){lat=la;lon=lo;
+ namaLokasi=(nama&&!(window.ReligizzNamaTempat&&ReligizzNamaTempat.sepertiKoordinat(nama)))?nama:"Lokasi saya";
  try{if(window.ReligizzAndroid&&window.ReligizzAndroid.simpanLokasi)window.ReligizzAndroid.simpanLokasi(lat,lon,namaLokasi);}catch(e){}
- qiblaDeg=bearing(lat,lon,21.4225,39.8262);paintKiblat();muatJadwal();};
+ qiblaDeg=bearing(lat,lon,21.4225,39.8262);paintKiblat();muatJadwal();segarkanNamaTempat();};
 function ambilLokasiPresisi(berhasil,gagal,dariKlik){
   // Klik "Pakai Lokasi Saya" di APK: langsung minta izin lokasi native,
   // dan bila GPS mati native membuka pengaturan lokasi. Setelah siap,
@@ -313,8 +327,9 @@ function ambilLokasiPresisi(berhasil,gagal,dariKlik){
   if(dariKlik)$("lokasiInfo").textContent="📍 Meminta izin lokasi…";
   navigator.geolocation.getCurrentPosition(p=>{
     lat=p.coords.latitude;lon=p.coords.longitude;gpsAkurasi=p.coords.accuracy;
-    namaLokasi="Lokasi saya ("+lat.toFixed(5)+", "+lon.toFixed(5)+")";
-    kirimLokasiKeApk();
+    namaLokasi="Lokasi saya";
+    $("lokasiInfo").textContent="📍 Mencari nama tempat…";
+    kirimLokasiKeApk();segarkanNamaTempat();
     qiblaDeg=bearing(lat,lon,21.4225,39.8262);paintKiblat();
     if(berhasil)berhasil();
   },err=>{if(gagal)gagal(err);},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
@@ -326,7 +341,7 @@ async function muatJadwal(){
     const j=await r.json();jadwal=j.data.timings;
     const h=j.data.date.hijri;
     $("hijriInfo").textContent=h.day+" "+h.month.en+" "+h.year+" H · "+j.data.date.readable;
-    $("lokasiInfo").textContent="📍 "+namaLokasi;
+    if(namaLokasi!=="Lokasi saya")tampilNamaLokasi();
     qiblaDeg=bearing(lat,lon,21.4225,39.8262);
     paintKiblat();
     paintJadwal();

@@ -181,12 +181,14 @@ html[data-tema="gelap"] .kiblat-stat b{color:#4ade80}
 <footer class="footer-religizz"></footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="lokasi-nama.js?v=20261229namatempat1"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lat=-6.2088,lon=106.8456,namaLokasi="Jakarta (default)",qiblaDeg=295,gpsAkurasi=null,
     headingHp=null,kompasAkurasi=null,kompasAktif=false,tepatSebelumnya=false,headingHalus=null;
 try{const s=JSON.parse(localStorage.getItem("religizzMasjidLokasi")||"null");
   if(s&&typeof s.lat==="number"&&typeof s.lon==="number"){lat=s.lat;lon=s.lon;namaLokasi=s.nama||"Lokasi tersimpan";}}catch(e){}
+if(window.ReligizzNamaTempat&&ReligizzNamaTempat.sepertiKoordinat(namaLokasi))namaLokasi="Lokasi saya";
 function bearing(lat1,lon1,lat2,lon2){const r=Math.PI/180;const y=Math.sin((lon2-lon1)*r)*Math.cos(lat2*r);
   const x=Math.cos(lat1*r)*Math.sin(lat2*r)-Math.sin(lat1*r)*Math.cos(lat2*r)*Math.cos((lon2-lon1)*r);
   return (Math.atan2(y,x)/r+360)%360;}
@@ -230,9 +232,20 @@ function simpanLokasi(){
   try{if(window.ReligizzAndroid&&window.ReligizzAndroid.simpanLokasi)window.ReligizzAndroid.simpanLokasi(lat,lon,namaLokasi);}catch(e){}
   try{if(window.akunSimpanLokasi)window.akunSimpanLokasi(lat,lon,namaLokasi);}catch(e){}
 }
+function segarkanNamaTempat(){
+  if(!window.ReligizzNamaTempat)return;
+  const la=lat,lo=lon;
+  ReligizzNamaTempat.cari(la,lo).then(nama=>{
+    if(!nama||la!==lat||lo!==lon)return;
+    if(nama!==namaLokasi){namaLokasi=nama;simpanLokasi();}
+    paintKiblat();
+  }).catch(()=>{});
+}
 window.terapkanLokasiAkun=function(la,lo,nama){
   if(typeof la!=="number"||typeof lo!=="number")return;
-  lat=la;lon=lo;if(nama)namaLokasi=nama;paintKiblat();
+  lat=la;lon=lo;
+  namaLokasi=(nama&&!(window.ReligizzNamaTempat&&ReligizzNamaTempat.sepertiKoordinat(nama)))?nama:"Lokasi saya";
+  paintKiblat();segarkanNamaTempat();
 };
 function ambilLokasi(berhasil,gagal,dariKlik){
   if(dariKlik&&window.ReligizzAndroid&&window.ReligizzAndroid.mintaLokasi){
@@ -250,8 +263,8 @@ function ambilLokasi(berhasil,gagal,dariKlik){
   if(dariKlik)$("lokasiInfo").textContent="📍 Meminta izin lokasi…";
   navigator.geolocation.getCurrentPosition(p=>{
     lat=p.coords.latitude;lon=p.coords.longitude;gpsAkurasi=p.coords.accuracy;
-    namaLokasi="Lokasi saya ("+lat.toFixed(5)+", "+lon.toFixed(5)+")";
-    simpanLokasi();paintKiblat();
+    namaLokasi="Lokasi saya";
+    simpanLokasi();paintKiblat();segarkanNamaTempat();
     if(berhasil)berhasil();
   },err=>{if(gagal)gagal(err);},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
@@ -299,7 +312,7 @@ $("btnKompas").onclick=async()=>{
     $("kiblatDetail").textContent="🧭 Kompas aktif — pegang HP mendatar, putar badan sampai muncul ✅ Tepat menghadap kiblat.";
   }catch(e){alert("Kompas tidak tersedia di perangkat ini, panah tetap menunjuk derajat kiblat.");}
 };
-paintKiblat();
+paintKiblat();segarkanNamaTempat();
 ambilLokasi(null,null,false);
 // Logo & favicon dari admin
 fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religizzSite/settings/logo.json").then(r=>r.json()).then(logo=>{
