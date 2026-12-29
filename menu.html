@@ -178,10 +178,12 @@ st.textContent+="@keyframes hdrSalamFade{from{opacity:0}to{opacity:1}}";window._
 <style>
 .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;margin-top:18px}
 @media(min-width:761px){.menu-grid{grid-template-columns:repeat(6,1fr)}}
-.menu-item{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px;text-align:center;text-decoration:none;color:#14532d;font-weight:800;font-size:.86rem;line-height:1.2}
+.menu-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:12px 2px;text-align:center;text-decoration:none;color:#14532d;font-weight:800;font-size:.86rem;line-height:1.2}
 .menu-ikon{display:inline-flex;align-items:center;justify-content:center;line-height:0}
 .menu-ikon .rg-ikon{width:52px!important;height:52px!important}
 html[data-tema="gelap"] .menu-item{color:#f3e9cf}
+.menu-ikon{flex:none;width:52px;height:52px}
+.menu-item>span:last-child{display:block;min-height:2.4em;line-height:1.2}
 </style>
 <div class="menu-grid"><a class="menu-item" href="./"><span class="menu-ikon">🏠</span><span>Beranda</span></a><a class="menu-item" href="./#adzan"><span class="menu-ikon">🕐</span><span>Jadwal Adzan</span></a><a class="menu-item" href="agenda.html"><span class="menu-ikon">✅</span><span>Agenda</span></a><a class="menu-item" href="./#artikel"><span class="menu-ikon">📰</span><span>Artikel</span></a><a class="menu-item" href="quran.html"><span class="menu-ikon">📖</span><span>Quran</span></a><a class="menu-item" href="sholat.html"><span class="menu-ikon">🧎</span><span>Sholat</span></a><a class="menu-item" href="kiblat.html"><span class="menu-ikon">🧭</span><span>Kiblat</span></a><a class="menu-item" href="masjid.html"><span class="menu-ikon">🕌</span><span>Masjid</span></a><a class="menu-item" href="makkah-madinah.html"><span class="menu-ikon">🕋</span><span>Makkah & Madinah</span></a><a class="menu-item" href="doa.html"><span class="menu-ikon">🤲</span><span>Doa</span></a><a class="menu-item" href="tasbih.html"><span class="menu-ikon">📿</span><span>Tasbih</span></a><a class="menu-item" href="asmaul-husna.html"><span class="menu-ikon">🌟</span><span>Asmaul Husna</span></a><a class="menu-item" href="./?pengaturan=1"><span class="menu-ikon">⚙️</span><span>Pengaturan</span></a><a class="menu-item" href="https://farizgenz.github.io/farizgenz/"><span class="menu-ikon">🏠</span><span>farizgenz</span></a></div>
 </main>
