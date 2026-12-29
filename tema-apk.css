@@ -1,0 +1,99 @@
+/* TEMA KHUSUS APK RELIGIZZ (Fariz 2026-12-29): hijau tua + putih saja,
+   pola geometri Islam samar seperti gambar contoh. Hanya aktif bila
+   <html class="apk-religizz"> (deteksi bridge/UA APK di head tiap halaman);
+   web browser biasa tidak berubah sama sekali. Tanpa emas/krem. */
+html.apk-religizz{
+  --apk-hijau:#075e35;--apk-hijau-tua:#043d22;--apk-hijau-gelap:#032d19;
+  --apk-hijau-terang:#15965a;--apk-putih:#ffffff;--apk-putih-lembut:#eef8f1;
+  --apk-teks:#073d24;--apk-garis:rgba(255,255,255,.38);
+  --apk-grad:linear-gradient(150deg,#0a6b3d 0%,#054d2b 48%,#032d19 100%);
+}
+html.apk-religizz body{
+  color:var(--apk-putih)!important;
+  background-color:var(--apk-hijau-tua)!important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='2'%3E%3Cpath d='M90 12 168 90 90 168 12 90Z'/%3E%3Cpath d='M90 34 146 90 90 146 34 90Z'/%3E%3Crect x='55' y='55' width='70' height='70'/%3E%3Crect x='55' y='55' width='70' height='70' transform='rotate(45 90 90)'/%3E%3Ccircle cx='90' cy='90' r='17'/%3E%3Cpath d='M0 0 28 28M180 0 152 28M0 180 28 152M180 180 152 152'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--apk-grad)!important;
+  background-size:180px 180px,cover!important;
+  background-attachment:fixed!important;
+}
+/* Header hijau tua, garis putih */
+html.apk-religizz body>header{
+  background:rgba(3,45,25,.96)!important;border-bottom:2px solid var(--apk-garis)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.35)!important;backdrop-filter:none!important}
+html.apk-religizz body>header .logo a{display:inline-flex;align-items:center;background:var(--apk-putih);
+  border:1.5px solid var(--apk-putih);border-radius:16px;padding:4px 10px;line-height:0;
+  box-shadow:0 6px 14px rgba(0,0,0,.28)}
+html.apk-religizz body>header .hdr-aksi button{background:var(--apk-putih)!important;
+  border-color:var(--apk-putih)!important;color:var(--apk-teks)!important}
+html.apk-religizz body>header .hdr-aksi button.aktif{background:var(--apk-hijau-terang)!important;color:#fff!important}
+/* Judul & teks di atas latar hijau: putih */
+html.apk-religizz h1,html.apk-religizz h2,html.apk-religizz h3,html.apk-religizz h4{color:var(--apk-putih)!important}
+html.apk-religizz a{color:var(--apk-putih)}
+html.apk-religizz hr{border:0;border-top:2px solid var(--apk-garis)}
+/* Kartu/panel: putih, teks hijau tua terbaca */
+html.apk-religizz .kartu,html.apk-religizz .card,html.apk-religizz .doa-card,
+html.apk-religizz .kartu-asma,html.apk-religizz .detail-kotak,html.apk-religizz .artikel-kartu,
+html.apk-religizz .hasil-agenda-kartu,html.apk-religizz .masjid-item,html.apk-religizz .sholat-item,
+html.apk-religizz .tempat,html.apk-religizz .live-box,html.apk-religizz .agenda-item,
+html.apk-religizz #panelAkun,html.apk-religizz #panelPengaturan,html.apk-religizz #panelFilter,
+html.apk-religizz #panelMenuDesktop,html.apk-religizz #popupProfil,html.apk-religizz #popupUnduhApk{
+  background:var(--apk-putih)!important;color:var(--apk-teks)!important;
+  border-color:rgba(7,94,53,.35)!important;box-shadow:0 12px 30px rgba(0,0,0,.30)!important}
+html.apk-religizz .kartu h1,html.apk-religizz .kartu h2,html.apk-religizz .kartu h3,
+html.apk-religizz .card h1,html.apk-religizz .card h2,html.apk-religizz .card h3,
+html.apk-religizz .doa-card h3,html.apk-religizz .artikel-kartu h3,html.apk-religizz .detail-kotak h2,
+html.apk-religizz #panelAkun h2,html.apk-religizz #panelPengaturan h2,html.apk-religizz #panelFilter h3{
+  color:var(--apk-teks)!important}
+html.apk-religizz .kartu a,html.apk-religizz .card a,html.apk-religizz .doa-card a,
+html.apk-religizz #panelMenuDesktop a{color:var(--apk-teks)}
+html.apk-religizz #panelMenuDesktop a.aktif{background:var(--apk-hijau)!important;color:#fff!important}
+html.apk-religizz .note{color:inherit}
+/* Arab/latin/arti di kartu putih: hijau tua; di luar kartu tetap putih */
+html.apk-religizz .kartu .arab,html.apk-religizz .card .arab,html.apk-religizz .detail-kotak .arab,
+html.apk-religizz .kartu .latin,html.apk-religizz .kartu .arti{color:var(--apk-teks)!important}
+/* Tombol: utama putih teks hijau; sekunder hijau terang garis putih */
+html.apk-religizz .btn,html.apk-religizz .btn-utama{
+  background:var(--apk-putih)!important;color:var(--apk-teks)!important;
+  border:1.5px solid var(--apk-putih)!important;box-shadow:0 8px 20px rgba(0,0,0,.30)!important}
+html.apk-religizz .btn.ghost,html.apk-religizz .ghost,html.apk-religizz .btn-garis{
+  background:var(--apk-hijau)!important;color:#fff!important;
+  border:1.5px solid var(--apk-garis)!important;box-shadow:none!important}
+html.apk-religizz .kartu .btn,html.apk-religizz .card .btn{
+  background:var(--apk-hijau)!important;color:#fff!important;border-color:var(--apk-hijau)!important}
+html.apk-religizz .kartu .btn.ghost,html.apk-religizz .card .btn.ghost,
+html.apk-religizz .kartu .btn-garis,html.apk-religizz .card .btn-garis{
+  background:#fff!important;color:var(--apk-teks)!important;border-color:var(--apk-hijau)!important}
+html.apk-religizz .chip,html.apk-religizz .chip-radius,html.apk-religizz .chip-jenis,html.apk-religizz .chip-urut{
+  background:var(--apk-putih)!important;color:var(--apk-teks)!important;border-color:var(--apk-putih)!important}
+html.apk-religizz .chip.aktif,html.apk-religizz .chip-radius.aktif,html.apk-religizz .chip-jenis.aktif,
+html.apk-religizz .chip-urut.aktif,html.apk-religizz button.aktif[data-tab]{
+  background:var(--apk-hijau-terang)!important;color:#fff!important;border-color:#fff!important}
+/* Input putih teks hijau */
+html.apk-religizz input,html.apk-religizz textarea,html.apk-religizz select{
+  background:#fff!important;color:var(--apk-teks)!important;border-color:rgba(7,94,53,.45)!important}
+html.apk-religizz input::placeholder,html.apk-religizz textarea::placeholder{color:rgba(7,61,36,.55)}
+/* Menu bawah: putih, aktif hijau */
+html.apk-religizz #menuBawah{background:rgba(255,255,255,.98)!important;
+  border:1.5px solid #fff!important;box-shadow:0 14px 34px rgba(0,0,0,.38)!important}
+html.apk-religizz #menuBawah a{color:var(--apk-teks)!important}
+html.apk-religizz #menuBawah a.aktif{background:var(--apk-hijau)!important;color:#fff!important}
+/* Menu mengambang: tombol putih ikon hijau, item putih, aktif hijau */
+html.apk-religizz #btnApung{background:var(--apk-putih)!important;color:var(--apk-teks)!important;
+  border-color:#fff!important;box-shadow:0 12px 26px rgba(0,0,0,.38)!important}
+html.apk-religizz #menuApung a,html.apk-religizz #menuApung .ma-items button{
+  background:rgba(255,255,255,.98)!important;color:var(--apk-teks)!important;border-color:#fff!important}
+html.apk-religizz #menuApung a.aktif,html.apk-religizz #menuApung .ma-items button.aktif{
+  background:var(--apk-hijau-terang)!important;color:#fff!important;border-color:#fff!important}
+/* Footer putih di atas hijau */
+html.apk-religizz .footer-religizz .fr-garis span{background:linear-gradient(90deg,transparent,#fff 50%,transparent)!important}
+html.apk-religizz .footer-religizz .fr-garis span::after{background:#fff!important}
+html.apk-religizz .footer-religizz .fr-tag{background:none!important;-webkit-background-clip:initial;background-clip:initial;color:#fff!important}
+html.apk-religizz .footer-religizz .fr-copy,html.apk-religizz .footer-religizz .fr-copy b,
+html.apk-religizz .footer-religizz .fr-copy b i{color:#fff!important}
+html.apk-religizz .footer-religizz .fr-logo{background:#fff;border-radius:18px;padding:6px 12px}
+/* Mode gelap di APK tetap hijau+putih yang sama */
+html.apk-religizz[data-tema="gelap"] body{color:#fff!important}
+html.apk-religizz[data-tema="gelap"] #menuBawah{background:rgba(255,255,255,.98)!important}
+html.apk-religizz[data-tema="gelap"] #menuBawah a{color:var(--apk-teks)!important}
+html.apk-religizz[data-tema="gelap"] #menuBawah a.aktif{color:#fff!important}
