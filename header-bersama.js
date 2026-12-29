@@ -228,7 +228,8 @@ siap(function(){
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
     ".hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
     "html[data-tema=\"gelap\"] .hdr-apk-kiri #btnAkun{background:#262115;border-color:#8a6508}"+
-    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;opacity:1;transition:none}"+
+    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;opacity:0;animation:hdrSalamFade 5s ease forwards}"+
+    "@keyframes hdrSalamFade{from{opacity:0}to{opacity:1}}"+
     "html[data-tema=\"gelap\"] #hdrSalam{color:#e8c96a}"+
     "html.apk-religizz #btnNotifHdr.notif-aktif::after{display:none!important}"+
     "#titikNotif{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:4;pointer-events:none;display:none}"+
@@ -276,7 +277,7 @@ siap(function(){
     document.addEventListener("scroll",jadwalPin,{passive:true,capture:true});
     window.addEventListener("resize",jadwalPin);
     jadwalPin();setTimeout(jadwalPin,350);
-    /* Salam 5 detik sekali, lalu tanggal Hijriah dan BERHENTI di situ
+    /* Salam fade-in 5 detik, lalu tanggal Hijriah dan BERHENTI di situ
        (Fariz 2026-12-30: tidak kembali ke Assalamualaikum).
        Tanggal mengikuti kalender Islam Aladhan (sama seperti beranda),
        format "21 Rajab 1448 H"; Intl islamic di WebView bisa jatuh ke
@@ -318,16 +319,21 @@ siap(function(){
     }
     paintSalam();
     var cekNama=setInterval(function(){if(!sudahHijriah)paintSalam();},1000);
+    /* Fade-in Assalamualaikum 5 detik sejak awal halaman (Fariz
+       2026-12-30: justru tidak langsung muncul); setelah muncul
+       penuh baru berganti tanggal Hijriah dan berhenti di situ. */
+    var sisaFade=Math.max(0,5100-(Date.now()-(window.__hdrSalamMulai||Date.now())));
     setTimeout(function(){
       sudahHijriah=true;clearInterval(cekNama);
-      salam.style.transition="opacity .35s ease"; /* fade hanya saat ganti ke Hijriah */
+      salam.style.animation="none";
+      salam.style.transition="opacity .35s ease";
       salam.style.opacity="0";
       setTimeout(function(){
         salam.textContent=teksHijriah||"";
         salam.style.opacity="1";
         if(!teksHijriah)muatHijriah();
       },180);
-    },5000);
+    },sisaFade);
     /* ----- Riwayat notifikasi -----
        Sumber: artikel baru (server Firebase) + waktu adzan yang sudah
        lewat menurut jadwal lokasi tersimpan (Aladhan Kemenag), plus
