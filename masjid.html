@@ -164,6 +164,7 @@ html.wv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 <div id="masjidFavoritBox"></div>
 <p id="statusMasjid" role="status"></p>
 <div id="daftarMasjid"></div>
+<div id="muatMasjidLainBox" style="display:none;text-align:center;margin:18px 0"><button id="btnMuatMasjidLain" type="button" class="btn btn-utama">🕌 Muat Masjid yang Lain</button></div>
 <div id="aksiUlang" style="display:none;text-align:center;margin:18px 0">
 <button id="btnPerbesarRadius" type="button" class="btn btn-utama" style="display:none">📏 Perbesar Radius</button>
 <button id="btnCobaLagi" type="button" class="btn btn-garis">🔄 Coba Lagi</button>
@@ -298,6 +299,7 @@ function alamatDari(tags){
 var POLA_MUSHOLLA=/mushol|mushal|musalla|langgar|surau|\u0645\u0635\u0644\u0649/i;
 function jenisDari(nama){if(!nama||nama==="Masjid / Musholla")return "masjid";return POLA_MUSHOLLA.test(nama)?"musholla":"masjid";}
 var hasilTerakhir=null; // {hasil,lat,lon,radius,namaLokasi}
+var jumlahTampilMasjid=20; // tampil 20 dulu, sisanya tombol Muat Masjid yang Lain
 function labelJenis(){return jenisPilih==="masjid"?"masjid":jenisPilih==="musholla"?"musholla":"masjid/musholla";}
 function renderHasil(){
   if(!hasilTerakhir)return;
@@ -315,12 +317,14 @@ function renderHasil(){
   if(!total){
     setStatus("😔 Tidak ada "+labelJenis()+" yang cocok dengan filter dalam radius "+(radius/1000)+" km dari "+esc(namaLokasi)+". Longgarkan pilihan di 🔎 Filter, atau perbesar radiusnya.");
     daftarEl.innerHTML="";
+    $("muatMasjidLainBox").style.display="none";
     aksiUlang.style.display="none";
     return;
   }
-  setStatus("✅ Ditemukan "+(total>=200?"200+":total)+" "+labelJenis()+" dalam radius "+(radius/1000)+" km dari "+esc(namaLokasi)+(total>50?(urutPilih==="nama"?", menampilkan 50 pertama":", menampilkan 50 terdekat"):"")+".");
-  window.__hasilMasjidTampil=hasil.slice(0,50);
-  daftarEl.innerHTML=hasil.slice(0,50).map(function(m,idxMasjid){
+  var tampil=Math.min(jumlahTampilMasjid,total);
+  setStatus("✅ Ditemukan "+(total>=200?"200+":total)+" "+labelJenis()+" dalam radius "+(radius/1000)+" km dari "+esc(namaLokasi)+(total>tampil?", menampilkan "+tampil+" pertama":"")+".");
+  window.__hasilMasjidTampil=hasil.slice(0,tampil);
+  daftarEl.innerHTML=hasil.slice(0,tampil).map(function(m,idxMasjid){
     var rute="https://www.google.com/maps/dir/?api=1&origin="+lat+","+lon+"&destination="+m.lat+","+m.lon;
     var peta="https://www.google.com/maps/search/?api=1&query="+m.lat+","+m.lon;
     return '<div class="kartu masjid-item"><div class="masjid-ikon">🕌</div><div class="masjid-isi">'
@@ -332,6 +336,9 @@ function renderHasil(){
       +((window.ReligizzAkun&&ReligizzAkun.data().masjidFavorit[ReligizzAkun.kunciMasjid(m)])?"⭐":"☆")+'</button></div>'
       +'</div></div>';
   }).join("");
+  var sisa=total-tampil;
+  $("muatMasjidLainBox").style.display=sisa>0?"block":"none";
+  if(sisa>0)$("btnMuatMasjidLain").textContent="🕌 Muat Masjid yang Lain ("+sisa+" lagi)";
   aksiUlang.style.display="none";
 }
 function tampilHasil(elemen,lat,lon,radius,namaLokasi){
@@ -403,7 +410,7 @@ function cariMasjid(lat,lon,namaLokasi){
   lokasiTerakhir={lat:lat,lon:lon,nama:namaLokasi};
   try{if(window.akunSimpanLokasi)window.akunSimpanLokasi(lat,lon,namaLokasi);}catch(e){}
   try{localStorage.setItem("religizzMasjidLokasi",JSON.stringify(lokasiTerakhir));}catch(e){}
-  daftarEl.innerHTML="";aksiUlang.style.display="none";$("btnPerbesarRadius").style.display="none";hasilTerakhir=null;
+  daftarEl.innerHTML="";$("muatMasjidLainBox").style.display="none";aksiUlang.style.display="none";$("btnPerbesarRadius").style.display="none";hasilTerakhir=null;jumlahTampilMasjid=20;
   var radius=radiusPilih;
   setStatus('<span class="putar"></span>Mencari masjid & musholla dalam radius '+(radius/1000)+' km dari '+esc(namaLokasi)+'…');
   var cariIni=++nomorCari;
@@ -529,6 +536,7 @@ paintMasjidFavorit();
 tandaiRadius();
 tandaiJenis();
 tandaiFilterLain();
+$("btnMuatMasjidLain").addEventListener("click",function(){jumlahTampilMasjid+=20;renderHasil();});
 $("btnFilter").addEventListener("click",function(){
   var panel=$("panelFilter"),buka=panel.hidden;
   panel.hidden=!buka;
@@ -543,7 +551,7 @@ document.querySelectorAll(".chip-jenis").forEach(function(c){
     jenisPilih=c.dataset.jenis;
     try{localStorage.setItem("religizzMasjidJenis",jenisPilih);}catch(e){}
     tandaiJenis();
-    if(hasilTerakhir)renderHasil();
+    jumlahTampilMasjid=20;if(hasilTerakhir)renderHasil();
   });
 });
 document.querySelectorAll(".chip-urut").forEach(function(c){
@@ -551,20 +559,20 @@ document.querySelectorAll(".chip-urut").forEach(function(c){
     urutPilih=c.dataset.urut;
     try{localStorage.setItem("religizzMasjidUrut",urutPilih);}catch(e){}
     tandaiFilterLain();
-    if(hasilTerakhir)renderHasil();
+    jumlahTampilMasjid=20;if(hasilTerakhir)renderHasil();
   });
 });
 $("hanyaNama").addEventListener("change",function(){
   hanyaNama=this.checked;
   try{localStorage.setItem("religizzMasjidHanyaNama",hanyaNama?"1":"0");}catch(e){}
   ringkasFilter();
-  if(hasilTerakhir)renderHasil();
+  jumlahTampilMasjid=20;if(hasilTerakhir)renderHasil();
 });
 $("hanyaAlamat").addEventListener("change",function(){
   hanyaAlamat=this.checked;
   try{localStorage.setItem("religizzMasjidHanyaAlamat",hanyaAlamat?"1":"0");}catch(e){}
   ringkasFilter();
-  if(hasilTerakhir)renderHasil();
+  jumlahTampilMasjid=20;if(hasilTerakhir)renderHasil();
 });
 $("btnPerbesarRadius").addEventListener("click",function(){
   var urut=[3000,5000,10000,25000],i=urut.indexOf(radiusPilih);
