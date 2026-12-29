@@ -148,7 +148,7 @@ document.head.appendChild(st);}}catch(e){}</script>
 
 <div class="kartu">
 <div class="baris">
-<button id="btnLokasiSaya" type="button" class="btn btn-utama">📍 Pakai Lokasi Saya</button>
+<button id="btnLokasiSaya" type="button" class="btn btn-utama">📍 Lokasi Saya</button>
 </div>
 <p class="note" style="margin:14px 0 8px">Atau cari di kota/negara mana pun di dunia:</p>
 <div class="baris">
@@ -460,7 +460,7 @@ function cariMasjid(lat,lon,namaLokasi){
 }
 
 function pakaiLokasiSaya(dariKlik){
-  // Klik "Pakai Lokasi Saya" di APK: langsung minta izin lokasi native,
+  // Klik "Lokasi Saya" di APK: langsung minta izin lokasi native,
   // dan bila GPS mati native membuka pengaturan lokasi. Setelah siap,
   // native memanggil __religizzLokasiSiap dan pencarian dicoba lagi.
   if(dariKlik&&window.ReligizzAndroid&&window.ReligizzAndroid.mintaLokasi){
@@ -471,7 +471,7 @@ function pakaiLokasiSaya(dariKlik){
         :'<span class="putar"></span>Meminta izin lokasi…');
       window.__religizzLokasiSiap=function(){pakaiLokasiSaya(false);};
       window.__religizzLokasiGagal=function(){
-        setStatus("⚠️ Izin lokasi ditolak. Izinkan akses lokasi untuk Religizz, lalu ketuk Pakai Lokasi Saya lagi.");
+        setStatus("⚠️ Izin lokasi ditolak. Izinkan akses lokasi untuk Religizz, lalu ketuk Lokasi Saya lagi.");
         aksiUlang.style.display="block";
       };
       return;
@@ -489,9 +489,9 @@ function pakaiLokasiSaya(dariKlik){
     if(dariKlik){
       // Klik eksplisit: jangan diam-diam pakai lokasi lama, beri tahu
       // persis yang harus dinyalakan/diizinkan.
-      if(err&&err.code===2)setStatus("📍 Lokasi/GPS belum nyala. Nyalakan Lokasi di HP/browser dulu, lalu ketuk Pakai Lokasi Saya lagi.");
-      else if(err&&err.code===3)setStatus("📍 Lokasi belum ketemu (timeout). Pastikan GPS nyala, lalu ketuk Pakai Lokasi Saya lagi.");
-      else setStatus("⚠️ Izin lokasi ditolak. Izinkan akses lokasi untuk Religizz, lalu ketuk Pakai Lokasi Saya lagi.");
+      if(err&&err.code===2)setStatus("📍 Lokasi/GPS belum nyala. Nyalakan Lokasi di HP/browser dulu, lalu ketuk Lokasi Saya lagi.");
+      else if(err&&err.code===3)setStatus("📍 Lokasi belum ketemu (timeout). Pastikan GPS nyala, lalu ketuk Lokasi Saya lagi.");
+      else setStatus("⚠️ Izin lokasi ditolak. Izinkan akses lokasi untuk Religizz, lalu ketuk Lokasi Saya lagi.");
       aksiUlang.style.display="block";
       return;
     }
@@ -686,7 +686,7 @@ else pakaiLokasiSaya();
 <script src="ikon.js?v=20261230putihsoft1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
 <script src="font-arab.js?v=20261229fitur1"></script>
-<script src="header-bersama.js?v=20261230headerapk2"></script>
+<script src="header-bersama.js?v=20261230margin5px"></script>
 <script>
 /* Tambah Masjid -> Google Form. Link dari data-link-form tombol, atau
    Firebase religizzSite/settings/linkFormMasjid bila admin mengisinya.

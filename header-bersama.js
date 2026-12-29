@@ -223,7 +223,7 @@ siap(function(){
     cssApk.textContent=
     "html.apk-religizz header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:120;transform:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:transform}"+
     "html.apk-religizz,html.apk-religizz body{overflow-x:clip}"+
-    "html.apk-religizz body{padding-top:var(--hdrApkTinggi,64px)}"+
+    "html.apk-religizz body{padding-top:var(--hdrApkTinggi,69px)}"+
     "html.apk-religizz header .logo,html.apk-religizz header>nav:not(#panelMenuDesktop),html.apk-religizz #btnPengaturan,html.apk-religizz #btnAgendaHdr,html.apk-religizz #btnKiblatHdr,html.apk-religizz #btnMenuDesktop{display:none!important}"+
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
     ".hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
@@ -253,7 +253,7 @@ siap(function(){
     bell.title="Riwayat notifikasi";bell.setAttribute("aria-label","Riwayat notifikasi");
     function ukurHeader(){
       var suratPenuh=path.indexOf("surat.html")>-1&&window.innerWidth<=760;
-      document.documentElement.style.setProperty("--hdrApkTinggi",suratPenuh?"0px":(header.offsetHeight||64)+"px");
+      document.documentElement.style.setProperty("--hdrApkTinggi",suratPenuh?"0px":((header.offsetHeight||64)+5)+"px"); /* margin 5px header-section (Fariz 2026-12-30) */
     }
     ukurHeader();window.addEventListener("resize",ukurHeader);setTimeout(ukurHeader,300);
     /* Fariz 2026-12-30: header masih ikut ke bawah saat scroll di HP-nya

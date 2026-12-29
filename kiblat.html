@@ -190,7 +190,7 @@ document.head.appendChild(st);}}catch(e){}</script>
 <p class="note" id="kiblatDetail"></p>
 <p class="note" id="lokasiInfo">📍 Memuat lokasi…</p>
 <div class="kiblat-aksi">
-<button class="btn" id="btnLokasiKiblat" type="button">📍 Pakai Lokasi Saya</button>
+<button class="btn" id="btnLokasiKiblat" type="button">📍 Lokasi Saya</button>
 <button class="btn ghost" id="btnKompas" type="button">🧭 Aktifkan Kompas HP</button>
 </div>
 <div class="kiblat-stat">
@@ -319,8 +319,8 @@ function olahHeading(e){
 $("btnLokasiKiblat").onclick=()=>{
   ambilLokasi(null,err=>{
     $("lokasiInfo").textContent=err&&err.code===1
-      ?"📍 Izin lokasi ditolak. Izinkan lokasi untuk Religizz, lalu ketuk Pakai Lokasi Saya lagi."
-      :"📍 Lokasi belum bisa diambil. Nyalakan Lokasi/GPS, lalu ketuk Pakai Lokasi Saya lagi.";
+      ?"📍 Izin lokasi ditolak. Izinkan lokasi untuk Religizz, lalu ketuk Lokasi Saya lagi."
+      :"📍 Lokasi belum bisa diambil. Nyalakan Lokasi/GPS, lalu ketuk Lokasi Saya lagi.";
   },true);
 };
 $("btnKompas").onclick=async()=>{
@@ -389,5 +389,5 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 <script src="ikon.js?v=20261230putihsoft1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
 <script src="font-arab.js?v=20261229fitur1"></script>
-<script src="header-bersama.js?v=20261230headerapk2"></script>
+<script src="header-bersama.js?v=20261230margin5px"></script>
 </body></html>
