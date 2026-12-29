@@ -221,14 +221,14 @@ siap(function(){
     document.documentElement.classList.add("apk-religizz");
     var cssApk=document.createElement("style");cssApk.id="headerApkCss";
     cssApk.textContent=
-    "html.apk-religizz header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:120;transform:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:transform}"+
+    "html.apk-religizz header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:120;border-bottom:0!important;box-shadow:none!important;transform:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:transform}"+
     "html.apk-religizz,html.apk-religizz body{overflow-x:clip}"+
     "html.apk-religizz body{padding-top:var(--hdrApkTinggi,69px)}"+
     "html.apk-religizz header .logo,html.apk-religizz header>nav:not(#panelMenuDesktop),html.apk-religizz #btnPengaturan,html.apk-religizz #btnAgendaHdr,html.apk-religizz #btnKiblatHdr,html.apk-religizz #btnMenuDesktop{display:none!important}"+
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
     ".hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
     "html[data-tema=\"gelap\"] .hdr-apk-kiri #btnAkun{background:#262115;border-color:#8a6508}"+
-    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;transition:opacity .35s ease}"+
+    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;opacity:1;transition:none}"+
     "html[data-tema=\"gelap\"] #hdrSalam{color:#e8c96a}"+
     "html.apk-religizz #btnNotifHdr.notif-aktif::after{display:none!important}"+
     "#titikNotif{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:4;pointer-events:none;display:none}"+
@@ -244,8 +244,8 @@ siap(function(){
     "html[data-tema=\"gelap\"] #panelRiwayatNotif .rn-item{background:#262115;border-color:#8a6508}"+
     "html[data-tema=\"gelap\"] #panelRiwayatNotif .rn-item b{color:#e8c96a}";
     document.head.appendChild(cssApk);
-    var kiri=document.createElement("div");kiri.className="hdr-apk-kiri";
-    var salam=document.createElement("div");salam.id="hdrSalam";salam.setAttribute("aria-live","polite");
+    var kiri=header.querySelector(".hdr-apk-kiri")||document.createElement("div");kiri.className="hdr-apk-kiri";
+    var salam=document.getElementById("hdrSalam")||document.createElement("div");salam.id="hdrSalam";salam.setAttribute("aria-live","polite");if(!salam.textContent)salam.textContent="Assalamualaikum";
     kiri.appendChild(akun);kiri.appendChild(salam);
     header.insertBefore(kiri,header.firstChild);
     aksi.appendChild(bell);aksi.appendChild(tm); /* lonceng, lalu dark/night paling kanan */
@@ -320,6 +320,7 @@ siap(function(){
     var cekNama=setInterval(function(){if(!sudahHijriah)paintSalam();},1000);
     setTimeout(function(){
       sudahHijriah=true;clearInterval(cekNama);
+      salam.style.transition="opacity .35s ease"; /* fade hanya saat ganti ke Hijriah */
       salam.style.opacity="0";
       setTimeout(function(){
         salam.textContent=teksHijriah||"";
