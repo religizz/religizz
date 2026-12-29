@@ -155,6 +155,10 @@ html[data-tema="gelap"] #menuBawah{background:rgba(24,21,14,.97);border-color:#8
 html[data-tema="gelap"] #menuBawah a{color:#e8c96a}html[data-tema="gelap"] #menuBawah a.aktif{color:#fff}}
 </style>
 
+<script>/* Header APK fixed sejak awal (Fariz 2026-12-30); web tidak berubah */
+try{if(window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent)){document.documentElement.classList.add("apk-religizz");
+var st=document.createElement("style");st.textContent="html.apk-religizz header{position:fixed!important;top:0;left:0;right:0;z-index:120}html.apk-religizz body{padding-top:64px}html.apk-religizz header .logo,html.apk-religizz #btnPengaturan,html.apk-religizz #btnMenuDesktop{display:none!important}"+(location.pathname.indexOf("surat.html")>-1&&innerWidth<=760?"html.apk-religizz body{padding-top:0}":"");
+document.head.appendChild(st);}}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -375,5 +379,5 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 <script src="ikon.js?v=20261229headerkritis1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
 <script src="font-arab.js?v=20261229fitur1"></script>
-<script src="header-bersama.js?v=20261229headerkritis1"></script>
+<script src="header-bersama.js?v=20261230headerapk1"></script>
 </body></html>
