@@ -650,7 +650,7 @@ function bukaArtikel(i){
   $("artikelX").onclick=tutupArtikel;
   $("artikelShare").onclick=()=>{
     const ringkas=String(a.isi||"").slice(0,280);
-    if(window.ReligizzBagikan)ReligizzBagikan({judul:a.judul,teks:a.judul+"\n\n"+ringkas+"\n\n— Religizz",url:"https://religizz.github.io/religizz/#artikel"});
+    if(window.ReligizzBagikan)ReligizzBagikan({judul:a.judul,teks:a.judul+"\n\n"+ringkas+"\n\n— Religizz",url:"https://religizz.my.id/#artikel"});
     else if(navigator.share)navigator.share({title:a.judul,text:a.judul}).catch(()=>{});
   };
   $("artikelPrev").onclick=()=>bukaArtikel(i-1);
@@ -967,7 +967,7 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 </div></div>
 <script>
 (function(){
-  var VERSI_APK="4.6";
+  var VERSI_APK="4.7";
   /* Panjang tiap chunk base64 APK versi ini — update bersama
      VERSI_APK dan file religizz-apk-*.txt. Chunk gagal / tak utuh
      = unduhan dibatalkan, jangan sampai APK rusak terunduh. */

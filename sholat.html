@@ -440,7 +440,7 @@ document.addEventListener("click",async function(e){
     setTimeout(function(){btn.innerHTML="📋<small>Copy</small>";},1600);return;
   }
   if(btn.dataset.aksi==="share"){
-    if(window.ReligizzBagikan)ReligizzBagikan({judul:judul,teks:teks,url:"https://religizz.github.io/religizz/sholat.html",toast:toastSholat});
+    if(window.ReligizzBagikan)ReligizzBagikan({judul:judul,teks:teks,url:"https://religizz.my.id/sholat.html",toast:toastSholat});
     else if(navigator.share){try{await navigator.share({title:judul,text:teks});}catch(err){}}
     else{try{await navigator.clipboard.writeText(teks);btn.innerHTML="✅<small>Tersalin</small>";setTimeout(function(){btn.innerHTML="📤<small>Share</small>";},1600);}catch(err){}}
   }

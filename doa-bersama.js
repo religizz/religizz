@@ -120,7 +120,7 @@ function shareDoa(d){
   const teks=d[1]+"\n\n"+d[3]+"\n\n— Doa "+d[0]+" · Religizz";
   if(window.ReligizzBagikan){
     ReligizzBagikan({judul:"Doa "+d[0],teks:teks,
-      url:"https://religizz.github.io/religizz/doa-detail.html?no="+(DOA.indexOf(d)+1),toast:toastDoa,
+      url:"https://religizz.my.id/doa-detail.html?no="+(DOA.indexOf(d)+1),toast:toastDoa,
       buatGambar:async()=>({blob:await gambarDoa(d),
         nama:"religizz-doa-"+d[0].toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png"})});
   }else if(navigator.share){navigator.share({title:"Doa "+d[0],text:teks}).catch(()=>{});}

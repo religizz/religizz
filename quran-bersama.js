@@ -322,7 +322,7 @@ function shareAyat(a){
   const teks=a.arab+"\n\n"+a.arti+"\n\n(QS. "+surahAktif.nama+" : "+a.no+") — Religizz";
   if(window.ReligizzBagikan){
     ReligizzBagikan({judul:"QS. "+surahAktif.nama+" : "+a.no,teks:teks,
-      url:"https://religizz.github.io/religizz/surat.html?no="+surahAktif.no+"&ayat="+a.no,
+      url:"https://religizz.my.id/surat.html?no="+surahAktif.no+"&ayat="+a.no,
       toast:toastQuran,
       buatGambar:async()=>({blob:await gambarAyat(a),
         nama:"religizz-"+surahAktif.nama.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-ayat-"+a.no+".png"})});
