@@ -78,6 +78,9 @@ siap(function(){
     "header .hdr-aksi{display:flex;gap:8px;align-items:center;margin-left:6px;flex:none}"+
     "header .hdr-aksi button{width:44px;height:44px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.25rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
     "header .hdr-aksi button.aktif{background:linear-gradient(135deg,#d4a017,#b8860b);border-color:#b8860b}"+
+    "#btnNotifHdr{position:relative!important;overflow:visible!important}"+
+    "#btnNotifHdr.notif-aktif{border-color:#1e7a46!important;box-shadow:0 0 0 2px rgba(30,122,70,.28),0 6px 16px rgba(30,122,70,.28)!important}"+
+    "#btnNotifHdr.notif-aktif::after{content:'\u2713';position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#16a34a;color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;line-height:13px;text-align:center;box-shadow:0 2px 7px rgba(0,0,0,.35);z-index:3;pointer-events:none}"+
     "#btnAgendaHdr,#btnKiblatHdr{display:none!important;background:transparent!important;box-shadow:none!important}"+
     "#btnHamburger{display:none!important}"+
     "@media(min-width:761px){header{position:sticky;top:0;z-index:60}header nav{display:none!important}header .hdr-aksi{margin-left:auto!important}"+
@@ -172,14 +175,22 @@ siap(function(){
      Di Beranda klik tombol hero; di luar Beranda minta izin lalu
      redirect ./?notif=1 supaya push didaftarkan di Beranda. */
   var bell=document.getElementById("btnNotifHdr");
-  function statusBell(){
-    var on=("Notification" in window)&&Notification.permission==="granted";
+  function statusBell(paksaAktif){
+    var on=paksaAktif===true||(("Notification" in window)&&Notification.permission==="granted");
     bell.classList.toggle("aktif",on);
+    bell.classList.toggle("notif-aktif",on);
+    bell.setAttribute("aria-pressed",on?"true":"false");
+    bell.setAttribute("aria-label",on?"Notifikasi adzan dan artikel baru: aktif":"Notifikasi adzan dan artikel baru");
     bell.title=on?"Notifikasi adzan & artikel baru: AKTIF \u2713":"Klik untuk mengaktifkan notifikasi adzan & artikel baru";
+    return on;
   }
+  window.ReligizzStatusNotif=statusBell;
+  document.addEventListener("religizz:notif-aktif",function(){statusBell(true);});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)statusBell();});
+  window.addEventListener("focus",function(){statusBell();});
   bell.onclick=function(){
     var hero=document.getElementById("btnNotif");
-    if(hero){hero.click();setTimeout(statusBell,600);setTimeout(statusBell,2000);return;}
+    if(hero){hero.click();[100,300,600,1200,2000,4000].forEach(function(ms){setTimeout(statusBell,ms);});return;}
     if(!("Notification" in window)){alert("Browser ini tidak mendukung notifikasi. Buka Religizz di Chrome Android atau dari ikon Layar Utama, lalu ketuk tombol notifikasi di beranda.");return;}
     if(Notification.permission==="granted"){location.href="./?notif=1";return;}
     if(Notification.permission==="denied"){alert("Izin notifikasi ditolak browser. Aktifkan manual: ketuk ikon gembok/info di address bar \u2192 Izin situs \u2192 Notifikasi \u2192 Izinkan, lalu ketuk tombol notifikasi lagi.");return;}

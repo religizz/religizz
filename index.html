@@ -100,7 +100,7 @@ html.wv section{content-visibility:visible!important}
 <style id="tanpaHamburgerMobile">
 @media(max-width:760px){#btnHamburger{display:none!important}}
 </style>
-</head><body>
+<style id="notifAktifCss">#btnNotif.aktif{background:linear-gradient(135deg,#1e7a46,#14532d)!important;color:#fff!important;border-color:#1e7a46!important;box-shadow:0 8px 20px rgba(30,122,70,.35)}</style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
 <nav>
@@ -498,6 +498,15 @@ document.addEventListener("pointerdown",function bukaSuara(){
 // Token + lokasi + zona waktu disimpan ke religizzSite/pushTokens; pengirim di
 // server Muse membaca jadwal adzan per koordinat lalu mengirim push tepat waktu.
 let pushTerdaftar=false;
+function tandaiNotifAktif(){
+  const bn=$("btnNotif");
+  if(bn){bn.classList.add("aktif");bn.setAttribute("aria-pressed","true");bn.innerHTML="🔔 Notifikasi Aktif ✓";}
+  const ba=$("btnPengingatAlamat");
+  if(ba){ba.textContent="🔔 Aktif ✓";ba.setAttribute("aria-pressed","true");}
+  try{document.dispatchEvent(new CustomEvent("religizz:notif-aktif"));}catch(e){}
+  if(window.ReligizzStatusNotif)window.ReligizzStatusNotif(true);
+}
+if(("Notification" in window)&&Notification.permission==="granted")tandaiNotifAktif();
 function setStatusPush(teks){const el=$("statusPush");if(el)el.textContent=teks;}
 async function daftarPushReligizz(beriTahu){
   try{
@@ -514,7 +523,7 @@ async function daftarPushReligizz(beriTahu){
       tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Jakarta"),
       ua:navigator.userAgent.slice(0,120),origin:location.origin,at:Date.now()});
     try{localStorage.setItem("religizzPushToken",token);}catch(e){}
-    pushTerdaftar=true;try{localStorage.setItem("religizzPengingatAlamatBaru","selesai");}catch(e){}var _pb=document.getElementById("pengingatAlamatBaru");if(_pb)_pb.style.display="none";
+    pushTerdaftar=true;tandaiNotifAktif();try{localStorage.setItem("religizzPengingatAlamatBaru","selesai");}catch(e){}var _pb=document.getElementById("pengingatAlamatBaru");if(_pb)_pb.style.display="none";
     setStatusPush("🔔 Push adzan AKTIF ✓ — tetap masuk meski web ditutup / layar HP mati.");
     if(beriTahu)alert("Notifikasi push adzan aktif ✓\nReligizz akan memberi tahu saat waktu sholat tiba, meski web ditutup atau layar HP mati.");
     return true;
@@ -538,7 +547,7 @@ $("btnNotif").onclick=async()=>{
   if(Notification.permission==="denied")return alert(ios?"Izin notifikasi ditolak. Buka Pengaturan iPhone → Notifikasi → Religizz → Izinkan Notifikasi, lalu buka lagi dari ikon Layar Utama dan ketuk 🔔.":"Izin notifikasi ditolak browser. Aktifkan manual: ketuk ikon gembok/info di address bar → Izin situs → Notifikasi → Izinkan, lalu refresh Religizz dan ketuk 🔔 lagi.");
   try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")await audioCtx.resume();}catch(e){}
   const p=await Notification.requestPermission();
-  if(p==="granted"){notifSistem("Notifikasi adzan aktif ✓","Religizz akan memberi tahu saat waktu sholat tiba, meski web ditutup.");await daftarPushReligizz(true);}
+  if(p==="granted"){tandaiNotifAktif();notifSistem("Notifikasi adzan aktif ✓","Religizz akan memberi tahu saat waktu sholat tiba, meski web ditutup.");await daftarPushReligizz(true);}
   else alert("Izin notifikasi belum diberikan. Ketuk 🔔 lagi lalu pilih Izinkan, atau aktifkan lewat ikon gembok di address bar → Notifikasi → Izinkan.");
 };
 // Pengingat sekali tampil pindah alamat: izin notifikasi web per alamat,
@@ -1279,5 +1288,5 @@ paintH();
 <script src="ikon.js?v=20261229fitur1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
 <script src="font-arab.js?v=20261229fitur1"></script>
-<script src="header-bersama.js?v=20261229fitur1"></script>
+<script src="header-bersama.js?v=20261229notifaktif1"></script>
 </body></html>
