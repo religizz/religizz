@@ -221,7 +221,8 @@ siap(function(){
     document.documentElement.classList.add("apk-religizz");
     var cssApk=document.createElement("style");cssApk.id="headerApkCss";
     cssApk.textContent=
-    "html.apk-religizz header{position:fixed!important;top:0;left:0;right:0;z-index:120}"+
+    "html.apk-religizz header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:120;transform:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:transform}"+
+    "html.apk-religizz,html.apk-religizz body{overflow-x:clip}"+
     "html.apk-religizz body{padding-top:var(--hdrApkTinggi,64px)}"+
     "html.apk-religizz header .logo,html.apk-religizz header>nav:not(#panelMenuDesktop),html.apk-religizz #btnPengaturan,html.apk-religizz #btnAgendaHdr,html.apk-religizz #btnKiblatHdr,html.apk-religizz #btnMenuDesktop{display:none!important}"+
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
@@ -255,7 +256,31 @@ siap(function(){
       document.documentElement.style.setProperty("--hdrApkTinggi",suratPenuh?"0px":(header.offsetHeight||64)+"px");
     }
     ukurHeader();window.addEventListener("resize",ukurHeader);setTimeout(ukurHeader,300);
-    /* Salam <-> tanggal Hijriah tiap 5 detik */
+    /* Fariz 2026-12-30: header masih ikut ke bawah saat scroll di HP-nya
+       walau position:fixed. Di WebView lama fixed bisa berperilaku seperti
+       absolute (overflow/transform leluhur). Koreksi diri: ukur posisi
+       header tiap scroll; bila bergeser dari atas, geser balik sejumlah
+       itu. Bila fixed bekerja normal, koreksi tetap 0. */
+    var koreksiPin=0,pinTerjadwal=false;
+    function pinHeader(){
+      pinTerjadwal=false;
+      if(path.indexOf("surat.html")>-1&&window.innerWidth<=760)return;
+      var atas=header.getBoundingClientRect().top;
+      if(Math.abs(atas)>0.5){
+        koreksiPin+=-atas;
+        header.style.transform="translateY("+koreksiPin+"px)";
+      }
+    }
+    function jadwalPin(){if(!pinTerjadwal){pinTerjadwal=true;requestAnimationFrame(pinHeader);}}
+    window.addEventListener("scroll",jadwalPin,{passive:true});
+    document.addEventListener("scroll",jadwalPin,{passive:true,capture:true});
+    window.addEventListener("resize",jadwalPin);
+    jadwalPin();setTimeout(jadwalPin,350);
+    /* Salam 5 detik sekali, lalu tanggal Hijriah dan BERHENTI di situ
+       (Fariz 2026-12-30: tidak kembali ke Assalamualaikum).
+       Tanggal mengikuti kalender Islam Aladhan (sama seperti beranda),
+       format "21 Rajab 1448 H"; Intl islamic di WebView bisa jatuh ke
+       tanggal Masehi, jadi tidak dipakai sebagai sumber utama. */
     function namaDepan(){
       try{
         var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;
@@ -266,22 +291,42 @@ siap(function(){
         return n?n.charAt(0).toUpperCase()+n.slice(1):"";
       }catch(e){return "";}
     }
-    function tglHijriah(){
-      try{return new Intl.DateTimeFormat("id-ID-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(new Date());}
-      catch(e){return "";}
+    var BULAN_HIJRI=["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir",
+      "Rajab","Sya'ban","Ramadhan","Syawal","Dzulqa'dah","Dzulhijjah"];
+    function kunciHariIni(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+    var teksHijriah="";
+    try{
+      var cacheH=JSON.parse(localStorage.getItem("religizzHijriah")||"null");
+      if(cacheH&&cacheH.tanggal===kunciHariIni()&&cacheH.teks)teksHijriah=cacheH.teks;
+    }catch(e){}
+    function muatHijriah(){
+      var d=new Date();
+      var url="https://api.aladhan.com/v1/gToH/"+d.getDate()+"-"+(d.getMonth()+1)+"-"+d.getFullYear();
+      fetch(url).then(function(r){return r.json();}).then(function(j){
+        var h=j&&j.data&&j.data.hijri;if(!h)return;
+        var bulan=BULAN_HIJRI[Number(h.month.number)-1]||h.month.en;
+        teksHijriah=Number(h.day)+" "+bulan+" "+h.year+" H";
+        try{localStorage.setItem("religizzHijriah",JSON.stringify({tanggal:kunciHariIni(),teks:teksHijriah}));}catch(e){}
+        if(sudahHijriah)salam.textContent=teksHijriah;
+      }).catch(function(){});
     }
-    var tampilHijriah=false;
+    muatHijriah();
+    var sudahHijriah=false;
     function paintSalam(){
       var nama=namaDepan();
+      salam.textContent="Assalamualaikum"+(nama?", "+nama:"");
+    }
+    paintSalam();
+    var cekNama=setInterval(function(){if(!sudahHijriah)paintSalam();},1000);
+    setTimeout(function(){
+      sudahHijriah=true;clearInterval(cekNama);
       salam.style.opacity="0";
       setTimeout(function(){
-        salam.textContent=tampilHijriah?tglHijriah():("Assalamualaikum"+(nama?", "+nama:""));
+        salam.textContent=teksHijriah||"";
         salam.style.opacity="1";
+        if(!teksHijriah)muatHijriah();
       },180);
-    }
-    salam.textContent="Assalamualaikum";
-    setInterval(function(){tampilHijriah=!tampilHijriah;paintSalam();},5000);
-    setInterval(function(){if(!tampilHijriah)paintSalam();},3000); /* nama muncul begitu login terbaca */
+    },5000);
     /* ----- Riwayat notifikasi -----
        Sumber: artikel baru (server Firebase) + waktu adzan yang sudah
        lewat menurut jadwal lokasi tersimpan (Aladhan Kemenag), plus

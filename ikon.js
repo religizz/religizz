@@ -194,7 +194,9 @@ function pasangGradasi(){
   d.innerHTML='<svg width="0" height="0"><defs><linearGradient id="rgGrad4d" x1="0" y1="0" x2="1" y2="1">'
     +'<stop offset="0" stop-color="#2ea35f"/><stop offset=".48" stop-color="#14532d"/>'
     +'<stop offset=".78" stop-color="#b8860b"/><stop offset="1" stop-color="#e8c96a"/>'
-    +'</linearGradient></defs></svg>';
+    +'</linearGradient><linearGradient id="rgGradPutihSoft" x1="0" y1="0" x2="1" y2="1">'
+    +'<stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f5f3"/>'
+    +'<stop offset="1" stop-color="#c9d4ce"/></linearGradient></defs></svg>';
   document.body.appendChild(d);
 }
 function pasangCss(){
@@ -238,7 +240,12 @@ function pasangCss(){
   "#btnApung .rg-ikon{stroke:#fff;stroke-width:2.2}"+
   "html[data-tema=\"gelap\"] header .hdr-aksi button{background:linear-gradient(145deg,#3a2f14,#241c08)!important}"+
   "html[data-tema=\"gelap\"] #menuBawah a .mb-ikon{background:linear-gradient(145deg,#3a2f14,#241c08)}"+
-  "html[data-tema=\"gelap\"] #menuApung a{background:linear-gradient(145deg,#3a2f14,#241c08)!important}";
+  "html[data-tema=\"gelap\"] #menuApung a{background:linear-gradient(145deg,#3a2f14,#241c08)!important}"+
+  /* Tema dark: ikon putih soft, bukan gradasi hijau, tetap HD/4D
+     (gradasi putih lembut + bayangan berlapis) — Fariz 2026-12-30. */
+  "html[data-tema=\"gelap\"] .rg-ikon{color:#f5f7f5!important;stroke:url(#rgGradPutihSoft)!important;filter:drop-shadow(0 1px 1px rgba(255,255,255,.35)) drop-shadow(0 3px 5px rgba(0,0,0,.55))}"+
+  "html[data-tema=\"gelap\"] .rg-isi-emas{fill:#f5f7f5!important;stroke:url(#rgGradPutihSoft)!important}"+
+  "html[data-tema=\"gelap\"] .rg-emerald,html[data-tema=\"gelap\"] .rg-merah{stroke:url(#rgGradPutihSoft)!important}";
   document.head.appendChild(st);
 }
 var antre=[],jadwal=false;
