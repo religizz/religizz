@@ -1,0 +1,61 @@
+/* TEMA HIJAU DOMINAN RELIGIZZ (Fariz gas 1, 2026-12-29)
+   Hijau seperti tombol menu mengambang bulat (#2ea35f -> #1e7a46 -> #0b3d24)
+   + emas aksen (#d4a017/#e8c96a). Header, tombol utama & menu aktif hijau;
+   latar krem terang; emas untuk garis/judul. Satu file untuk semua halaman
+   publik supaya tema tidak beda-beda. Mode gelap: hijau gelap nyaman. */
+:root{
+  --rg-hijau:#1e7a46;--rg-hijau-tua:#14532d;--rg-hijau-gelap:#0b3d24;
+  --rg-hijau-terang:#2ea35f;--rg-emas:#d4a017;--rg-emas-terang:#e8c96a;
+  --rg-grad-hijau:linear-gradient(145deg,#2ea35f 0%,#1e7a46 45%,#0b3d24 100%);
+}
+/* Latar krem terang, semburat hijau lembut di bawah */
+body{background:linear-gradient(160deg,#fffdf5,#fdf6dd 42%,#e3f0e0 100%)!important}
+/* Header hijau dominan + garis emas */
+body>header{background:var(--rg-grad-hijau)!important;border-bottom:3px solid var(--rg-emas)!important;
+  box-shadow:0 10px 26px rgba(11,61,36,.38)!important;backdrop-filter:none!important}
+/* Logo di atas hijau: alas krem membulat supaya logo tetap jelas */
+body>header .logo a{display:inline-flex;align-items:center;background:linear-gradient(145deg,#fffdf5,#fff3cf);
+  border:1.5px solid var(--rg-emas-terang);border-radius:16px;padding:4px 10px;line-height:0;
+  box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(0,0,0,.28)}
+/* Tombol ikon header: krem emas di atas hijau (kontras, ikon 4D tetap terbaca) */
+body>header .hdr-aksi button{border-color:var(--rg-emas-terang)!important}
+body>header .hdr-aksi button.aktif{background:linear-gradient(145deg,#e8c96a,#b8860b)!important;color:#fff!important}
+/* Panel menu desktop: krem, aktif hijau */
+#panelMenuDesktop{border-color:var(--rg-emas)!important}
+#panelMenuDesktop a.aktif{background:var(--rg-grad-hijau)!important;color:#fff!important}
+/* Tombol utama hijau, garis emas tipis */
+.btn,.btn-utama{background:var(--rg-grad-hijau)!important;color:#fff!important;
+  border:1.5px solid var(--rg-emas-terang)!important;box-shadow:0 8px 20px rgba(20,83,45,.38)!important}
+.btn:hover,.btn-utama:hover{filter:brightness(1.07)}
+.btn:active,.btn-utama:active{filter:brightness(.96)}
+/* Tombol sekunder/garis: putih krem, teks hijau, garis emas */
+.btn.ghost,.ghost,.btn-garis{background:#fffdf5!important;color:var(--rg-hijau-tua)!important;
+  border:1.5px solid var(--rg-emas)!important;box-shadow:none!important}
+/* Chip/tab aktif hijau */
+.chip-urut.aktif,.chip.aktif,button.aktif[data-tab]{
+  background:var(--rg-grad-hijau)!important;color:#fff!important;border-color:var(--rg-emas-terang)!important}
+/* Judul emas tua, garis pemisah emas */
+h1,h2{color:#8a6508}
+hr{border:0;border-top:2px solid var(--rg-emas-terang)}
+/* Menu bawah HP: kapsul krem garis emas, aktif hijau gradasi */
+#menuBawah{background:rgba(255,253,245,.98)!important;border:1.5px solid var(--rg-emas)!important;
+  box-shadow:0 14px 34px rgba(11,61,36,.34)!important}
+#menuBawah a{color:var(--rg-hijau-tua)!important}
+#menuBawah a.aktif,#menuBawah a.aktif:active,#menuBawah a.aktif:focus{
+  background:var(--rg-grad-hijau)!important;color:#fff!important;
+  box-shadow:0 6px 16px rgba(20,83,45,.45)!important}
+/* Menu mengambang: item krem garis emas, aktif hijau (tombol bulat sudah hijau) */
+#menuApung a.aktif,#menuApung .ma-items button.aktif{
+  background:var(--rg-grad-hijau)!important;color:#fff!important;border-color:var(--rg-emas-terang)!important}
+/* Footer di atas krem: tetap, garis emas-hijau sudah ada */
+/* ---------- Mode gelap: hijau gelap nyaman, emas tetap aksen ---------- */
+html[data-tema="gelap"] body{background:linear-gradient(160deg,#0d2115,#10281a 48%,#0a1a10)!important;color:#f3e9cf}
+html[data-tema="gelap"] body>header{background:linear-gradient(145deg,#14532d,#0b3d24 60%,#072a18)!important;
+  border-bottom-color:var(--rg-emas)!important}
+html[data-tema="gelap"] #menuBawah{background:rgba(13,33,21,.98)!important;border-color:var(--rg-emas)!important}
+html[data-tema="gelap"] #menuBawah a{color:var(--rg-emas-terang)!important}
+html[data-tema="gelap"] #menuBawah a.aktif{color:#fff!important}
+html[data-tema="gelap"] .btn.ghost,html[data-tema="gelap"] .ghost,html[data-tema="gelap"] .btn-garis{
+  background:#14301f!important;color:var(--rg-emas-terang)!important;border-color:#8a6508!important}
+html[data-tema="gelap"] h1,html[data-tema="gelap"] h2{color:var(--rg-emas-terang)}
+html[data-tema="gelap"] #panelMenuDesktop{background:rgba(13,33,21,.98)!important}
