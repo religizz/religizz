@@ -101,7 +101,7 @@ siap(function(){
     "header .hdr-aksi{margin-left:auto!important;gap:6px!important}"+
     "header .hdr-aksi button{width:38px!important;height:38px!important;font-size:1rem!important}"+
     "#btnPengaturan,#btnAgendaHdr,#btnKiblatHdr{display:none!important}"+
-    "body{padding-bottom:calc(168px + env(safe-area-inset-bottom))!important}}"+
+    "body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}"+
     "#menuApung{display:none}"+
     "@media(max-width:760px){#menuApung{display:flex;flex-direction:column;align-items:center;position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:98;-webkit-tap-highlight-color:transparent}"+
     "#menuApung .ma-items{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:10px;visibility:hidden;pointer-events:none}"+
@@ -115,7 +115,12 @@ siap(function(){
     "#menuApung .ma-ikon{font-size:1.15rem;line-height:1;display:inline-flex}"+
     "#menuApung a.aktif,#menuApung .ma-items button.aktif{background:#1e7a46;border-color:#1e7a46;color:#fff}"+
     "html[data-tema=\"gelap\"] #menuApung a,html[data-tema=\"gelap\"] #menuApung .ma-items button{background:rgba(24,21,14,.97);border-color:#8a6508;color:#e8c96a}"+
-    "html[data-tema=\"gelap\"] #menuApung a.aktif{background:#1e7a46;color:#fff}}";
+    "html[data-tema=\"gelap\"] #menuApung a.aktif{background:#1e7a46;color:#fff}}"+
+    "#menuApung{display:none!important}"+"#menuBawah{border:1.5px solid #e8c96a!important}"+
+    "#menuBawah a{border:0!important;background:transparent!important;box-shadow:none!important}"+
+    "#menuBawah a .mb-ikon{background:transparent!important;border:0!important;box-shadow:none!important}"+
+    "#menuBawah a.aktif{color:#1e7a46!important;background:transparent!important;box-shadow:none!important}"+
+    "html[data-tema=\"gelap\"] #menuBawah{border-color:#8a6508!important}html[data-tema=\"gelap\"] #menuBawah a.aktif{color:#e8c96a!important}";
     document.head.appendChild(st);
   }
   /* Nav desktop identik */
@@ -445,29 +450,9 @@ siap(function(){
     setInterval(function(){muatRiwayat();},5*60*1000);
     document.addEventListener("visibilitychange",function(){if(!document.hidden)muatRiwayat();});
   }
-  /* SATU tombol mengambang bulat di atas menu bawah kanan (HP):
-     klik mengembang Kiblat, Masjid, Makkah, Doa; klik lagi menutup. */
-  if(!document.getElementById("menuApung")){
-    var apung=document.createElement("nav");apung.id="menuApung";apung.setAttribute("aria-label","Menu cepat Religizz");
-    var APUNG=[["tasbih","📿","Tasbih","tasbih.html"],["asma","🌟","Asmaul Husna","asmaul-husna.html"],
-      ["kiblat","🧭","Kiblat","kiblat.html"],["masjid","🕌","Masjid","masjid.html"],
-      ["makkah","🕋","Makkah","makkah-madinah.html"],["doa","🤲","Doa","doa.html"]];
-    apung.innerHTML='<div class="ma-items">'+APUNG.map(function(n){
-      var aktif=(n[0]==="tasbih"&&path.indexOf("tasbih.html")>-1)||(n[0]==="asma"&&path.indexOf("asmaul-husna.html")>-1)||(n[0]==="kiblat"&&path.indexOf("kiblat.html")>-1)||(n[0]==="masjid"&&path.indexOf("masjid.html")>-1)||(n[0]==="makkah"&&path.indexOf("makkah-madinah.html")>-1)||(n[0]==="doa"&&(path.indexOf("doa.html")>-1||path.indexOf("doa-detail.html")>-1));
-      var isi='<span class="ma-ikon">'+n[1]+"</span>"+n[2];
-      return '<a href="'+n[3]+'" data-apung="'+n[0]+'"'+(aktif?' class="aktif"':"")+" aria-label=\""+n[2]+"\">"+isi+"</a>";
-    }).join("")+'</div><button type="button" id="btnApung" aria-expanded="false" aria-label="Buka menu cepat"><span class="ma-ikon">➕</span>Menu</button>';
-    document.body.appendChild(apung);
-    var btnApung=apung.querySelector("#btnApung");
-    function tutupApung(){apung.classList.remove("buka");btnApung.setAttribute("aria-expanded","false");btnApung.setAttribute("aria-label","Buka menu cepat");}
-    btnApung.onclick=function(e){
-      e.stopPropagation();
-      if(apung.classList.contains("buka"))tutupApung();
-      else{apung.classList.add("buka");btnApung.setAttribute("aria-expanded","true");btnApung.setAttribute("aria-label","Tutup menu cepat");}
-    };
-    document.addEventListener("click",function(e){if(apung.classList.contains("buka")&&!apung.contains(e.target))tutupApung();});
-    document.addEventListener("keydown",function(e){if(e.key==="Escape")tutupApung();});
-  }
+  /* Menu hijau bulat mengambang dihapus (Fariz 2026-12-30):
+     menu lain lewat tombol Lainnya di Fitur -> menu.html. */
+  var apungLama=document.getElementById("menuApung");if(apungLama)apungLama.remove();
   /* Menu bawah identik */
   var bawah=document.getElementById("menuBawah");
   if(bawah){
