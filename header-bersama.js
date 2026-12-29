@@ -211,6 +211,188 @@ siap(function(){
     ikonTema();
   };
   ikonTema();
+  /* ===== HEADER KHUSUS APK (Fariz 2026-12-30) =====
+     Web browser tetap header sebelumnya. Di APK: header fixed tidak
+     ikut scroll; kiri ikon akun (pengganti logo) + salam/Hijriah
+     bergantian 5 detik; kanan lonceng riwayat notifikasi lalu
+     dark/night paling kanan. */
+  var diApk=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
+  if(diApk){
+    document.documentElement.classList.add("apk-religizz");
+    var cssApk=document.createElement("style");cssApk.id="headerApkCss";
+    cssApk.textContent=
+    "html.apk-religizz header{position:fixed!important;top:0;left:0;right:0;z-index:120}"+
+    "html.apk-religizz body{padding-top:var(--hdrApkTinggi,64px)}"+
+    "html.apk-religizz header .logo,html.apk-religizz header>nav:not(#panelMenuDesktop),html.apk-religizz #btnPengaturan,html.apk-religizz #btnAgendaHdr,html.apk-religizz #btnKiblatHdr,html.apk-religizz #btnMenuDesktop{display:none!important}"+
+    ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
+    ".hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
+    "html[data-tema=\"gelap\"] .hdr-apk-kiri #btnAkun{background:#262115;border-color:#8a6508}"+
+    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;transition:opacity .35s ease}"+
+    "html[data-tema=\"gelap\"] #hdrSalam{color:#e8c96a}"+
+    "html.apk-religizz #btnNotifHdr.notif-aktif::after{display:none!important}"+
+    "#titikNotif{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:4;pointer-events:none;display:none}"+
+    "#btnNotifHdr.ada-baru #titikNotif{display:block}"+
+    "#panelRiwayatNotif{position:fixed;inset:0;background:rgba(20,16,4,.62);z-index:10002;display:flex;align-items:flex-end;justify-content:center;padding:14px}"+
+    "#panelRiwayatNotif .rn-kotak{background:#fffaf0;color:#3f3413;border-radius:22px;max-width:480px;width:100%;max-height:82dvh;display:flex;flex-direction:column;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}"+
+    "#panelRiwayatNotif .rn-daftar{overflow-y:auto;margin-top:12px;display:flex;flex-direction:column;gap:8px}"+
+    "#panelRiwayatNotif .rn-item{text-align:left;border:1.5px solid #ecd28a;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;color:inherit;width:100%}"+
+    "#panelRiwayatNotif .rn-item b{display:block;color:#14532d;font-size:.95rem}"+
+    "#panelRiwayatNotif .rn-item span{display:block;font-size:.85rem;opacity:.85;margin-top:2px;line-height:1.45}"+
+    "#panelRiwayatNotif .rn-item small{display:block;font-size:.75rem;opacity:.65;margin-top:4px}"+
+    "html[data-tema=\"gelap\"] #panelRiwayatNotif .rn-kotak{background:#18150e;color:#f3e5bb}"+
+    "html[data-tema=\"gelap\"] #panelRiwayatNotif .rn-item{background:#262115;border-color:#8a6508}"+
+    "html[data-tema=\"gelap\"] #panelRiwayatNotif .rn-item b{color:#e8c96a}";
+    document.head.appendChild(cssApk);
+    var kiri=document.createElement("div");kiri.className="hdr-apk-kiri";
+    var salam=document.createElement("div");salam.id="hdrSalam";salam.setAttribute("aria-live","polite");
+    kiri.appendChild(akun);kiri.appendChild(salam);
+    header.insertBefore(kiri,header.firstChild);
+    aksi.appendChild(bell);aksi.appendChild(tm); /* lonceng, lalu dark/night paling kanan */
+    var titik=document.createElement("span");titik.id="titikNotif";bell.appendChild(titik);
+    bell.title="Riwayat notifikasi";bell.setAttribute("aria-label","Riwayat notifikasi");
+    function ukurHeader(){
+      var suratPenuh=path.indexOf("surat.html")>-1&&window.innerWidth<=760;
+      document.documentElement.style.setProperty("--hdrApkTinggi",suratPenuh?"0px":(header.offsetHeight||64)+"px");
+    }
+    ukurHeader();window.addEventListener("resize",ukurHeader);setTimeout(ukurHeader,300);
+    /* Salam <-> tanggal Hijriah tiap 5 detik */
+    function namaDepan(){
+      try{
+        var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;
+        if(!u)return "";
+        var n=(u.displayName||"").trim();
+        if(!n&&u.email)n=u.email.split("@")[0].replace(/[._-]+/g," ").trim();
+        n=n.split(/\s+/)[0]||"";
+        return n?n.charAt(0).toUpperCase()+n.slice(1):"";
+      }catch(e){return "";}
+    }
+    function tglHijriah(){
+      try{return new Intl.DateTimeFormat("id-ID-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(new Date());}
+      catch(e){return "";}
+    }
+    var tampilHijriah=false;
+    function paintSalam(){
+      var nama=namaDepan();
+      salam.style.opacity="0";
+      setTimeout(function(){
+        salam.textContent=tampilHijriah?tglHijriah():("Assalamualaikum"+(nama?", "+nama:""));
+        salam.style.opacity="1";
+      },180);
+    }
+    salam.textContent="Assalamualaikum";
+    setInterval(function(){tampilHijriah=!tampilHijriah;paintSalam();},5000);
+    setInterval(function(){if(!tampilHijriah)paintSalam();},3000); /* nama muncul begitu login terbaca */
+    /* ----- Riwayat notifikasi -----
+       Sumber: artikel baru (server Firebase) + waktu adzan yang sudah
+       lewat menurut jadwal lokasi tersimpan (Aladhan Kemenag), plus
+       catatan lokal bila ada. Ini riwayat yang disusun dari data itu,
+       bukan log pengiriman push per perangkat (tidak tersimpan). */
+    var KUNCI_BACA="religizzNotifDibaca",KUNCI_CACHE="religizzRiwayatNotif",KUNCI_LOKAL="religizzNotifLokal";
+    function bacaJson(k,def){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?def:v;}catch(e){return def;}}
+    function terakhirBaca(){
+      var v=Number(localStorage.getItem(KUNCI_BACA)||0);
+      if(!v){v=Date.now()-24*3600*1000;try{localStorage.setItem(KUNCI_BACA,String(v));}catch(e){}}
+      return v;
+    }
+    var riwayat=bacaJson(KUNCI_CACHE,[]);
+    function paintTitik(){
+      var batas=terakhirBaca();
+      var ada=riwayat.some(function(it){return it.waktu>batas;});
+      bell.classList.toggle("ada-baru",ada);
+      bell.setAttribute("aria-label",ada?"Riwayat notifikasi, ada yang belum dibaca":"Riwayat notifikasi");
+    }
+    window.ReligizzCatatNotif=function(judul,isi,url){
+      var lokal=bacaJson(KUNCI_LOKAL,[]);
+      lokal.unshift({id:"lokal-"+Date.now(),judul:String(judul||"Notifikasi"),isi:String(isi||""),waktu:Date.now(),url:url||"./"});
+      try{localStorage.setItem(KUNCI_LOKAL,JSON.stringify(lokal.slice(0,50)));}catch(e){}
+      muatRiwayat(true);
+    };
+    function lokasiNotif(){
+      try{
+        var d=window.ReligizzAkun&&ReligizzAkun.data();
+        if(d&&d.lokasi&&typeof d.lokasi.lat==="number")return{lat:d.lokasi.lat,lon:d.lokasi.lon,nama:d.lokasi.nama||"Lokasi saya"};
+      }catch(e){}
+      var s=bacaJson("religizzLokasiNotif",null);
+      if(s&&typeof s.lat==="number")return s;
+      return{lat:-6.2088,lon:106.8456,nama:"Jakarta"};
+    }
+    function muatRiwayat(paksa){
+      var lok=lokasiNotif();
+      try{localStorage.setItem("religizzLokasiNotif",JSON.stringify(lok));}catch(e){}
+      var kini=new Date(),items=bacaJson(KUNCI_LOKAL,[]).slice();
+      var janjiArtikel=fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religizzSite/articles.json")
+        .then(function(r){return r.json();}).then(function(v){
+          Object.keys(v||{}).forEach(function(id){
+            var a=v[id]||{};
+            items.push({id:"artikel-"+id,judul:"📰 Artikel baru: "+(a.judul||"Artikel Religizz"),
+              isi:String(a.isi||"").replace(/\s+/g," ").slice(0,120),
+              waktu:Number(a.createdAt||0),url:"./#artikel"});
+          });
+        }).catch(function(){});
+      var janjiAdzan=fetch("https://api.aladhan.com/v1/calendar/"+kini.getFullYear()+"/"+(kini.getMonth()+1)+
+          "?latitude="+lok.lat+"&longitude="+lok.lon+"&method=20")
+        .then(function(r){return r.json();}).then(function(j){
+          var SHOLAT=[["Fajr","Subuh"],["Dhuhr","Dzuhur"],["Asr","Ashar"],["Maghrib","Maghrib"],["Isha","Isya"]];
+          (j.data||[]).forEach(function(hari){
+            var t=hari.timings||{},tgl=hari.date&&hari.date.gregorian;
+            if(!tgl)return;
+            SHOLAT.forEach(function(s){
+              var jam=String(t[s[0]]||"").slice(0,5);if(!/^\d\d:\d\d$/.test(jam))return;
+              var waktu=new Date(Number(tgl.year),Number(tgl.month.number)-1,Number(tgl.day),
+                Number(jam.slice(0,2)),Number(jam.slice(3,5))).getTime();
+              if(waktu<=Date.now()&&waktu>Date.now()-7*24*3600*1000)
+                items.push({id:"adzan-"+waktu+"-"+s[1],judul:"🕌 Waktu "+s[1]+" telah tiba",
+                  isi:"Alhamdulillah sudah masuk waktu "+s[1]+" pukul "+jam+" — "+lok.nama+".",
+                  waktu:waktu,url:"./#adzan"});
+            });
+          });
+        }).catch(function(){});
+      return Promise.all([janjiArtikel,janjiAdzan]).then(function(){
+        var unik={};
+        riwayat=items.filter(function(it){if(!it.waktu||unik[it.id])return false;unik[it.id]=1;return true;})
+          .sort(function(a,b){return b.waktu-a.waktu;}).slice(0,60);
+        try{localStorage.setItem(KUNCI_CACHE,JSON.stringify(riwayat));}catch(e){}
+        paintTitik();
+        return riwayat;
+      });
+    }
+    function escRiwayat(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    function bukaRiwayat(){
+      var lama=document.getElementById("panelRiwayatNotif");if(lama)lama.remove();
+      var ov=document.createElement("div");ov.id="panelRiwayatNotif";
+      ov.innerHTML='<div class="rn-kotak"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px">'
+        +'<h3 style="margin:0;color:#8a6508">🔔 Riwayat Notifikasi</h3>'
+        +'<button type="button" id="rnX" aria-label="Tutup" style="width:36px;height:36px;flex:none;border:0;border-radius:50%;background:#dc2626;color:#fff;font-weight:800;cursor:pointer">✕</button></div>'
+        +'<div class="rn-daftar" id="rnDaftar"><p style="margin:0;opacity:.75">⏳ Memuat riwayat…</p></div></div>';
+      document.body.appendChild(ov);
+      function tutup(){ov.remove();}
+      ov.onclick=function(e){if(e.target===ov)tutup();};
+      ov.querySelector("#rnX").onclick=tutup;
+      document.addEventListener("keydown",function esc(e){if(e.key==="Escape"){tutup();document.removeEventListener("keydown",esc);}});
+      function paint(){
+        var daftar=ov.querySelector("#rnDaftar");if(!daftar)return;
+        if(!riwayat.length){daftar.innerHTML='<p style="margin:0;opacity:.75">Belum ada notifikasi.</p>';return;}
+        daftar.innerHTML=riwayat.map(function(it,i){
+          var w=new Date(it.waktu).toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+          return '<button type="button" class="rn-item" data-rn="'+i+'"><b>'+escRiwayat(it.judul)+'</b>'
+            +(it.isi?'<span>'+escRiwayat(it.isi)+'</span>':"")+'<small>'+escRiwayat(w)+'</small></button>';
+        }).join("");
+        daftar.querySelectorAll("[data-rn]").forEach(function(b){
+          b.onclick=function(){var it=riwayat[Number(b.dataset.rn)];tutup();if(it&&it.url)location.href=it.url;};
+        });
+      }
+      paint();
+      muatRiwayat(true).then(paint);
+      /* Dibuka = dibaca: tanda merah hilang */
+      try{localStorage.setItem(KUNCI_BACA,String(Date.now()));}catch(e){}
+      setTimeout(paintTitik,50);
+    }
+    bell.onclick=function(e){e.stopPropagation();bukaRiwayat();};
+    paintTitik();muatRiwayat();
+    setInterval(function(){muatRiwayat();},5*60*1000);
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)muatRiwayat();});
+  }
   /* SATU tombol mengambang bulat di atas menu bawah kanan (HP):
      klik mengembang Kiblat, Masjid, Makkah, Doa; klik lagi menutup. */
   if(!document.getElementById("menuApung")){
