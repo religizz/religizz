@@ -91,7 +91,7 @@ siap(function(){
     "#menuBawah a{border:0!important;background:transparent!important;box-shadow:none!important}"+
     "#menuBawah a .mb-ikon{background:transparent!important;border:0!important;box-shadow:none!important}"+
     "#menuBawah a.aktif{color:#1e7a46!important;background:transparent!important;box-shadow:none!important}"+
-    "html[data-tema=\"gelap\"] #menuBawah{border-color:#8a6508!important}html[data-tema=\"gelap\"] #menuBawah a.aktif{color:#e8c96a!important}";
+    "html[data-tema=\"gelap\"] #menuBawah{border-color:#8a6508!important}html[data-tema=\"gelap\"] #menuBawah a.aktif{color:#4ade80!important}#menuBawah a.aktif{font-weight:900!important}";
     document.head.appendChild(st);
   }
   /* Nav desktop identik */
