@@ -193,8 +193,9 @@ siap(function(){
   };
   ikonTema();
   /* ===== HEADER KHUSUS APK (Fariz 2026-12-30) =====
-     Web browser tetap header sebelumnya. Di APK: header fixed tidak
-     ikut scroll; kiri ikon akun (pengganti logo) + salam/Hijriah
+     Web browser tetap header sebelumnya. Di APK: header static
+     hanya di atas halaman, ikut tergulir hilang saat scroll
+     (Fariz 2026-12-30: "ketika di scroll ya dia diatas saja"); kiri ikon akun (pengganti logo) + salam/Hijriah
      bergantian 5 detik; kanan lonceng riwayat notifikasi lalu
      dark/night paling kanan. */
   var diApk=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
@@ -202,9 +203,9 @@ siap(function(){
     document.documentElement.classList.add("apk-religizz");
     var cssApk=document.createElement("style");cssApk.id="headerApkCss";
     cssApk.textContent=
-    "html.apk-religizz header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:120;border-bottom:0!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"+
+    "html.apk-religizz header{position:static!important;margin-bottom:5px;border-bottom:0!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"+
     "html.apk-religizz,html.apk-religizz body{overflow-x:clip!important}"+
-    "html.apk-religizz body{padding-top:var(--hdrApkTinggi,69px)}"+
+    "html.apk-religizz body{padding-top:0}"+
     "html.apk-religizz header .logo,html.apk-religizz header>nav:not(#panelMenuDesktop),html.apk-religizz #btnPengaturan,html.apk-religizz #btnAgendaHdr,html.apk-religizz #btnKiblatHdr,html.apk-religizz #btnMenuDesktop{display:none!important}"+
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
     ".hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
@@ -234,15 +235,7 @@ siap(function(){
     aksi.appendChild(bell);aksi.appendChild(tm); /* lonceng, lalu dark/night paling kanan */
     var titik=document.createElement("span");titik.id="titikNotif";bell.appendChild(titik);
     bell.title="Riwayat notifikasi";bell.setAttribute("aria-label","Riwayat notifikasi");
-    function ukurHeader(){
-      var suratPenuh=path.indexOf("surat.html")>-1&&window.innerWidth<=760;
-      document.documentElement.style.setProperty("--hdrApkTinggi",suratPenuh?"0px":((header.offsetHeight||64)+5)+"px"); /* margin 5px header-section (Fariz 2026-12-30) */
-    }
-    ukurHeader();window.addEventListener("resize",ukurHeader);setTimeout(ukurHeader,300);
-    /* Header fixed murni tanpa koreksi transform (Fariz 2026-12-30:
-       koreksi pin translateY tiap scroll membuat header terlihat ngikut.
-       Penyebab fixed gagal: overflow-x:hidden html/body + transform
-       animasi slide tertahan; keduanya sudah dibersihkan di semua halaman). */
+    /* Header static: tanpa ukur tinggi/padding kompensasi; menu bawah tetap fixed. */
     /* Salam fade-in 5 detik, lalu tanggal Hijriah dan BERHENTI di situ
        (Fariz 2026-12-30: tidak kembali ke Assalamualaikum).
        Tanggal mengikuti kalender Islam Aladhan (sama seperti beranda),
