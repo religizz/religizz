@@ -21,7 +21,7 @@
 var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda","agenda.html"],["artikel.html","📰 Artikel",""],
 ["quran.html","📖 Quran","quran.html"],["sholat.html?v=20261226c","🧎 Sholat","sholat.html"],["kiblat.html","🧭 Kiblat","kiblat.html"],["masjid.html","🕌 Masjid","masjid.html"],
 ["makkah-madinah.html","🕋 Makkah & Madinah","makkah-madinah.html"],["doa.html","🤲 Doa","doa.html"],
-["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 Asmaul Husna","asmaul-husna.html"],
+["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 99 Name","asmaul-husna.html"],
 ["https://farizgenz.github.io/farizgenz/","🏠 farizgenz",""]];
 var DIAPK=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
 var BAWAH=DIAPK?[["./","beranda","🏠","Beranda"],

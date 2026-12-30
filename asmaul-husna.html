@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asmaul Husna — Religizz</title>
+<title>99 Name — Religizz</title>
 <meta name="theme-color" content="#b8860b">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -177,7 +177,7 @@ st.textContent+="@keyframes hdrSalamFade{from{opacity:0}to{opacity:1}}";window._
 <main>
 
 <p style="margin:0 0 10px"><a href="./" style="font-weight:800;color:#1e7a46;text-decoration:none">← Kembali ke Beranda Religizz</a></p>
-<h1>🌟 Asmaul Husna</h1>
+<h1>🌟 99 Name</h1>
 <p class="note">99 nama Allah yang indah, lengkap dengan Arab, latin, dan artinya. Ketuk salah satu nama untuk audio, share, copy, latin, dan favorit.</p>
 <style>
 .tanpa-latin-arti .latin,.tanpa-latin-arti .arti{display:none}
@@ -214,7 +214,7 @@ html[data-tema="gelap"] .detail-tools button{background:#262115;color:#e8c96a;bo
 </style>
 <div class="clearx-wrap" style="margin:14px 0"><input id="cariAsma" placeholder="🔍 Cari nama / arti… mis. Rahman, Pengasih, 99"></div>
 <div class="grid-asma" id="gridAsma"></div>
-<div id="detailAsma" role="dialog" aria-modal="true" aria-label="Detail Asmaul Husna">
+<div id="detailAsma" role="dialog" aria-modal="true" aria-label="Detail 99 Name">
 <div class="detail-kotak" id="detailKotak"></div>
 </div>
 
@@ -254,7 +254,7 @@ function bukaDetail(no){
  noAktif=no;const a=ASMA[no-1],fav=favorit().includes(no);
  $("detailKotak").innerHTML=
   '<div style="display:flex;justify-content:space-between;align-items:center">'
-  +'<b style="color:#8a6508">🌟 Asmaul Husna '+no+' dari 99</b>'
+  +'<b style="color:#8a6508">🌟 99 Name '+no+' dari 99</b>'
   +'<button type="button" id="detailX" aria-label="Tutup" style="width:36px;height:36px;border:0;border-radius:50%;background:#dc2626;color:#fff;font-weight:800;cursor:pointer">✕</button></div>'
   +'<div class="doa-item" id="detailIsi"><div class="arab">'+esc(a[1])+'</div>'
   +'<div class="latin">'+esc(a[0])+'</div><div class="arti">'+esc(a[2])+'</div></div>'
@@ -287,7 +287,7 @@ document.addEventListener("keydown",e=>{
 });
 function aksiAsma(aksi,btn){
  const a=ASMA[noAktif-1];
- const teks=a[1]+"\n"+a[0]+" — "+a[2]+"\n(Asmaul Husna "+noAktif+" dari 99) — Religizz";
+ const teks=a[1]+"\n"+a[0]+" — "+a[2]+"\n(99 Name "+noAktif+" dari 99) — Religizz";
  if(aksi==="audio"){
   if(!("speechSynthesis" in window)){toastAsma("⚠️ Audio tidak tersedia di browser ini");return;}
   if(speechSynthesis.speaking){speechSynthesis.cancel();return;}
@@ -298,9 +298,9 @@ function aksiAsma(aksi,btn){
   speechSynthesis.speak(u);
  }
  else if(aksi==="share"){
-  if(window.ReligizzBagikan)ReligizzBagikan({judul:"Asmaul Husna: "+a[0],teks:teks,
+  if(window.ReligizzBagikan)ReligizzBagikan({judul:"99 Name: "+a[0],teks:teks,
     url:"https://religizz.my.id/asmaul-husna.html",toast:toastAsma});
-  else if(navigator.share)navigator.share({title:"Asmaul Husna: "+a[0],text:teks}).catch(()=>{});
+  else if(navigator.share)navigator.share({title:"99 Name: "+a[0],text:teks}).catch(()=>{});
  }
  else if(aksi==="copy"){
   const selesai=ok=>toastAsma(ok?"📋 Tersalin ✓":"Gagal menyalin, coba lagi");
@@ -379,5 +379,5 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 <script src="ikon.js?v=20261230rumah1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
 <script src="font-arab.js?v=20261229fitur1"></script>
-<script src="header-bersama.js?v=20261230artikel1"></script>
+<script src="header-bersama.js?v=20261230name99"></script>
 </body></html>
