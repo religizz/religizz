@@ -262,15 +262,6 @@ body.beranda{background:radial-gradient(ellipse 80% 30% at 50% 0,rgba(201,164,76
 body.beranda main{padding:0 clamp(14px,3.5vw,40px) 20px;max-width:1100px;margin:0 auto}
 body.beranda section{margin-top:26px}
 /* header: avatar lingkaran ring emas + Assalamualaikum, / nama besar; kanan lonceng+bulan lingkaran putih */
-html.apk-religizz body.beranda header{padding:16px clamp(14px,3.5vw,40px) 10px!important;align-items:center}
-html.apk-religizz body.beranda .hdr-apk-kiri{gap:14px}
-html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun{width:58px;height:58px;border:2px solid var(--emas);background:#fff8ea;box-shadow:0 4px 14px rgba(122,96,40,.18);overflow:hidden}
-html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun .rg-3d{width:44px!important;height:44px!important}
-body.beranda #hdrSalam{white-space:normal;line-height:1.12;font-weight:500;color:#4c5a50;font-size:1rem;animation-duration:1.2s}
-body.beranda #hdrSalam b{display:block;font-size:1.85rem;font-weight:800;color:var(--emerald);letter-spacing:.01em}
-body.beranda header .hdr-aksi{gap:12px}
-body.beranda header .hdr-aksi button{width:54px;height:54px;border-radius:50%;background:#fffdf7!important;border:0!important;box-shadow:0 5px 16px rgba(122,96,40,.16)}
-body.beranda header .hdr-aksi button img,body.beranda header .hdr-aksi button .rg-3d{width:30px!important;height:30px!important}
 /* hero persis mockup */
 body.beranda .hero{margin:12px clamp(14px,3.5vw,40px) 0!important;max-width:1100px;margin-left:auto!important;margin-right:auto!important;padding:30px 30px 26px!important;border-radius:28px!important;min-height:340px;box-sizing:border-box}
 body.beranda .hero::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,164,76,.45);border-radius:22px;pointer-events:none;z-index:0}
@@ -323,7 +314,6 @@ body.beranda #hasilAgendaSholat{display:none!important}
 #menuBawah a .mb-ikon img,#menuBawah a .mb-ikon .rg-3d{width:38px!important;height:38px!important}
 #menuBawah a.aktif .mb-ikon{background:#dff2e4}
 #menuBawah a.aktif::after{content:"";position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--emas)}
-html[data-tema="gelap"] body.beranda #hdrSalam{color:#cfc3a4}html[data-tema="gelap"] body.beranda #hdrSalam b{color:#e8c96a}
 html[data-tema="gelap"] body.beranda .duo-desc{color:#b7ab8c}
 html[data-tema="gelap"] #menuBawah a.aktif .mb-ikon{background:#1e3a2c}
 @media(max-width:560px){
@@ -341,10 +331,6 @@ body.beranda .duo-kartu h2{font-size:1.42rem;white-space:nowrap}
 body.beranda .duo-desc{max-width:60%;font-size:.94rem}
 body.beranda .ramadhan-judul{white-space:nowrap;font-size:clamp(1.15rem,5vw,1.55rem)}
 body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan .rg-3d{width:60px!important;height:60px!important}
-body.beranda header .hdr-aksi button .rg-3d,body.beranda header .hdr-aksi button img{width:32px!important;height:32px!important}
-html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun .rg-3d,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img{width:46px!important;height:46px!important}
-body.beranda header .hdr-aksi button img,body.beranda header .hdr-aksi button svg{width:34px!important;height:34px!important}
-html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun svg{width:48px!important;height:48px!important}
 body.beranda .duo-desc{font-size:.88rem;max-width:56%}
 body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg{width:94px!important;height:94px!important}
 body.beranda .duo-desc{position:relative;z-index:2;font-size:.84rem;max-width:54%}
@@ -356,15 +342,6 @@ body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg{widt
 body.beranda main{padding:0 clamp(12px,3vw,34px) 16px}
 body.beranda section{margin-top:20px}
 /* header lebih kecil */
-html.apk-religizz body.beranda header{padding:12px clamp(12px,3vw,34px) 8px!important}
-html.apk-religizz body.beranda .hdr-apk-kiri{gap:11px}
-html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun{width:50px;height:50px}
-html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun svg,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun .rg-3d{width:40px!important;height:40px!important}
-body.beranda #hdrSalam{font-size:.88rem}
-body.beranda #hdrSalam b{font-size:1.55rem}
-body.beranda header .hdr-aksi{gap:9px}
-body.beranda header .hdr-aksi button{width:46px;height:46px}
-body.beranda header .hdr-aksi button img,body.beranda header .hdr-aksi button svg,body.beranda header .hdr-aksi button .rg-3d{width:27px!important;height:27px!important}
 /* hero lebih kecil */
 body.beranda .hero{width:calc(100% - clamp(24px,6vw,68px))!important;margin-top:8px!important;padding:24px 24px 22px!important;border-radius:24px!important;min-height:0}
 body.beranda .hero::before{inset:7px;border-radius:19px}
