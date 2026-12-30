@@ -552,3 +552,6 @@ window.ReligizzBagikan=function(opsi){
   };
 };
 })();
+
+/* Offline: daftarkan service worker (cache halaman) di semua halaman */
+try{if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}}catch(e){}

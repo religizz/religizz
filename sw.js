@@ -12,8 +12,27 @@ try{
       data:{url:d.url||"./"}});
   });
 }catch(e){/* CDN Firebase gagal: SW tetap terpasang, klik notifikasi tetap jalan */}
-self.addEventListener("install",function(e){self.skipWaiting();});
-self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim());});
+var CACHE="religizz-cache-v54";
+var PRECACHE=["./","index.html","quran.html","sholat.html","agenda.html","menu.html","doa.html","doa-detail.html","surat.html","kiblat.html","masjid.html","makkah-madinah.html","tasbih.html","asmaul-husna.html","panduan-sholat.html","header-bersama.js","akun-bersama.js","ikon.js","doa-bersama.js","quran-bersama.js","font-arab.js","lokasi-nama.js","latin-bersama.js","icon.svg","manifest.webmanifest"];
+self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(PRECACHE.map(function(u){return c.add(u).catch(function(){});}));}));});
+self.addEventListener("activate",function(e){e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);}));})]));});
+self.addEventListener("fetch",function(e){
+  var req=e.request;
+  if(req.method!=="GET")return;
+  var u;try{u=new URL(req.url);}catch(err){return;}
+  if(u.origin!==self.location.origin)return;
+  if(/\.txt$/.test(u.pathname)||u.pathname.indexOf("/audio/")>=0)return;
+  e.respondWith(fetch(req).then(function(res){
+    if(res&&res.ok){var salin=res.clone();caches.open(CACHE).then(function(c){c.put(req,salin);});}
+    return res;
+  }).catch(function(){
+    return caches.match(req,{ignoreSearch:true}).then(function(hit){
+      if(hit)return hit;
+      if(req.mode==="navigate")return caches.match("index.html");
+      return new Response("",{status:504});
+    });
+  }));
+});
 self.addEventListener("notificationclick",function(e){
   e.notification.close();
   var tujuan=(e.notification.data&&e.notification.data.url)||"./";
