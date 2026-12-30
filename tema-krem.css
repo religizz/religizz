@@ -500,3 +500,72 @@ html[data-tema="gelap"] body.beranda .ramadhan-baca{background:#0b5a41}
   body.beranda .hero #lokasiInfo{font-size:.8rem;gap:6px}
   body.beranda .hero #lokasiInfo::before{width:22px;height:22px}
 }
+
+/* ===== SAMA PERSIS MOCKUP, WARNA SAMPEL PIKSEL (Fariz 2026-12-30 putaran 4) =====
+   Sampel mockup.png: halaman #fdf6ea, hero #024a3a→#013f31,
+   kartu #fdfaf2/#fbf8f0, Ramadhan #feeed4→#f8d7a3, menu bawah #fcf6ef. */
+body.beranda{background:radial-gradient(ellipse 80% 30% at 50% 0,rgba(201,164,76,.13),transparent 60%),linear-gradient(180deg,#fdf6ea,#fbf2df 55%,#f8eed6)!important}
+body.beranda .hero{
+  background:
+    radial-gradient(ellipse 65% 85% at 90% 6%,rgba(201,164,76,.16),transparent 55%),
+    linear-gradient(160deg,#03503e 0%,#024a3a 48%,#013f31 100%)!important;
+  border:1px solid rgba(201,164,76,.5)!important;
+  box-shadow:inset 0 0 0 1px rgba(253,248,236,.08),0 16px 38px rgba(1,63,49,.30)!important;
+}
+body.beranda .hero::before{border-color:rgba(201,164,76,.42)}
+/* menu bawah APK lebih kecil lagi */
+html.apk-religizz #menuBawah{padding:5px 5px calc(5px + env(safe-area-inset-bottom))!important;border-radius:20px 20px 0 0!important;background:rgba(252,246,239,.98)!important}
+html.apk-religizz #menuBawah a{font-size:.68rem!important;gap:1px!important;padding:2px 0!important}
+html.apk-religizz #menuBawah a .mb-ikon{width:40px;height:27px}
+html.apk-religizz #menuBawah a .mb-ikon img,html.apk-religizz #menuBawah a .mb-ikon svg,html.apk-religizz #menuBawah a .mb-ikon .rg-3d{width:25px!important;height:25px!important}
+html.apk-religizz #menuBawah a.aktif .mb-ikon{background:#dff2e4}
+html[data-tema="gelap"].apk-religizz #menuBawah{background:rgba(24,29,22,.98)!important}
+html[data-tema="gelap"].apk-religizz #menuBawah a.aktif .mb-ikon{background:#1e3a2c}
+/* kartu Quran/Doa persis mockup: latar, ikon besar kanan bawah, teks tidak terpotong */
+body.beranda .duo-kartu .card{
+  background:linear-gradient(160deg,#fffdf8,#fdfaf2 55%,#fbf5e8)!important;
+  border:1px solid #f0e3c8!important;min-height:172px;
+  box-shadow:0 10px 26px rgba(122,96,40,.09)!important;
+}
+body.beranda .duo-kartu h2{
+  font-size:clamp(.94rem,4.55vw,1.42rem);white-space:nowrap;letter-spacing:-.015em;
+  max-width:100%;overflow:visible;
+}
+body.beranda .duo-desc{font-size:.82rem;max-width:54%;color:#5d665c}
+body.beranda .duo-kartu .duo-ikon{right:6px;bottom:6px}
+body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg,body.beranda .duo-kartu .duo-ikon .rg-3d{width:84px!important;height:84px!important}
+html[data-tema="gelap"] body.beranda .duo-kartu .card{background:linear-gradient(160deg,#1e251d,#1a2019)!important;border-color:rgba(201,164,76,.3)!important}
+@media(max-width:560px){
+  body.beranda .duo-kartu .card{min-height:164px;padding:14px!important}
+  body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg,body.beranda .duo-kartu .duo-ikon .rg-3d{width:76px!important;height:76px!important}
+  body.beranda .duo-desc{font-size:.78rem;max-width:55%}
+}
+@media(max-width:360px){
+  body.beranda .duo-kartu h2{font-size:4.35vw}
+  body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg,body.beranda .duo-kartu .duo-ikon .rg-3d{width:66px!important;height:66px!important}
+  body.beranda .duo-desc{font-size:.74rem}
+}
+/* Ramadhan sama banget mockup: warna sampel, ikon, ukuran, tata letak + Baca Doanya */
+body.beranda .ramadhan-banner{
+  background:linear-gradient(115deg,#feeed4 0%,#fbeac8 38%,#fddcac 72%,#f8d7a3 100%)!important;
+  border:1px solid rgba(201,164,76,.55)!important;
+  padding:17px 20px;gap:16px;border-radius:20px;
+  box-shadow:0 10px 26px rgba(160,116,44,.14)!important;
+}
+body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan svg,body.beranda .ramadhan-bulan .rg-3d{width:56px!important;height:56px!important}
+body.beranda .ramadhan-judul{font-size:clamp(1.02rem,4.5vw,1.42rem);color:#024a3a;white-space:nowrap}
+body.beranda #ramadhanHari{color:#9a742f;font-size:.92rem}
+body.beranda .ramadhan-masjid{width:178px;opacity:.48}
+body.beranda .ramadhan-baca{margin-top:8px;padding:6px 14px;font-size:.82rem;background:#024a3a}
+html[data-tema="gelap"] body.beranda .ramadhan-banner{background:linear-gradient(115deg,#2c2514,#261f11 60%,#211a0d)!important}
+html[data-tema="gelap"] body.beranda .ramadhan-judul{color:#e8c96a}
+@media(max-width:360px){
+  body.beranda .ramadhan-banner{padding:15px 16px;gap:12px}
+  body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan svg,body.beranda .ramadhan-bulan .rg-3d{width:46px!important;height:46px!important}
+  body.beranda .ramadhan-masjid{width:130px}
+}
+body.beranda .ramadhan-banner{flex-wrap:nowrap}
+body.beranda .ramadhan-bulan{flex:none;display:grid;place-items:center}
+body.beranda .ramadhan-teks{flex:1;min-width:0;align-items:flex-start}
+body.beranda .ramadhan-judul{font-size:clamp(.95rem,4.15vw,1.42rem)}
+body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan svg,body.beranda .ramadhan-bulan .rg-3d{transform:scale(1.3)}
