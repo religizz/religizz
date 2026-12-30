@@ -142,6 +142,27 @@ html.apk-religizz .hero{width:auto;margin:0 clamp(14px,3vw,40px);padding:clamp(1
 html.apk-religizz .hero h1{display:none!important}html.apk-religizz .hero #lokasiInfo{margin-top:0}
 html.apk-religizz .hero{text-align:left}html.apk-religizz .hero .row{justify-content:flex-start!important}html.apk-religizz .hero p,html.apk-religizz .hero #nextPrayer,html.apk-religizz .hero #countdown{text-align:left;margin-left:0;margin-right:auto}
 html[data-tema="gelap"].apk-religizz .hero{border-color:#6b5207}
+/* Hero beranda 4 baris (Fariz 2026-12-30): sholat|lokasi, jam|countdown, Islam|Masehi, strip jadwal */
+.hero{--heroPadX:clamp(16px,4vw,56px);padding:44px var(--heroPadX) 0;overflow:hidden}
+html.apk-religizz .hero{--heroPadX:clamp(18px,4vw,36px);padding:clamp(18px,4vw,36px) var(--heroPadX) 0}
+.hero-baris{display:flex;align-items:baseline;justify-content:space-between;gap:14px;text-align:left}
+.hero-baris>*{min-width:0}
+.hero-kiri{text-align:left}.hero-kanan{text-align:right;margin-left:auto}
+.hero #nextPrayer{font-size:clamp(1.35rem,5vw,2rem);line-height:1.15}
+.hero #lokasiInfo{margin:0;font-size:.95rem;overflow-wrap:anywhere}
+button#lokasiInfo{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#6b5207;cursor:pointer}
+html[data-tema="gelap"] button#lokasiInfo{color:#e8dcc0}
+.hero #heroJam{font-size:clamp(2.4rem,9vw,4.6rem);font-weight:900;color:#8a6508;font-variant-numeric:tabular-nums;line-height:1.1}
+html[data-tema="gelap"] .hero #heroJam{color:#e8c96a}
+.hero #countdown{text-align:right;font-size:clamp(1.7rem,7.5vw,3.2rem)}
+.hero-tanggal{margin-top:8px;font-size:.95rem;font-weight:700;color:#7a6414}
+html[data-tema="gelap"] .hero-tanggal{color:#e8dcc0}
+.hero .row{justify-content:flex-start!important;margin-top:14px}
+.hero #statusPush{margin:8px 0 0;text-align:left}
+.hero #statusPush:empty{display:none}
+#lihatJadwalStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px calc(-1*var(--heroPadX)) 0;padding:15px var(--heroPadX);background:linear-gradient(135deg,#14532d,#1e7a46);color:#fff;text-decoration:none;font-weight:900;font-size:1.02rem;border-top:1.5px solid rgba(212,160,23,.65)}
+#lihatJadwalStrip:active{filter:brightness(1.12)}
+html.apk-religizz .hero .row{display:none}
 html.apk-religizz #fiturBeranda .fitur-grid{gap:2px;padding:2px 0 8px}
 html.apk-religizz #fiturBeranda .fitur-item{flex:0 0 clamp(76px,22vw,110px);padding:6px 2px;gap:5px}
 /* Sejajar rapih: ikon satu baseline, label mulai garis sama */
@@ -177,15 +198,14 @@ st.textContent+="@keyframes hdrSalamFade{from{opacity:0}to{opacity:1}}";window._
 </span></div>
 <div class="hero">
 <h1 style="margin:0"><img id="heroLogo" alt="Logo Religizz" style="height:96px;width:auto;max-width:min(360px,85vw);object-fit:contain"></h1><script>document.getElementById("heroLogo").src=document.getElementById("logoImg").src;</script>
-<p id="lokasiInfo">Memuat lokasi &amp; jadwal adzan…</p>
-<div id="nextPrayer">Sholat berikutnya</div>
-<div id="countdown">--:--:--</div>
-<p class="note" id="hijriInfo"></p>
-<div class="row" style="justify-content:center">
-<button class="btn" id="btnLokasi" type="button">📍 Lokasi Saya</button>
+<div class="hero-baris"><div id="nextPrayer" class="hero-kiri">Sholat berikutnya</div><button id="lokasiInfo" class="hero-kanan" type="button" title="Ketuk untuk Lokasi Saya">Memuat lokasi…</button></div>
+<div class="hero-baris"><div id="heroJam" class="hero-kiri">--:--</div><div id="countdown" class="hero-kanan">--:--:--</div></div>
+<div class="hero-baris hero-tanggal"><span id="hijriInfo" class="hero-kiri"></span><span id="masehiInfo" class="hero-kanan"></span></div>
+<div class="row">
 <button class="btn ghost" id="btnNotif" type="button">🔔 Aktifkan Notifikasi Adzan</button>
 <button class="btn ghost" id="btnTes" type="button">▶️ Tes Suara &amp; Getar</button>
-</div><p class="note" id="statusPush" style="margin-top:10px"></p></div>
+</div><p class="note" id="statusPush"></p>
+<a id="lihatJadwalStrip" href="sholat.html#adzan"><span>Lihat Jadwal Sholat</span><span aria-hidden="true">›</span></a></div>
 <main>
 <section id="fiturBeranda"><div class="fitur-judul"><h2>✨ Fitur</h2><a class="fitur-lainnya" href="menu.html">Lainnya ›</a></div>
 <div class="fitur-grid">
@@ -332,6 +352,8 @@ function paintKiblat(){/* Kiblat halaman sendiri: kiblat.html */}
 function simpanLokasiSaya(){if(!adaLokasi)return;try{localStorage.setItem("religizzLokasiSaya",JSON.stringify({lat:lat,lon:lon,nama:namaLokasi,kode:kodeNegaraLokasi}));}catch(e){}}
 function kirimLokasiKeApk(){simpanLokasiSaya();try{if(window.ReligizzAndroid&&window.ReligizzAndroid.simpanLokasi)window.ReligizzAndroid.simpanLokasi(lat,lon,namaLokasi);}catch(e){}
  try{if(window.akunSimpanLokasi)window.akunSimpanLokasi(lat,lon,namaLokasi);}catch(e){}}
+function tampilMasehi(){const d=new Date();$("masehiInfo").textContent=d.getDate()+" "+["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][d.getMonth()]+" "+d.getFullYear();}
+tampilMasehi();
 function tampilNamaLokasi(){$("lokasiInfo").innerHTML="📍 "+esc(namaLokasi)+(window.ReligizzNamaTempat?ReligizzNamaTempat.benderaHtml(kodeNegaraLokasi):"");}
 function segarkanNamaTempat(){
   // Nama tersimpan lama bisa berupa koordinat — ganti nama tempat/kota.
@@ -376,13 +398,14 @@ function ambilLokasiPresisi(berhasil,gagal,dariKlik){
   },err=>{if(gagal)gagal(err);},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
 async function muatJadwal(){
-  if(!adaLokasi){tampilNamaLokasi();$("nextPrayer").textContent="Ketuk Lokasi Saya untuk jadwal adzan";$("countdown").textContent="--:--:--";return;}
+  if(!adaLokasi){tampilNamaLokasi();$("nextPrayer").textContent="Sholat berikutnya";$("heroJam").textContent="--:--";$("countdown").textContent="--:--:--";tampilMasehi();return;}
   try{
     const d=new Date();const tgl=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
     const r=await fetch("https://api.aladhan.com/v1/timings/"+tgl+"?latitude="+lat+"&longitude="+lon+"&method=20");
     const j=await r.json();jadwal=j.data.timings;
     const h=j.data.date.hijri;
-    $("hijriInfo").textContent=h.day+" "+h.month.en+" "+h.year+" H · "+j.data.date.readable;
+    const BULAN_HIJRI={Muharram:"Muharram",Safar:"Safar","Rabiʻ I":"Rabi'ul Awal","Rabiʻ II":"Rabi'ul Akhir","Jumada I":"Jumadil Awal","Jumada II":"Jumadil Akhir",Rajab:"Rajab","Shaʻban":"Sya'ban",Ramadan:"Ramadhan",Shawwal:"Syawal","Dhu al-Qiʻdah":"Dzulqa'dah","Dhu al-Hijjah":"Dzulhijjah"};
+    $("hijriInfo").textContent=h.day+" "+(BULAN_HIJRI[h.month.en]||h.month.en)+" "+h.year+" H";tampilMasehi();
     if(namaLokasi!=="Lokasi saya")tampilNamaLokasi();
     qiblaDeg=bearing(lat,lon,21.4225,39.8262);
     paintKiblat();
@@ -438,15 +461,15 @@ setInterval(()=>{
   if(!jadwal.Fajr)return;
   const nx=berikutnya();let s=Math.max(0,Math.floor((nx.waktu-new Date())/1000));
   const j=Math.floor(s/3600),m=Math.floor(s%3600/60),d=s%60;
-  $("nextPrayer").textContent="Menuju "+nx.nama+" pukul "+String(nx.waktu.getHours()).padStart(2,"0")+":"+String(nx.waktu.getMinutes()).padStart(2,"0");
+  $("nextPrayer").textContent=nx.nama;$("heroJam").textContent=String(nx.waktu.getHours()).padStart(2,"0")+":"+String(nx.waktu.getMinutes()).padStart(2,"0");
   $("countdown").textContent=String(j).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(d).padStart(2,"0");
   cekAdzan();
 },1000);
-$("btnLokasi").onclick=()=>{
+$("lokasiInfo").onclick=()=>{
   ambilLokasiPresisi(()=>muatJadwal(),err=>{
-    if(err&&err.code===2)alert("Lokasi/GPS belum nyala. Nyalakan Lokasi di HP/browser dulu, lalu ketuk Lokasi Saya lagi. Jadwal sementara memakai lokasi sebelumnya.");
+    if(err&&err.code===2)alert("Lokasi/GPS belum nyala. Nyalakan Lokasi di HP/browser dulu, lalu ketuk lokasinya lagi. Jadwal sementara memakai lokasi sebelumnya.");
     else if(err&&err.code===3)alert("Lokasi belum ketemu (timeout). Pastikan GPS nyala, lalu coba lagi.");
-    else alert("Izin lokasi ditolak. Izinkan akses lokasi untuk Religizz, lalu ketuk Lokasi Saya lagi. Kamu juga bisa cari kota manual.");
+    else alert("Izin lokasi ditolak. Izinkan akses lokasi untuk Religizz, lalu ketuk lokasinya lagi. Kamu juga bisa cari kota manual.");
   },true);
 };
 if($("btnKota"))$("btnKota").onclick=async()=>{
@@ -795,7 +818,7 @@ muatRamadhan();
 try{const tersimpan=JSON.parse(localStorage.getItem("religizzLokasiSaya")||"null");if(tersimpan&&typeof tersimpan.lat==="number"){lat=tersimpan.lat;lon=tersimpan.lon;namaLokasi=tersimpan.nama||"Lokasi saya";kodeNegaraLokasi=tersimpan.kode||"";adaLokasi=true;}}catch(e){}
 muatJadwal();paintKartuQuran();
 document.addEventListener("religizz-akun",()=>{paintKartuQuran();});
-ambilLokasiPresisi(()=>muatJadwal(),()=>{if(!adaLokasi){namaLokasi="Tidak ada lokasi";tampilNamaLokasi();$("nextPrayer").textContent="Ketuk Lokasi Saya untuk jadwal adzan";$("countdown").textContent="--:--:--";}});
+ambilLokasiPresisi(()=>muatJadwal(),()=>{if(!adaLokasi){namaLokasi="Tidak ada lokasi";tampilNamaLokasi();$("nextPrayer").textContent="Sholat berikutnya";$("heroJam").textContent="--:--";$("countdown").textContent="--:--:--";tampilMasehi();}});
 </script><style id="hamburgerCss">
 #btnHamburger{display:none;background:none;border:none;font-size:1.7rem;cursor:pointer;color:#0b6e4f;padding:4px 6px}
 @media(max-width:760px){#btnHamburger{display:inline-flex}header nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fffdf5;flex-direction:column;padding:10px 16px;box-shadow:0 12px 24px rgba(0,0,0,.12);border-top:1px solid #e8dcc0}header nav.buka{display:flex}header nav a{padding:12px 4px;border-bottom:1px solid #f0e6cf}}
