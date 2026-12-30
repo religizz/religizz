@@ -140,7 +140,7 @@ html[data-tema="gelap"].apk-religizz #fiturBeranda .fitur-ikon{background:transp
 html.apk-religizz #btnNotif,html.apk-religizz #btnTes{display:none!important}
 html.apk-religizz .hero{width:auto;margin:0 clamp(14px,3vw,40px);padding:clamp(18px,4vw,36px);border:1.5px solid #ecd28a;border-radius:20px;box-shadow:0 10px 30px rgba(138,101,8,.10)}
 html.apk-religizz .hero h1{display:none!important}html.apk-religizz .hero #lokasiInfo{margin-top:0}
-html.apk-religizz .hero{text-align:left}html.apk-religizz .hero .row{justify-content:flex-start!important}html.apk-religizz .hero p,html.apk-religizz .hero #nextPrayer,html.apk-religizz .hero #countdown{text-align:left;margin-left:0;margin-right:auto}
+html.apk-religizz .hero{text-align:left}html.apk-religizz .hero .row{justify-content:flex-start!important}html.apk-religizz .hero p,html.apk-religizz .hero #nextPrayer{text-align:left;margin-left:0;margin-right:auto}
 html[data-tema="gelap"].apk-religizz .hero{border-color:#6b5207}
 /* Hero beranda 4 baris (Fariz 2026-12-30): sholat|lokasi, jam|countdown, Islam|Masehi, strip jadwal */
 .hero{--heroPadX:clamp(16px,4vw,56px);padding:44px var(--heroPadX) 0;overflow:hidden}
@@ -154,7 +154,7 @@ button#lokasiInfo{background:none;border:0;padding:0;font:inherit;font-weight:70
 html[data-tema="gelap"] button#lokasiInfo{color:#e8dcc0}
 .hero #heroJam{font-size:clamp(2.4rem,9vw,4.6rem);font-weight:900;color:#8a6508;font-variant-numeric:tabular-nums;line-height:1.1}
 html[data-tema="gelap"] .hero #heroJam{color:#e8c96a}
-.hero #countdown{text-align:right;font-size:clamp(1.7rem,7.5vw,3.2rem)}
+.hero #countdown{text-align:right;margin-left:auto;font-size:clamp(1.15rem,5vw,2.1rem)}
 .hero-tanggal{margin-top:8px;font-size:.95rem;font-weight:700;color:#7a6414}
 html[data-tema="gelap"] .hero-tanggal{color:#e8dcc0}
 .hero .row{justify-content:flex-start!important;margin-top:14px}
@@ -338,7 +338,7 @@ html[data-tema="gelap"] #hasilAgendaSholat .hasil-agenda-buka{background:#17301f
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="lokasi-nama.js?v=20261229bendera1"></script>
+<script src="lokasi-nama.js?v=20261230kecamatan1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
