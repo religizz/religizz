@@ -349,3 +349,77 @@ body.beranda .duo-desc{font-size:.88rem;max-width:56%}
 body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg{width:94px!important;height:94px!important}
 body.beranda .duo-desc{position:relative;z-index:2;font-size:.84rem;max-width:54%}
 body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg{width:86px!important;height:86px!important}
+
+/* ===== BERANDA DIKECILKAN (Fariz 2026-12-30: semuanya agak terlalu besar) =====
+   Skala turun ~12% dari mockup, proporsi sama. Kartu Quran/Doa: teks+gambar
+   utuh di dalam kartu di semua lebar HP. Lainnya sejajar judul Fitur. */
+body.beranda main{padding:0 clamp(12px,3vw,34px) 16px}
+body.beranda section{margin-top:20px}
+/* header lebih kecil */
+html.apk-religizz body.beranda header{padding:12px clamp(12px,3vw,34px) 8px!important}
+html.apk-religizz body.beranda .hdr-apk-kiri{gap:11px}
+html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun{width:50px;height:50px}
+html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun svg,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun .rg-3d{width:40px!important;height:40px!important}
+body.beranda #hdrSalam{font-size:.88rem}
+body.beranda #hdrSalam b{font-size:1.55rem}
+body.beranda header .hdr-aksi{gap:9px}
+body.beranda header .hdr-aksi button{width:46px;height:46px}
+body.beranda header .hdr-aksi button img,body.beranda header .hdr-aksi button svg,body.beranda header .hdr-aksi button .rg-3d{width:27px!important;height:27px!important}
+/* hero lebih kecil */
+body.beranda .hero{width:calc(100% - clamp(24px,6vw,68px))!important;margin-top:8px!important;padding:24px 24px 22px!important;border-radius:24px!important;min-height:0}
+body.beranda .hero::before{inset:7px;border-radius:19px}
+body.beranda .hero-pill{font-size:.8rem;padding:5px 13px}
+body.beranda .hero #nextPrayer{font-size:clamp(2.4rem,9.5vw,3.8rem)!important;margin-top:13px}
+body.beranda .hero #heroJam{font-size:clamp(2.9rem,12vw,4.6rem)!important}
+body.beranda .hero-wib{font-size:1.1rem;margin-top:17px}
+body.beranda .hero #countdown{margin-top:12px!important;padding:6px 14px;font-size:.9rem!important}
+body.beranda .hero-meta{margin-top:19px;gap:8px}
+body.beranda .hero #lokasiInfo{font-size:.96rem;gap:10px}
+body.beranda .hero #lokasiInfo::before{width:26px;height:26px;font-size:.88rem}
+body.beranda .hero .hero-tanggal{padding-left:36px;font-size:.88rem}
+body.beranda .hero .hero-tanggal::before{width:26px;height:26px;font-size:.75rem}
+body.beranda #lihatJadwalStrip{right:24px;bottom:20px;padding:11px 22px!important;font-size:.94rem}
+/* Fitur lebih kecil + Lainnya sejajar judul di kanan */
+body.beranda #fiturBeranda .fitur-judul{gap:12px}
+body.beranda #fiturBeranda .fitur-judul h2{font-size:1.6rem;order:1}
+body.beranda #fiturBeranda .fitur-judul::after{order:2;text-align:left}
+body.beranda #fiturBeranda .fitur-lainnya{order:3;flex:none;margin-left:auto;padding:6px 13px;font-size:.88rem;font-weight:800;text-decoration:none;border-radius:999px;color:var(--emerald);background:transparent;border:1px solid var(--emas-tipis)}
+html[data-tema="gelap"] body.beranda #fiturBeranda .fitur-lainnya{color:#e8c96a;border-color:rgba(201,164,76,.45)}
+body.beranda #fiturBeranda .fitur-grid{padding-top:12px!important}
+body.beranda #fiturBeranda .fitur-item{font-size:.8rem}
+body.beranda #fiturBeranda .fitur-ikon,body.beranda #fiturBeranda .fitur-ikon img,body.beranda #fiturBeranda .fitur-ikon svg,body.beranda #fiturBeranda .fitur-ikon .rg-3d{width:52px!important;height:52px!important}
+/* kartu Quran/Doa: lebih kecil, tidak ada yang kepotong */
+body.beranda .duo-kartu{margin-top:20px;gap:12px}
+body.beranda .duo-kartu .card{min-height:168px;padding:18px!important;border-radius:20px!important;box-sizing:border-box}
+body.beranda .duo-kartu h2{font-size:clamp(1.12rem,5.4vw,1.5rem);white-space:nowrap}
+body.beranda .duo-kartu h2::after{width:36px;margin-top:7px}
+body.beranda .duo-desc{font-size:.82rem;line-height:1.5;margin-top:10px;max-width:57%;padding-bottom:52px}
+body.beranda .duo-kartu .duo-ikon{right:8px;bottom:8px}
+body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg,body.beranda .duo-kartu .duo-ikon .rg-3d{width:74px!important;height:74px!important;display:block}
+body.beranda .duo-panah{left:18px;bottom:16px;width:38px;height:38px;font-size:1.05rem}
+/* banner Ramadhan lebih kecil */
+body.beranda #ramadhan{margin-top:18px}
+body.beranda .ramadhan-banner{gap:15px;padding:18px 20px;border-radius:19px}
+body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan svg,body.beranda .ramadhan-bulan .rg-3d{width:50px!important;height:50px!important}
+body.beranda .ramadhan-judul{font-size:clamp(1.05rem,4.6vw,1.4rem)}
+body.beranda #ramadhanHari{font-size:.94rem}
+/* menu bawah lebih kecil */
+body.beranda #menuBawah{padding:7px 6px calc(6px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0!important}
+body.beranda #menuBawah a{font-size:.76rem!important;gap:2px!important}
+body.beranda #menuBawah a .mb-ikon{width:46px;height:34px}
+body.beranda #menuBawah a .mb-ikon img,body.beranda #menuBawah a .mb-ikon svg,body.beranda #menuBawah a .mb-ikon .rg-3d{width:31px!important;height:31px!important}
+@media(max-width:560px){
+ body.beranda .hero{padding:20px 19px 78px!important}
+ body.beranda #lihatJadwalStrip{right:19px;bottom:18px;padding:10px 18px!important}
+ body.beranda #fiturBeranda .fitur-ikon,body.beranda #fiturBeranda .fitur-ikon img,body.beranda #fiturBeranda .fitur-ikon svg,body.beranda #fiturBeranda .fitur-ikon .rg-3d{width:45px!important;height:45px!important}
+ body.beranda #fiturBeranda .fitur-item{font-size:.72rem}
+ body.beranda .duo-kartu .card{min-height:160px;padding:15px!important}
+ body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg,body.beranda .duo-kartu .duo-ikon .rg-3d{width:66px!important;height:66px!important}
+ body.beranda .duo-panah{left:15px;bottom:14px}
+}
+@media(max-width:360px){
+ body.beranda .duo-desc{font-size:.76rem;max-width:60%}
+ body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg,body.beranda .duo-kartu .duo-ikon .rg-3d{width:58px!important;height:58px!important}
+ body.beranda #fiturBeranda .fitur-judul::after{display:none}
+}
+body.beranda #fiturBeranda .fitur-item span:last-child{white-space:nowrap}
