@@ -446,3 +446,57 @@ body.beranda #fiturBeranda .fitur-item{flex:0 0 calc((100% - 60px)/5.6)!importan
 @media(max-width:360px){
   body.beranda #fiturBeranda .fitur-ikon,body.beranda #fiturBeranda .fitur-ikon img,body.beranda #fiturBeranda .fitur-ikon svg,body.beranda #fiturBeranda .fitur-ikon .rg-3d{width:40px!important;height:40px!important}
 }
+
+/* ===== HERO/KARTU/RAMADHAN PERSIS MOCKUP (Fariz 2026-12-30 putaran 3) =====
+   1) Tombol Lihat Jadwal Sholat paling kanan, sejajar baris tanggal Islam+Masehi.
+   2) Kartu Quran/Doa baris geser kanan, siap ditambah kartu menu lain.
+   3) Banner Ramadhan persis mockup + tombol Baca Doanya. Skala kecil tetap. */
+body.beranda .hero{padding-bottom:20px!important}
+body.beranda .hero-meta{flex-direction:row!important;align-items:flex-end;justify-content:space-between;gap:10px;width:100%}
+body.beranda .hero-meta-kiri{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0;flex:none}
+body.beranda #lihatJadwalStrip{position:static!important;float:none;margin:0 0 1px auto!important;flex:none;align-self:flex-end;white-space:nowrap}
+@media(max-width:560px){
+  body.beranda .hero{padding:20px 19px 18px!important}
+  body.beranda #lihatJadwalStrip{padding:9px 15px!important;font-size:.86rem;gap:6px}
+  body.beranda .hero #lokasiInfo{font-size:.92rem}
+  body.beranda .hero .hero-tanggal{font-size:.84rem}
+}
+@media(max-width:360px){
+  body.beranda #lihatJadwalStrip{padding:8px 11px!important;font-size:.78rem}
+  body.beranda .hero .hero-tanggal{font-size:.78rem;padding-left:32px}
+  body.beranda .hero #lokasiInfo{font-size:.86rem;gap:7px}
+}
+/* kartu Quran/Doa: geser kanan, kartu berikutnya mengintip */
+body.beranda .duo-kartu{
+  display:flex!important;overflow-x:auto!important;overflow-y:hidden;
+  gap:12px!important;padding:2px 2px 8px!important;margin-top:18px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+body.beranda .duo-kartu::-webkit-scrollbar{display:none}
+body.beranda .duo-kartu>section{flex:0 0 46.5%!important;scroll-snap-align:start;min-width:0}
+body.beranda .duo-kartu .card{width:100%;box-sizing:border-box}
+@media(min-width:700px){
+  body.beranda .duo-kartu>section{flex-basis:calc((100% - 24px)/3)!important}
+}
+/* Ramadhan persis mockup + Baca Doanya */
+body.beranda .ramadhan-banner{align-items:center}
+body.beranda .ramadhan-baca{
+  display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:7px 15px;
+  border-radius:999px;background:var(--emerald);color:#fdf8ec!important;
+  border:1px solid rgba(201,164,76,.75);font-size:.86rem;font-weight:800;
+  text-decoration:none;box-shadow:0 5px 14px rgba(7,64,47,.22);width:fit-content;
+}
+body.beranda .ramadhan-baca:active{filter:brightness(1.15)}
+body.beranda .ramadhan-masjid{
+  width:190px;height:96%;opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 130' fill='none' stroke='%230a4a36' stroke-width='1.5'%3E%3Cpath d='M110 26c7 16 30 22 30 48v56H80V74c0-26 23-32 30-48z'/%3E%3Cpath d='M110 26v-8M104 14a7 7 0 1 0 8 10 8.5 8.5 0 1 1-8-10z'/%3E%3Cpath d='M62 130V88c0-12 8-17 12-25 4 8 12 13 12 25v42M134 130V88c0-12 8-17 12-25 4 8 12 13 12 25v42'/%3E%3Cpath d='M28 130V74h10v56M182 130V74h10v56M24 74l9-14 9 14M178 74l9-14 9 14M33 60V48M187 60V48'/%3E%3Cpath d='M96 130v-26c0-8 6-12 14-18 8 6 14 10 14 18v26'/%3E%3Cpath d='M8 130h204'/%3E%3C/svg%3E") no-repeat bottom right/contain;
+}
+html[data-tema="gelap"] body.beranda .ramadhan-baca{background:#0b5a41}
+@media(max-width:360px){
+  body.beranda .hero-meta{gap:6px}
+  body.beranda #lihatJadwalStrip{padding:7px 9px!important;font-size:.7rem;gap:4px}
+  body.beranda .hero .hero-tanggal{font-size:.72rem;padding-left:30px}
+  body.beranda .hero .hero-tanggal::before{width:22px;height:22px}
+  body.beranda .hero #lokasiInfo{font-size:.8rem;gap:6px}
+  body.beranda .hero #lokasiInfo::before{width:22px;height:22px}
+}
