@@ -1,0 +1,258 @@
+/* TEMA KREM HANGAT RELIGIZZ — Fariz setuju item 2+3 (2026-12-30)
+   Krem hangat + putih sebagai dasar, emerald hanya aksen, emas tipis.
+   Berlaku sama web + APK. Dark mode tetap gelap (bagian bawah file).
+   Ikon 3D tidak difilter: warna asli di terang maupun gelap. */
+:root{
+  --krem:#faf4e6; --krem2:#f3e8cf; --putih:#fffdf7; --kartu:#fffdf8;
+  --emerald:#0a4a36; --emerald2:#0e6b4f; --emerald-terang:#12805f;
+  --emas:#c9a44c; --emas-tipis:rgba(201,164,76,.38); --garis:#ecdfc2;
+  --tinta:#33301f; --redup:#7d7057;
+}
+html{background:var(--krem)}
+body{
+  color:var(--tinta)!important;
+  background:
+    radial-gradient(ellipse 90% 42% at 50% -8%,rgba(201,164,76,.14),transparent 60%),
+    linear-gradient(180deg,#fbf6ea 0%,#faf4e6 38%,#f6ecd7 100%)!important;
+}
+h1,h2,h3{color:var(--emerald)!important}
+h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.01em}
+a{color:var(--emerald2)}
+.note{color:var(--redup)!important}
+.latin{color:var(--emerald2)!important}
+.arti{color:#5d5540!important}
+
+/* Header: krem tembus, garis emas tipis (posisi tidak diubah:
+   web sticky, APK static scroll-away dari header-bersama.js) */
+header{
+  background:rgba(250,244,230,.94)!important;
+  border-bottom:1px solid var(--emas-tipis)!important;
+  box-shadow:0 4px 18px rgba(122,96,40,.06)!important;
+}
+header nav a{
+  color:var(--emerald)!important;background:var(--putih)!important;
+  border:1px solid var(--garis)!important;font-weight:700;
+}
+header nav a:hover,header nav a.aktif{
+  background:var(--emerald)!important;color:#fdf8ec!important;border-color:var(--emerald)!important;
+}
+header .hdr-aksi button{
+  background:var(--putih)!important;border:1px solid var(--emas-tipis)!important;
+  box-shadow:0 3px 10px rgba(122,96,40,.10);
+}
+#hdrSalam{color:var(--emerald)!important}
+html.apk-religizz header{background:transparent!important;border-bottom:0!important;box-shadow:none!important}
+html.apk-religizz .hdr-apk-kiri #btnAkun{
+  background:var(--putih)!important;border:1px solid var(--emas-tipis)!important;
+  box-shadow:0 3px 10px rgba(122,96,40,.12);
+}
+
+/* Kartu & permukaan: putih hangat, garis krem, bayangan lembut */
+.card,.artikel-kartu,.sholat{
+  background:var(--kartu)!important;border:1px solid var(--garis)!important;
+  border-radius:22px!important;box-shadow:0 8px 26px rgba(122,96,40,.07)!important;
+}
+.sholat b{color:var(--emerald2)!important}
+.sholat.berikutnya{border-color:var(--emerald2)!important;background:#eef6ef!important}
+.artikel-kartu h3{color:var(--emerald)!important}
+input,select,textarea{
+  background:var(--putih)!important;border:1px solid var(--garis)!important;color:var(--tinta)!important;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(14,107,79,.35);outline-offset:1px}
+.btn{
+  background:linear-gradient(150deg,var(--emerald2),var(--emerald))!important;
+  color:#fdf8ec!important;border:1px solid var(--emerald)!important;
+  box-shadow:0 6px 16px rgba(10,74,54,.22);
+}
+.btn.ghost{
+  background:var(--putih)!important;color:var(--emerald)!important;
+  border:1px solid var(--emas-tipis)!important;box-shadow:none;
+}
+.pilih button{border:1px solid var(--garis)!important;background:var(--putih)!important;color:var(--emerald)!important}
+.pilih button.on{background:var(--emerald)!important;color:#fdf8ec!important;border-color:var(--emerald)!important}
+input[type=checkbox]{accent-color:var(--emerald2)}
+#tabelBulanan th{background:var(--emerald)!important}
+#tabelBulanan td{border-bottom:1px solid #f0e4c8!important}
+#tabelBulanan tr.hari-ini td{background:#f7ecd2!important;color:var(--emerald)!important}
+.agenda-item{border-bottom:1px solid #f0e4c8!important}
+
+/* Menu bawah: putih krem, garis emas tipis, aktif emerald */
+#menuBawah{
+  background:rgba(255,253,247,.97)!important;
+  border:1px solid var(--emas-tipis)!important;
+  box-shadow:0 -6px 24px rgba(122,96,40,.10)!important;
+}
+#menuBawah a{color:#6d6249!important}
+#menuBawah a.aktif{color:var(--emerald)!important;font-weight:900!important}
+
+/* ============ BERANDA TENANG (item 3, ikut mockup) ============ */
+main{padding-top:6px}
+section{margin-top:30px}
+
+/* Hero: satu kartu emerald besar & jelas di atas krem */
+.hero{
+  width:auto!important;margin:14px clamp(14px,3vw,40px) 4px!important;
+  padding:clamp(22px,5vw,40px) clamp(20px,5vw,44px) clamp(20px,4vw,32px)!important;
+  text-align:left!important;border-radius:28px!important;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 90% at 88% 8%,rgba(201,164,76,.20),transparent 55%),
+    linear-gradient(155deg,#0b5a41 0%,#07402f 55%,#053325 100%)!important;
+  border:1px solid rgba(201,164,76,.55)!important;
+  box-shadow:inset 0 0 0 1px rgba(253,248,236,.10),0 18px 42px rgba(7,64,47,.28)!important;
+  color:#fdf8ec;
+}
+.hero::after{ /* lengkung masjid garis emas tipis, kanan */
+  content:"";position:absolute;right:-26px;bottom:-8px;width:min(46%,300px);height:86%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220' fill='none' stroke='%23c9a44c' stroke-width='1.4'%3E%3Cpath d='M100 12c10 26 52 40 52 86v122H48V98c0-46 42-60 52-86z' opacity='.55'/%3E%3Cpath d='M100 34c8 20 38 32 38 66v120H62V100c0-34 30-46 38-66z' opacity='.35'/%3E%3Cpath d='M18 220V128c0-22 14-30 20-44 6 14 20 22 20 44v92M142 220v-92c0-22 14-30 20-44 6 14 20 22 20 44v92' opacity='.4'/%3E%3Ccircle cx='100' cy='10' r='4' opacity='.6'/%3E%3C/svg%3E") no-repeat bottom right/contain;
+  opacity:.5;pointer-events:none;
+}
+.hero>*{position:relative;z-index:1}
+.hero h1{display:none!important} /* logo besar di hero dihilangkan: tenang, tidak ramai */
+.hero-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(201,164,76,.65);color:#f3e3b8;font-size:.85rem;font-weight:700;
+  letter-spacing:.04em;background:rgba(253,248,236,.06);
+}
+.hero #nextPrayer{
+  font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#fdf8ec!important;
+  font-size:clamp(2.5rem,10vw,4.2rem)!important;line-height:1.05;margin:14px 0 2px;text-align:left;
+}
+.hero-jam-baris{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hero #heroJam{
+  font-family:Georgia,'Times New Roman',serif;font-weight:700;color:#fff!important;
+  font-size:clamp(3rem,13vw,5.4rem)!important;line-height:1.02;font-variant-numeric:tabular-nums;
+}
+.hero #countdown{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;
+  border:1px solid rgba(253,248,236,.4);background:rgba(253,248,236,.08);
+  color:#f7ecd2!important;font-size:clamp(.95rem,4vw,1.15rem)!important;font-weight:800;
+  font-variant-numeric:tabular-nums;margin:0!important;text-align:left;
+}
+.hero #countdown::before{content:"◷";color:var(--emas);font-weight:400}
+.hero-meta{margin-top:18px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.hero #lokasiInfo{
+  background:none!important;border:0!important;padding:2px 0!important;cursor:pointer;
+  color:#fdf8ec!important;font-size:1.02rem;font-weight:700;text-align:left;margin:0!important;
+}
+.hero .hero-tanggal{
+  margin:0!important;color:#e9dcbc!important;font-size:.95rem;font-weight:600;
+  display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;
+}
+.hero .hero-tanggal #masehiInfo{color:#cdbd93}
+.hero .hero-tanggal #masehiInfo::before{content:"·";margin-right:8px;color:var(--emas)}
+.hero .row{margin-top:16px!important}
+.hero .btn.ghost{background:rgba(253,248,236,.10)!important;color:#fdf8ec!important;border:1px solid rgba(201,164,76,.6)!important}
+.hero #statusPush{color:#e9dcbc!important}
+#lihatJadwalStrip{
+  display:inline-flex!important;align-items:center;gap:10px;margin:20px 0 0 auto!important;
+  padding:13px 26px!important;border-radius:999px!important;width:auto;
+  background:transparent!important;border:1.5px solid rgba(201,164,76,.8)!important;
+  color:#fdf8ec!important;font-weight:800;font-size:1rem;text-decoration:none;
+  float:right;position:relative;z-index:1;
+}
+#lihatJadwalStrip:active{background:rgba(201,164,76,.18)!important;filter:none!important}
+
+/* Fitur: ikon 3D tanpa kotak, 6 terlihat, sisanya geser */
+#fiturBeranda .fitur-judul h2{margin:0}
+#fiturBeranda .fitur-lainnya{
+  color:var(--emerald)!important;background:transparent!important;
+  border:1px solid var(--emas-tipis)!important;
+}
+#fiturBeranda .fitur-grid{gap:2px!important;padding:8px 0 4px!important}
+#fiturBeranda .fitur-item{
+  flex:0 0 calc((100% - 10px)/6)!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  min-height:0!important;padding:8px 1px!important;gap:7px!important;
+  color:var(--emerald)!important;font-size:.86rem;font-weight:700;
+}
+#fiturBeranda .fitur-item:hover,#fiturBeranda .fitur-item:focus-visible{
+  transform:translateY(-2px);box-shadow:none!important;outline:none;
+}
+#fiturBeranda .fitur-ikon{
+  width:56px!important;height:56px!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;font-size:2rem;
+}
+#fiturBeranda .fitur-ikon img,#fiturBeranda .fitur-ikon .rg-ikon{
+  width:56px!important;height:56px!important;object-fit:contain;
+  filter:drop-shadow(0 6px 8px rgba(122,96,40,.25));
+}
+@media(max-width:760px){
+  #fiturBeranda .fitur-ikon{width:50px!important;height:50px!important}
+  #fiturBeranda .fitur-ikon img,#fiturBeranda .fitur-ikon .rg-ikon{width:50px!important;height:50px!important}
+  #fiturBeranda .fitur-item{font-size:.8rem}
+}
+
+/* Kartu Quran + Doa sejajar */
+.duo-kartu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.duo-kartu>section{margin-top:0!important;display:flex}
+.duo-kartu .card{flex:1;display:flex;flex-direction:column;gap:8px;padding:22px!important}
+.duo-kartu h2{margin:0;font-size:clamp(1.25rem,5vw,1.7rem)}
+.duo-kartu h2::after{content:"";display:block;width:44px;height:2px;background:var(--emas);margin-top:9px;border-radius:2px}
+.duo-kartu .duo-ikon{font-size:2.7rem;line-height:1.1;margin-top:auto;padding-top:8px}
+.duo-kartu .duo-ikon img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(122,96,40,.25))}
+.duo-kartu .btn{align-self:flex-start;margin-top:6px}
+@media(max-width:560px){.duo-kartu{gap:10px}.duo-kartu .card{padding:17px!important}}
+
+/* Ramadhan: strip krem-emas lembut */
+#ramadhan .card{
+  background:linear-gradient(120deg,#f8ecd0,#f3e2ba 55%,#efe0bd)!important;
+  border:1px solid rgba(201,164,76,.55)!important;text-align:left!important;
+  padding:22px clamp(18px,4vw,30px)!important;
+}
+#ramadhan h2{margin-bottom:12px}
+#ramadhanHari{color:var(--emerald)!important;font-family:Georgia,'Times New Roman',serif}
+#ramadhanInfo{margin-left:0!important;margin-right:0!important;color:#6d5c33!important}
+#ramadhan .btn.ghost-ramadhan{background:transparent!important}
+
+/* ============ DARK MODE TETAP GELAP ============ */
+html[data-tema="gelap"]{background:#131711}
+html[data-tema="gelap"] body{
+  color:#f0e7d2!important;
+  background:radial-gradient(ellipse 90% 42% at 50% -8%,rgba(201,164,76,.10),transparent 60%),
+    linear-gradient(180deg,#171b15,#131711 45%,#10150f)!important;
+}
+html[data-tema="gelap"] h1,html[data-tema="gelap"] h2,html[data-tema="gelap"] h3{color:#e8c96a!important}
+html[data-tema="gelap"] header{background:rgba(22,26,20,.94)!important;border-bottom:1px solid rgba(201,164,76,.30)!important}
+html[data-tema="gelap"] header nav a{background:#1e241c!important;color:#e8dcc0!important;border-color:rgba(201,164,76,.30)!important}
+html[data-tema="gelap"] header nav a:hover,html[data-tema="gelap"] header nav a.aktif{background:var(--emerald2)!important;color:#fff!important}
+html[data-tema="gelap"] header .hdr-aksi button{background:#232a20!important;border-color:rgba(201,164,76,.35)!important;color:#f0e7d2}
+html[data-tema="gelap"] #hdrSalam{color:#e8c96a!important}
+html[data-tema="gelap"].apk-religizz header{background:transparent!important;border-bottom:0!important}
+html[data-tema="gelap"].apk-religizz .hdr-apk-kiri #btnAkun{background:#232a20!important;border-color:rgba(201,164,76,.35)!important}
+html[data-tema="gelap"] .card,html[data-tema="gelap"] .artikel-kartu,html[data-tema="gelap"] .sholat{
+  background:#1c221b!important;border-color:rgba(201,164,76,.28)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.35)!important;color:#f0e7d2;
+}
+html[data-tema="gelap"] .artikel-kartu h3{color:#e8c96a!important}
+html[data-tema="gelap"] .note{color:#b7ab8c!important}
+html[data-tema="gelap"] .arti{color:#cfc3a4!important}
+html[data-tema="gelap"] .latin{color:#5fd39a!important}
+html[data-tema="gelap"] input,html[data-tema="gelap"] select,html[data-tema="gelap"] textarea{
+  background:#1c221b!important;border-color:rgba(201,164,76,.35)!important;color:#f0e7d2!important;color-scheme:dark;
+}
+html[data-tema="gelap"] .btn.ghost{background:#1c221b!important;color:#e8c96a!important;border-color:rgba(201,164,76,.45)!important}
+html[data-tema="gelap"] .pilih button{background:#1c221b!important;color:#e8dcc0!important;border-color:rgba(201,164,76,.35)!important}
+html[data-tema="gelap"] .pilih button.on{background:var(--emerald2)!important;color:#fff!important}
+html[data-tema="gelap"] #menuBawah{background:rgba(24,29,22,.97)!important;border-color:rgba(201,164,76,.35)!important}
+html[data-tema="gelap"] #menuBawah a{color:#b7ab8c!important}
+html[data-tema="gelap"] #menuBawah a.aktif{color:#5fd39a!important}
+html[data-tema="gelap"] #fiturBeranda .fitur-item{background:transparent!important;color:#e8dcc0!important}
+html[data-tema="gelap"] #fiturBeranda .fitur-lainnya{color:#e8c96a!important;background:transparent!important;border-color:rgba(201,164,76,.45)!important}
+html[data-tema="gelap"] #ramadhan .card{
+  background:linear-gradient(120deg,#2a2413,#241e10 60%,#1f1a0e)!important;
+  border-color:rgba(201,164,76,.45)!important;
+}
+html[data-tema="gelap"] #ramadhanHari{color:#e8c96a!important}
+html[data-tema="gelap"] #ramadhanInfo{color:#cfc3a4!important}
+html[data-tema="gelap"] .hero{border-color:rgba(201,164,76,.5)!important}
+html[data-tema="gelap"] .hero h2,html[data-tema="gelap"] .hero #nextPrayer{color:#fdf8ec!important}
+/* poles mockup: scrollbar Fitur disembunyikan, logo header HP ringkas */
+#fiturBeranda .fitur-grid{scrollbar-width:none!important}
+#fiturBeranda .fitur-grid::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+  header .logo img{height:42px!important}
+  #hdrSalam{font-size:.95rem}
+  header{gap:8px!important;padding-top:9px!important;padding-bottom:9px!important}
+}
+.duo-kartu .card b{color:var(--emerald)!important}
+html[data-tema="gelap"] .duo-kartu .card b{color:#5fd39a!important}
