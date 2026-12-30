@@ -272,9 +272,11 @@ siap(function(){
     }
     muatHijriah();
     var sudahHijriah=false;
+    var diBeranda=document.body&&document.body.classList.contains("beranda");
     function paintSalam(){
       var nama=namaDepan();
-      salam.textContent="Assalamualaikum"+(nama?", "+nama:"");
+      if(diBeranda){salam.innerHTML="Assalamualaikum,<br><b>"+(nama||"Fariz")+"</b>";}
+      else salam.textContent="Assalamualaikum"+(nama?", "+nama:"");
     }
     paintSalam();
     var cekNama=setInterval(function(){if(!sudahHijriah)paintSalam();},1000);
@@ -285,7 +287,7 @@ siap(function(){
     /* Tanggal Islam naik dari bawah menggantikan Assalamualaikum,
        lalu berhenti di tanggal (Fariz 2026-12-30). */
     function gantiKeHijriah(){
-      if(!teksHijriah)return;
+      if(diBeranda||!teksHijriah)return;
       salam.style.animation="none";
       salam.style.transition="opacity .35s ease,transform .35s ease";
       salam.style.opacity="0";

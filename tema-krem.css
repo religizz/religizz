@@ -256,3 +256,96 @@ html[data-tema="gelap"] .hero h2,html[data-tema="gelap"] .hero #nextPrayer{color
 }
 .duo-kartu .card b{color:var(--emerald)!important}
 html[data-tema="gelap"] .duo-kartu .card b{color:#5fd39a!important}
+
+/* ===== BERANDA PERSIS MOCKUP (Fariz 2026-12-30: tanpa dikurangi/dilebihi) ===== */
+body.beranda{background:radial-gradient(ellipse 80% 30% at 50% 0,rgba(201,164,76,.16),transparent 60%),linear-gradient(180deg,#fdf9ef,#faf3e2 45%,#f7edd8)!important}
+body.beranda main{padding:0 clamp(14px,3.5vw,40px) 20px;max-width:1100px;margin:0 auto}
+body.beranda section{margin-top:26px}
+/* header: avatar lingkaran ring emas + Assalamualaikum, / nama besar; kanan lonceng+bulan lingkaran putih */
+html.apk-religizz body.beranda header{padding:16px clamp(14px,3.5vw,40px) 10px!important;align-items:center}
+html.apk-religizz body.beranda .hdr-apk-kiri{gap:14px}
+html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun{width:58px;height:58px;border:2px solid var(--emas);background:#fff8ea;box-shadow:0 4px 14px rgba(122,96,40,.18);overflow:hidden}
+html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun .rg-3d{width:44px!important;height:44px!important}
+body.beranda #hdrSalam{white-space:normal;line-height:1.12;font-weight:500;color:#4c5a50;font-size:1rem;animation-duration:1.2s}
+body.beranda #hdrSalam b{display:block;font-size:1.85rem;font-weight:800;color:var(--emerald);letter-spacing:.01em}
+body.beranda header .hdr-aksi{gap:12px}
+body.beranda header .hdr-aksi button{width:54px;height:54px;border-radius:50%;background:#fffdf7!important;border:0!important;box-shadow:0 5px 16px rgba(122,96,40,.16)}
+body.beranda header .hdr-aksi button img,body.beranda header .hdr-aksi button .rg-3d{width:30px!important;height:30px!important}
+/* hero persis mockup */
+body.beranda .hero{margin:12px clamp(14px,3.5vw,40px) 0!important;max-width:1100px;margin-left:auto!important;margin-right:auto!important;padding:30px 30px 26px!important;border-radius:28px!important;min-height:340px;box-sizing:border-box}
+body.beranda .hero::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,164,76,.45);border-radius:22px;pointer-events:none;z-index:0}
+body.beranda .hero::after{width:min(52%,360px);height:96%;right:0;bottom:0;opacity:.75}
+body.beranda .hero-pill{font-size:.92rem;padding:7px 16px}
+body.beranda .hero-pill-ikon{color:var(--emas)}
+body.beranda .hero #nextPrayer{font-size:clamp(3rem,12vw,4.6rem)!important;margin:18px 0 0}
+body.beranda .hero-jam-baris{align-items:flex-start;gap:12px}
+body.beranda .hero #heroJam{font-size:clamp(3.6rem,15vw,5.6rem)!important}
+body.beranda .hero-wib{color:#fdf8ec;font-weight:700;font-size:1.35rem;margin-top:22px;letter-spacing:.06em}
+body.beranda .hero #countdown{display:inline-flex;margin-top:16px!important;padding:8px 18px;font-size:1.02rem!important}
+body.beranda .hero .row,body.beranda .hero #statusPush{display:none!important}
+body.beranda .hero-meta{margin-top:26px;gap:10px}
+body.beranda .hero #lokasiInfo{font-size:1.08rem;display:flex;align-items:center;gap:12px}
+body.beranda .hero #lokasiInfo::before{content:"⌖";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(253,248,236,.14);color:#f3e3b8;font-size:1rem;flex:none}
+body.beranda .hero .hero-tanggal{flex-direction:column;gap:1px;align-items:flex-start;padding-left:42px;position:relative;font-size:1rem}
+body.beranda .hero .hero-tanggal::before{content:"▦";position:absolute;left:0;top:2px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(253,248,236,.14);color:#f3e3b8;font-size:.85rem}
+body.beranda .hero .hero-tanggal #masehiInfo{color:#e6cf9a}
+body.beranda .hero .hero-tanggal #masehiInfo::before{content:"";margin:0}
+body.beranda #lihatJadwalStrip{position:absolute;right:30px;bottom:26px;margin:0!important;padding:15px 30px!important;font-size:1.05rem;float:none}
+/* Fitur persis mockup */
+body.beranda #fiturBeranda .fitur-judul{display:flex;align-items:center;gap:18px}
+body.beranda #fiturBeranda .fitur-judul h2{font-family:inherit;font-size:1.9rem;font-weight:800}
+body.beranda #fiturBeranda .fitur-judul::after{content:"✦ ─────────";color:rgba(201,164,76,.65);letter-spacing:2px;font-size:.8rem;flex:1;text-align:right}
+body.beranda #fiturBeranda .fitur-grid{display:grid!important;grid-template-columns:repeat(6,1fr);overflow:visible!important;gap:2px!important;padding:16px 0 0!important}
+body.beranda #fiturBeranda .fitur-item{flex:none!important;font-size:.92rem;padding:4px 0!important}
+body.beranda #fiturBeranda .fitur-ikon,body.beranda #fiturBeranda .fitur-ikon img,body.beranda #fiturBeranda .fitur-ikon .rg-3d{width:62px!important;height:62px!important}
+/* kartu Quran/Doa persis mockup */
+body.beranda .duo-kartu{margin-top:26px;gap:16px}
+body.beranda .duo-kartu .card{position:relative;min-height:196px;padding:24px!important;border-radius:24px!important;overflow:hidden}
+body.beranda .duo-kartu h2{font-size:clamp(1.45rem,6vw,2rem)}
+body.beranda .duo-desc{color:#5d665c;font-size:1rem;line-height:1.55;margin:14px 0 0;max-width:55%}
+body.beranda .duo-kartu .duo-ikon{position:absolute;right:10px;bottom:6px;margin:0;padding:0}
+body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon .rg-3d{width:118px!important;height:118px!important}
+body.beranda .duo-panah{position:absolute;left:24px;bottom:22px;width:46px;height:46px;border-radius:50%;background:#fdf6e3;border:1px solid var(--garis);display:grid;place-items:center;color:var(--emerald);font-size:1.25rem;text-decoration:none}
+/* banner Ramadhan persis mockup */
+body.beranda #ramadhan{margin-top:22px}
+body.beranda .ramadhan-banner{position:relative;display:flex;align-items:center;gap:20px;padding:24px 28px;border-radius:22px;text-decoration:none;overflow:hidden;background:linear-gradient(115deg,#fbeed3,#f6dfae 55%,#f3d9a4);border:1px solid rgba(201,164,76,.6);box-shadow:0 10px 26px rgba(122,96,40,.12)}
+body.beranda .ramadhan-bulan{font-size:3.4rem;line-height:1;filter:drop-shadow(0 6px 8px rgba(122,96,40,.35))}
+body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan .rg-3d{width:72px!important;height:72px!important}
+body.beranda .ramadhan-teks{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+body.beranda .ramadhan-judul{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.35rem,5.5vw,1.9rem);font-weight:700;color:var(--emerald)}
+body.beranda #ramadhanHari{color:#9a742f;font-size:1.08rem;font-weight:600}
+body.beranda .ramadhan-masjid{position:absolute;right:8px;bottom:0;width:180px;height:88%;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' fill='none' stroke='%230a4a36' stroke-width='1.6'%3E%3Cpath d='M100 18c8 18 34 26 34 54v48H66V72c0-28 26-36 34-54z'/%3E%3Cpath d='M30 120V76c0-14 9-19 13-28 4 9 13 14 13 28v44M144 120V76c0-14 9-19 13-28 4 9 13 14 13 28v44'/%3E%3C/svg%3E") no-repeat bottom right/contain}
+body.beranda #hasilAgendaSholat{display:none!important}
+/* menu bawah persis mockup */
+#menuBawah{border-radius:26px 26px 0 0!important;padding:10px 8px calc(8px + env(safe-area-inset-bottom))!important}
+#menuBawah a{position:relative;gap:3px!important;font-size:.85rem!important}
+#menuBawah a .mb-ikon{width:52px;height:40px;display:grid;place-items:center;border-radius:999px}
+#menuBawah a .mb-ikon img,#menuBawah a .mb-ikon .rg-3d{width:38px!important;height:38px!important}
+#menuBawah a.aktif .mb-ikon{background:#dff2e4}
+#menuBawah a.aktif::after{content:"";position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--emas)}
+html[data-tema="gelap"] body.beranda #hdrSalam{color:#cfc3a4}html[data-tema="gelap"] body.beranda #hdrSalam b{color:#e8c96a}
+html[data-tema="gelap"] body.beranda .duo-desc{color:#b7ab8c}
+html[data-tema="gelap"] #menuBawah a.aktif .mb-ikon{background:#1e3a2c}
+@media(max-width:560px){
+ body.beranda .hero{padding:24px 22px 96px!important;min-height:0}
+ body.beranda #lihatJadwalStrip{right:22px;bottom:22px;padding:13px 22px!important}
+ body.beranda #fiturBeranda .fitur-ikon,body.beranda #fiturBeranda .fitur-ikon img,body.beranda #fiturBeranda .fitur-ikon .rg-3d{width:52px!important;height:52px!important}
+ body.beranda #fiturBeranda .fitur-item{font-size:.8rem}
+ body.beranda .duo-kartu .card{min-height:186px;padding:19px!important}
+ body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon .rg-3d{width:96px!important;height:96px!important}
+ body.beranda .duo-panah{left:19px;bottom:18px}
+}
+/* poles mockup putaran 2 */
+body.beranda .hero{width:calc(100% - clamp(28px,7vw,80px))!important;box-sizing:border-box}
+body.beranda .duo-kartu h2{font-size:1.42rem;white-space:nowrap}
+body.beranda .duo-desc{max-width:60%;font-size:.94rem}
+body.beranda .ramadhan-judul{white-space:nowrap;font-size:clamp(1.15rem,5vw,1.55rem)}
+body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan .rg-3d{width:60px!important;height:60px!important}
+body.beranda header .hdr-aksi button .rg-3d,body.beranda header .hdr-aksi button img{width:32px!important;height:32px!important}
+html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun .rg-3d,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img{width:46px!important;height:46px!important}
+body.beranda header .hdr-aksi button img,body.beranda header .hdr-aksi button svg{width:34px!important;height:34px!important}
+html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun img,html.apk-religizz body.beranda .hdr-apk-kiri #btnAkun svg{width:48px!important;height:48px!important}
+body.beranda .duo-desc{font-size:.88rem;max-width:56%}
+body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg{width:94px!important;height:94px!important}
+body.beranda .duo-desc{position:relative;z-index:2;font-size:.84rem;max-width:54%}
+body.beranda .duo-kartu .duo-ikon img,body.beranda .duo-kartu .duo-ikon svg{width:86px!important;height:86px!important}
