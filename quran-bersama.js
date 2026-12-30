@@ -180,11 +180,9 @@ function paintPemutar(){
   if(bar)bar.style.width=(putarSuratState.faseBismillah?0:Math.round((putarSuratState.idx+1)/putarSuratState.total*100))+"%";
   if(stop)stop.disabled=false;
 }
-function gulirKeAyat(el){
+function areaAmanAyat(){
   // Area aman layar: di bawah header/pill kembali (atas) dan di atas
-  // pemutar mengambang bawah di HP (bawah). Ayat yang sudah tampil
-  // utuh di area aman tidak digeser sama sekali; ayat yang kepotong
-  // digeser seminimal mungkin, ayat panjang disejajarkan atasnya.
+  // pemutar mengambang bawah di HP (bawah).
   const hdr=document.querySelector("header");
   const pemutar=$("pemutarSurat");
   const kembali=document.querySelector(".kembali-surat");
@@ -196,13 +194,86 @@ function gulirKeAyat(el){
     if(posisi==="sticky")atas+=pemutar.offsetHeight+10;
     else if(posisi==="fixed")bawah=pemutar.offsetHeight+24;
   }
+  return {atas:atas,batasBawah:window.innerHeight-bawah};
+}
+function gulirKeAyat(el){
+  // Ayat yang sudah tampil utuh di area aman tidak digeser sama
+  // sekali; ayat yang kepotong digeser seminimal mungkin, ayat
+  // panjang disejajarkan atasnya.
+  const aman=areaAmanAyat();
   const r=el.getBoundingClientRect();
-  const batasBawah=window.innerHeight-bawah;
   let geser=0;
-  if(r.height>batasBawah-atas||r.top<atas)geser=r.top-atas;
-  else if(r.bottom>batasBawah)geser=r.bottom-batasBawah;
+  if(r.height>aman.batasBawah-aman.atas||r.top<aman.atas)geser=r.top-aman.atas;
+  else if(r.bottom>aman.batasBawah)geser=r.bottom-aman.batasBawah;
   if(Math.abs(geser)>2)window.scrollTo({top:Math.max(0,window.scrollY+geser),behavior:"smooth"});
 }
+/* Fariz 2026-12-30: ayat panjang yang sedang di-play, layar scroll
+   otomatis bertahap mengikuti bagian yang sedang dibaca selama audio
+   ayat itu berjalan — bukan hanya loncat ke awal ayat. Titik baca
+   dipetakan dari progres audio (currentTime/duration) ke blok Arab
+   ayat itu dan dijaga di sekitar 40% area aman (di atas pemutar
+   bawah). Ayat pendek yang muat di area aman tidak diikuti (tetap
+   seperti sebelumnya). Pause = scroll berhenti, lanjut = meneruskan.
+   Scroll manual user tidak dilawan: ikuti berhenti 4 detik, lalu
+   kembali pelan-pelan (langkah per frame dibatasi). */
+let ikutiAyatState=null; // {el,audio,raf,manualSampai}
+function hentikanIkutiAyat(){
+  if(ikutiAyatState&&ikutiAyatState.raf)cancelAnimationFrame(ikutiAyatState.raf);
+  ikutiAyatState=null;
+}
+function mulaiIkutiAyat(el,audio){
+  hentikanIkutiAyat();
+  if(!el||!audio)return;
+  const aman=areaAmanAyat();
+  if(el.getBoundingClientRect().height<=aman.batasBawah-aman.atas+40)return; // ayat pendek: tidak perlu diikuti
+  const st={el:el,audio:audio,raf:0,manualSampai:0,yTerakhir:null};
+  ikutiAyatState=st;
+  // Ayat panjang yang masih jauh di luar layar: langsung ke atasnya,
+  // jangan bergeser halus melewati ratusan ayat.
+  const rAwal=el.getBoundingClientRect();
+  if(rAwal.top>window.innerHeight||rAwal.bottom<0)
+    window.scrollTo({top:Math.max(0,window.scrollY+rAwal.top-aman.atas),behavior:"auto"});
+  const langkah=()=>{
+    if(ikutiAyatState!==st)return;
+    st.raf=requestAnimationFrame(langkah);
+    const a=st.audio;
+    if(!a||a.ended||a.paused){st.yTerakhir=window.scrollY;return;} // pause: scroll ikut berhenti
+    // Scroll manual terdeteksi juga dari posisi layar yang berubah
+    // sendiri (sentuh/wheel/geser scrollbar), bukan hanya event-nya.
+    if(st.yTerakhir!=null&&Math.abs(window.scrollY-st.yTerakhir)>40)
+      st.manualSampai=Date.now()+4000;
+    st.yTerakhir=window.scrollY;
+    if(Date.now()<st.manualSampai)return; // user sedang scroll manual
+    if(!isFinite(a.duration)||a.duration<=0)return;
+    const aman2=areaAmanAyat();
+    const tinggiAman=aman2.batasBawah-aman2.atas;
+    const r=st.el.getBoundingClientRect();
+    if(r.height<=tinggiAman+40)return;
+    const arab=st.el.querySelector(".arab")||st.el;
+    const ra=arab.getBoundingClientRect();
+    const progres=Math.max(0,Math.min(1,a.currentTime/a.duration));
+    // Titik baca di blok Arab; jaga di 40% area aman dari atas.
+    const titikBaca=window.scrollY+ra.top+progres*ra.height;
+    const awalY=window.scrollY+r.top-aman2.atas;
+    const akhirY=window.scrollY+r.bottom-aman2.batasBawah;
+    let target=titikBaca-(aman2.atas+tinggiAman*0.4);
+    target=Math.max(awalY,Math.min(akhirY,target));
+    const selisih=target-window.scrollY;
+    if(Math.abs(selisih)<0.5)return;
+    // Bergerak halus bertahap, tidak pernah melompat kasar.
+    const geser=Math.max(-2.5,Math.min(2.5,selisih*0.08));
+    window.scrollTo({top:Math.max(0,window.scrollY+geser),behavior:"auto"});
+    st.yTerakhir=window.scrollY;
+  };
+  st.raf=requestAnimationFrame(langkah);
+}
+["wheel","touchmove"].forEach(ev=>window.addEventListener(ev,()=>{
+  if(ikutiAyatState)ikutiAyatState.manualSampai=Date.now()+4000;
+},{passive:true}));
+window.addEventListener("keydown",e=>{
+  if(ikutiAyatState&&["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"].indexOf(e.key)>-1)
+    ikutiAyatState.manualSampai=Date.now()+4000;
+});
 function sorotAyatDiputar(idx,scroll){
   document.querySelectorAll(".ayat-diputar").forEach(el=>el.classList.remove("ayat-diputar"));
   if(idx==null||!surahAktif)return;
@@ -212,6 +283,7 @@ function sorotAyatDiputar(idx,scroll){
   if(scroll)gulirKeAyat(el);
 }
 function hentikanPutarSurat(){
+  hentikanIkutiAyat();
   if(audioAyat){audioAyat.onended=null;audioAyat.onerror=null;audioAyat.pause();}
   putarSuratState=null;audioBerikutnya=null;
   resetAudioBtn();sorotAyatDiputar(null,false);paintPemutar();
@@ -227,6 +299,7 @@ function mulaiPutarSurat(dariIdx){
 }
 function mainkanBismillahSurat(){
   if(!putarSuratState||!surahAktif)return;
+  hentikanIkutiAyat();
   putarSuratState.idx=0;putarSuratState.jeda=false;putarSuratState.faseBismillah=true;
   if(audioAyat){audioAyat.onended=null;audioAyat.onerror=null;audioAyat.pause();}
   resetAudioBtn();
@@ -270,6 +343,7 @@ function mainkanAyatSurat(idx,scroll){
   const btnAyat=document.querySelector('[data-tool="audio"][data-ayat="'+a.no+'"]');
   if(btnAyat){audioBtn=btnAyat;const i=btnAyat.querySelector(".audio-ikon");if(i)i.textContent="⏸";}
   sorotAyatDiputar(idx,scroll);
+  mulaiIkutiAyat($("ayat-"+a.no),audioAyat);
   paintPemutar();
   const berikut=surahAktif.ayat[idx+1];
   audioBerikutnya=berikut?new Audio(urlAudioAyat(berikut)):null;
@@ -323,9 +397,9 @@ function putarAudioAyat(a,btn){
   audioAyat=new Audio(urlAudioAyat(a));
   audioBtn=btn;btn.querySelector(".audio-ikon").textContent="⏸";
   const elAyat=$("ayat-"+a.no);
-  if(elAyat){document.querySelectorAll(".ayat-diputar").forEach(x=>x.classList.remove("ayat-diputar"));elAyat.classList.add("ayat-diputar");gulirKeAyat(elAyat);}
-  audioAyat.onended=()=>{resetAudioBtn();sorotAyatDiputar(null,false);};
-  audioAyat.onerror=()=>{resetAudioBtn();sorotAyatDiputar(null,false);toastQuran("⚠️ Audio ayat gagal dimuat, coba lagi");};
+  if(elAyat){document.querySelectorAll(".ayat-diputar").forEach(x=>x.classList.remove("ayat-diputar"));elAyat.classList.add("ayat-diputar");gulirKeAyat(elAyat);mulaiIkutiAyat(elAyat,audioAyat);}
+  audioAyat.onended=()=>{hentikanIkutiAyat();resetAudioBtn();sorotAyatDiputar(null,false);};
+  audioAyat.onerror=()=>{hentikanIkutiAyat();resetAudioBtn();sorotAyatDiputar(null,false);toastQuran("⚠️ Audio ayat gagal dimuat, coba lagi");};
   audioAyat.play().catch(()=>{resetAudioBtn();toastQuran("⚠️ Audio ayat gagal diputar");});
 }
 /* pemutarSuratSelesai */
