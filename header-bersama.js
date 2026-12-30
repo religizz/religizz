@@ -202,8 +202,8 @@ siap(function(){
     document.documentElement.classList.add("apk-religizz");
     var cssApk=document.createElement("style");cssApk.id="headerApkCss";
     cssApk.textContent=
-    "html.apk-religizz header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:120;border-bottom:0!important;box-shadow:none!important;transform:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:transform}"+
-    "html.apk-religizz,html.apk-religizz body{overflow-x:clip}"+
+    "html.apk-religizz header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:120;border-bottom:0!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"+
+    "html.apk-religizz,html.apk-religizz body{overflow-x:clip!important}"+
     "html.apk-religizz body{padding-top:var(--hdrApkTinggi,69px)}"+
     "html.apk-religizz header .logo,html.apk-religizz header>nav:not(#panelMenuDesktop),html.apk-religizz #btnPengaturan,html.apk-religizz #btnAgendaHdr,html.apk-religizz #btnKiblatHdr,html.apk-religizz #btnMenuDesktop{display:none!important}"+
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
@@ -226,6 +226,7 @@ siap(function(){
     "html[data-tema=\"gelap\"] #panelRiwayatNotif .rn-item{background:#262115;border-color:#8a6508}"+
     "html[data-tema=\"gelap\"] #panelRiwayatNotif .rn-item b{color:#e8c96a}";
     document.head.appendChild(cssApk);
+    if(header.parentNode!==document.body)document.body.insertBefore(header,document.body.firstChild);
     var kiri=header.querySelector(".hdr-apk-kiri")||document.createElement("div");kiri.className="hdr-apk-kiri";
     var salam=document.getElementById("hdrSalam")||document.createElement("div");salam.id="hdrSalam";salam.setAttribute("aria-live","polite");if(!salam.textContent)salam.textContent="Assalamualaikum";
     kiri.appendChild(akun);kiri.appendChild(salam);
@@ -238,26 +239,10 @@ siap(function(){
       document.documentElement.style.setProperty("--hdrApkTinggi",suratPenuh?"0px":((header.offsetHeight||64)+5)+"px"); /* margin 5px header-section (Fariz 2026-12-30) */
     }
     ukurHeader();window.addEventListener("resize",ukurHeader);setTimeout(ukurHeader,300);
-    /* Fariz 2026-12-30: header masih ikut ke bawah saat scroll di HP-nya
-       walau position:fixed. Di WebView lama fixed bisa berperilaku seperti
-       absolute (overflow/transform leluhur). Koreksi diri: ukur posisi
-       header tiap scroll; bila bergeser dari atas, geser balik sejumlah
-       itu. Bila fixed bekerja normal, koreksi tetap 0. */
-    var koreksiPin=0,pinTerjadwal=false;
-    function pinHeader(){
-      pinTerjadwal=false;
-      if(path.indexOf("surat.html")>-1&&window.innerWidth<=760)return;
-      var atas=header.getBoundingClientRect().top;
-      if(Math.abs(atas)>0.5){
-        koreksiPin+=-atas;
-        header.style.transform="translateY("+koreksiPin+"px)";
-      }
-    }
-    function jadwalPin(){if(!pinTerjadwal){pinTerjadwal=true;requestAnimationFrame(pinHeader);}}
-    window.addEventListener("scroll",jadwalPin,{passive:true});
-    document.addEventListener("scroll",jadwalPin,{passive:true,capture:true});
-    window.addEventListener("resize",jadwalPin);
-    jadwalPin();setTimeout(jadwalPin,350);
+    /* Header fixed murni tanpa koreksi transform (Fariz 2026-12-30:
+       koreksi pin translateY tiap scroll membuat header terlihat ngikut.
+       Penyebab fixed gagal: overflow-x:hidden html/body + transform
+       animasi slide tertahan; keduanya sudah dibersihkan di semua halaman). */
     /* Salam fade-in 5 detik, lalu tanggal Hijriah dan BERHENTI di situ
        (Fariz 2026-12-30: tidak kembali ke Assalamualaikum).
        Tanggal mengikuti kalender Islam Aladhan (sama seperti beranda),
