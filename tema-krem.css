@@ -584,3 +584,149 @@ html.header-mockup header .hdr-aksi #btnNotifHdr,html.header-mockup header .hdr-
 
 /* Panah kartu Quran/Doa jadi emas di dark (Fariz 2026-12-30) */
 html[data-tema="gelap"] body.beranda .duo-panah{color:#e8c96a;border-color:rgba(201,164,76,.65);background:rgba(201,164,76,.14)}
+
+/* ===== SEDIKIT LIQUID GLASS (Fariz 2026-12-30: "tambahkan sedikit liquid") =====
+   Sedikit saja: aliran emerald-emas sangat tipis di latar + kilau kaca lembut
+   di kartu/header/menu bawah. Layout & warna dasar mockup tidak diubah.
+   Tanpa backdrop-filter (berat di HP): hanya gradasi + highlight + shadow
+   ringan; aliran latar = satu lapisan fixed yang bergeser pelan (transform). */
+body{background:transparent!important}
+body::before{
+  content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 38% at 12% 6%,rgba(18,128,95,.13),transparent 62%),
+    radial-gradient(ellipse 60% 42% at 88% 14%,rgba(201,164,76,.16),transparent 62%),
+    radial-gradient(ellipse 50% 36% at 78% 88%,rgba(18,128,95,.10),transparent 62%),
+    radial-gradient(ellipse 46% 34% at 8% 82%,rgba(201,164,76,.12),transparent 62%),
+    linear-gradient(180deg,#fdf8ec 0%,#faf4e6 42%,#f6ecd7 100%);
+  animation:rgLiquidAlir 30s ease-in-out infinite alternate;
+}
+@keyframes rgLiquidAlir{
+  from{transform:translate3d(-1.2%,-0.8%,0) scale(1)}
+  to{transform:translate3d(1.2%,1%,0) scale(1.035)}
+}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+/* kartu: kaca lembut — kilau diagonal tipis + garis cahaya di tepi atas */
+.card,.artikel-kartu,.sholat,.kartu,.doa-card,.kartu-asma{
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 38%,rgba(201,164,76,.05) 72%,rgba(18,128,95,.05)),
+    linear-gradient(165deg,#fffdf8,#fdfaf2 58%,#faf2e0)!important;
+  border:1px solid rgba(201,164,76,.38)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 24px -18px rgba(201,164,76,.35),0 10px 28px rgba(122,96,40,.09)!important;
+}
+body.beranda .duo-kartu .card{
+  background:
+    linear-gradient(150deg,rgba(255,255,255,.8),rgba(255,255,255,.15) 42%,rgba(201,164,76,.07) 78%,rgba(18,128,95,.06)),
+    linear-gradient(160deg,#fffdf8,#fdfaf2 55%,#fbf5e8)!important;
+}
+.ayat{
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 45%,rgba(201,164,76,.05)),
+    linear-gradient(165deg,#fffdf8,#fdf8ec)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 6px 18px rgba(122,96,40,.06)!important;
+}
+/* hero: kilau kaca di atas emerald mockup (warna dasar tetap) */
+body.beranda .hero,.hero{
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 34%,transparent 58%),
+    radial-gradient(ellipse 65% 85% at 90% 6%,rgba(201,164,76,.18),transparent 55%),
+    radial-gradient(ellipse 55% 70% at 4% 100%,rgba(18,128,95,.35),transparent 60%),
+    linear-gradient(160deg,#03503e 0%,#024a3a 48%,#013f31 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.28),inset 0 0 0 1px rgba(253,248,236,.08),0 16px 38px rgba(1,63,49,.30)!important;
+}
+body.beranda .ramadhan-banner{
+  background:
+    linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 45%,transparent 70%),
+    linear-gradient(115deg,#feeed4 0%,#fbeac8 38%,#fddcac 72%,#f8d7a3 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 10px 26px rgba(160,116,44,.14)!important;
+}
+/* header: tombol avatar/lonceng/bulan berkilau kaca */
+html.header-mockup .hdr-apk-kiri #btnAkun,html.header-mockup header .hdr-aksi button{
+  background:linear-gradient(155deg,#ffffff,#fff8ea 55%,#f7ecd2)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -8px 14px -10px rgba(201,164,76,.55),0 5px 16px rgba(122,96,40,.16)!important;
+}
+/* menu bawah: kaca krem tembus lembut + cahaya tepi atas */
+#menuBawah{
+  background:linear-gradient(180deg,rgba(255,253,247,.94),rgba(252,246,239,.88) 55%,rgba(247,236,210,.92))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 10px 18px -14px rgba(201,164,76,.5),0 -8px 26px rgba(122,96,40,.12)!important;
+}
+#menuBawah a.aktif .mb-ikon{
+  background:linear-gradient(155deg,#eefaf0,#dff2e4 60%,#cdeeda)!important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(14,107,79,.14);
+}
+/* tombol & input: kilau tipis, teks tetap terbaca */
+.btn{
+  background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),linear-gradient(150deg,var(--emerald2),var(--emerald))!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.35),0 6px 16px rgba(10,74,54,.22)!important;
+}
+.btn.ghost,.pilih button,input,select,textarea{
+  background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,250,238,.65))!important;
+  box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(122,96,40,.06);
+}
+.pilih button.on{background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),linear-gradient(150deg,var(--emerald2),var(--emerald))!important}
+body.beranda .duo-panah{
+  background:linear-gradient(155deg,#ffffff,#fdf6e3 65%,#f7ecd2)!important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(122,96,40,.14);
+}
+/* ===== liquid di dark: aliran + kilau tetap tipis di atas gelap ===== */
+html[data-tema="gelap"] body::before{
+  background:
+    radial-gradient(ellipse 55% 38% at 12% 6%,rgba(18,128,95,.16),transparent 62%),
+    radial-gradient(ellipse 60% 42% at 88% 14%,rgba(201,164,76,.13),transparent 62%),
+    radial-gradient(ellipse 50% 36% at 78% 88%,rgba(18,128,95,.12),transparent 62%),
+    radial-gradient(ellipse 46% 34% at 8% 82%,rgba(201,164,76,.09),transparent 62%),
+    linear-gradient(180deg,#171b15,#131711 45%,#10150f);
+}
+html[data-tema="gelap"] .card,html[data-tema="gelap"] .artikel-kartu,html[data-tema="gelap"] .sholat,
+html[data-tema="gelap"] .kartu,html[data-tema="gelap"] .doa-card,html[data-tema="gelap"] .kartu-asma{
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 40%,rgba(201,164,76,.05) 78%),
+    linear-gradient(165deg,#1e251d,#1a2019)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.14),0 10px 28px rgba(0,0,0,.35)!important;
+}
+html[data-tema="gelap"] body.beranda .duo-kartu .card{
+  background:
+    linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(201,164,76,.06) 82%),
+    linear-gradient(160deg,#1e251d,#1a2019)!important;
+}
+html[data-tema="gelap"] .ayat{
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%,rgba(201,164,76,.04)),
+    linear-gradient(165deg,#1c221b,#181e17)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.12),0 6px 18px rgba(0,0,0,.3)!important;
+}
+html[data-tema="gelap"] body.beranda .ramadhan-banner{
+  background:
+    linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 48%,transparent 72%),
+    linear-gradient(115deg,#2c2514,#261f11 60%,#211a0d)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.16),0 10px 26px rgba(0,0,0,.35)!important;
+}
+html[data-tema="gelap"].header-mockup .hdr-apk-kiri #btnAkun,
+html[data-tema="gelap"].header-mockup header .hdr-aksi button{
+  background:linear-gradient(155deg,#2e2a1c,#262115 60%,#1f1b11)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.18),0 5px 16px rgba(0,0,0,.4)!important;
+}
+html[data-tema="gelap"] #menuBawah{
+  background:linear-gradient(180deg,rgba(32,38,29,.95),rgba(24,29,22,.92) 60%,rgba(20,25,18,.95))!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.14),0 -8px 26px rgba(0,0,0,.4)!important;
+}
+html[data-tema="gelap"] #menuBawah a.aktif .mb-ikon{
+  background:linear-gradient(155deg,#26503a,#1e3a2c 65%,#18301f)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.2),0 4px 10px rgba(0,0,0,.35);
+}
+html[data-tema="gelap"] .btn.ghost,html[data-tema="gelap"] .pilih button,
+html[data-tema="gelap"] input,html[data-tema="gelap"] select,html[data-tema="gelap"] textarea{
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#1c221b!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.12);
+}
+html[data-tema="gelap"] body.beranda .duo-panah{
+  background:linear-gradient(155deg,rgba(201,164,76,.28),rgba(201,164,76,.12))!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.25),0 4px 12px rgba(0,0,0,.35);
+}
+/* liquid: menangkan aturan kartu duo + menu bawah APK yang lebih spesifik */
+body.beranda .duo-kartu .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 24px -18px rgba(201,164,76,.35),0 10px 28px rgba(122,96,40,.09)!important}
+html[data-tema="gelap"] body.beranda .duo-kartu .card{box-shadow:inset 0 1px 0 rgba(253,248,236,.14),0 10px 28px rgba(0,0,0,.35)!important}
+html.apk-religizz #menuBawah{background:linear-gradient(180deg,rgba(255,253,247,.94),rgba(252,246,239,.88) 55%,rgba(247,236,210,.92))!important}
+html[data-tema="gelap"].apk-religizz #menuBawah{background:linear-gradient(180deg,rgba(32,38,29,.95),rgba(24,29,22,.92) 60%,rgba(20,25,18,.95))!important}
+html.apk-religizz #menuBawah a.aktif .mb-ikon{background:linear-gradient(155deg,#eefaf0,#dff2e4 60%,#cdeeda)!important}
+html[data-tema="gelap"].apk-religizz #menuBawah a.aktif .mb-ikon{background:linear-gradient(155deg,#26503a,#1e3a2c 65%,#18301f)!important}
