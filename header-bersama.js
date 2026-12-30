@@ -256,7 +256,7 @@ siap(function(){
     function paintSalam(){
       var nama=namaDepan();
       var html=nama?"Assalamualaikum,<br><b>"+escSalam(nama)+"</b>"
-        :"Assalamualaikum,<br><span class=\"hdr-masuk\">Masuk dengan Gmail \u203a</span>";
+        :"Assalamualaikum,<br><span class=\"hdr-masuk\">Masuk \u203a</span>";
       if(html!==salamTerakhir){salamTerakhir=html;salam.innerHTML=html;}
     }
     paintSalam();

@@ -46,7 +46,7 @@ h1{color:#8a6508;margin:6px 0}
 .chip-radius.aktif,.chip-jenis.aktif,.chip-urut.aktif{background:linear-gradient(135deg,#d4a017,#1e7a46);color:#fff;border-color:#1e7a46}
 html[data-tema="gelap"] .chip-radius,html[data-tema="gelap"] .chip-jenis,html[data-tema="gelap"] .chip-urut{background:#262115;color:#e8c96a}
 html[data-tema="gelap"] .chip-radius.aktif,html[data-tema="gelap"] .chip-jenis.aktif,html[data-tema="gelap"] .chip-urut.aktif{color:#fff}
-#ringkasFilter{font-weight:700;color:#8a6508;font-size:.92rem} .baris-aksi-masjid{display:flex;flex-wrap:nowrap;gap:8px}.baris-aksi-masjid>*{flex:1;min-width:0;white-space:nowrap;text-align:center;text-decoration:none;padding-left:6px;padding-right:6px}@media(max-width:760px){.baris-aksi-masjid>*{font-size:.86rem}}
+#ringkasFilter{font-weight:700;color:#8a6508;font-size:.92rem} .baris-aksi-masjid{display:flex;flex-wrap:nowrap;gap:8px}.baris-aksi-masjid>*{min-width:0;white-space:nowrap;text-align:center;text-decoration:none;padding-left:6px;padding-right:6px;overflow:hidden}.baris-aksi-masjid #btnCariKota{flex:.8}.baris-aksi-masjid #btnFilter{flex:.9}.baris-aksi-masjid #btnTambahMasjid{flex:1.8}@media(max-width:760px){.baris-aksi-masjid{gap:6px}.baris-aksi-masjid>*{font-size:clamp(.68rem,3.5vw,.86rem);padding-left:4px;padding-right:4px}}
 #panelFilter{margin-top:14px;border:1.5px solid #ecd28a;border-radius:16px;padding:14px 16px;background:rgba(255,253,245,.85)}
 #panelFilter .filter-judul{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:900;color:#8a6508;margin-bottom:4px}
 #btnTutupFilter{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid #d4a017;background:#fff;color:#8a6508;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
@@ -128,7 +128,7 @@ html[data-tema="gelap"] #menuBawah a{color:#e8c96a}html[data-tema="gelap"] #menu
 try{document.documentElement.classList.add("header-mockup");var st0=document.createElement("style");st0.textContent="html.header-mockup header .logo,html.header-mockup header>nav,html.header-mockup #btnPengaturan,html.header-mockup #btnMenuDesktop{display:none!important}html.header-mockup header{position:static!important}";document.head.appendChild(st0);if(window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent)){document.documentElement.classList.add("apk-religizz");
 var st=document.createElement("style");st.textContent="html.apk-religizz header{position:static!important;margin-bottom:5px;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.apk-religizz body{padding-top:0}html.apk-religizz header .logo,html.apk-religizz #btnPengaturan,html.apk-religizz #btnMenuDesktop{display:none!important}html.apk-religizz header{border-bottom:0!important;box-shadow:none!important}#hdrSalam{display:none}html.apk-religizz #hdrSalam{display:block;opacity:0;animation:hdrSalamNaik 5s ease forwards;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem}html[data-tema=\"gelap\"].apk-religizz #hdrSalam{color:#e8c96a}html.apk-religizz .hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}html.apk-religizz .hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+(location.pathname.indexOf("surat.html")>-1&&innerWidth<=760?"html.apk-religizz body{padding-top:0}":"");
 st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}";window.__hdrSalamMulai=Date.now();document.head.appendChild(st);}}catch(e){}</script>
-<style id="transisiGeser">html,body{overflow-x:clip}main,.hero{animation:geserKiri .45s cubic-bezier(.22,.8,.3,1) backwards}@keyframes geserKiri{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}</style><link rel="stylesheet" href="tema-krem.css?v=20261230hdrall2"></head><body>
+<style id="transisiGeser">html,body{overflow-x:clip}main,.hero{animation:geserKiri .45s cubic-bezier(.22,.8,.3,1) backwards}@keyframes geserKiri{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}</style><link rel="stylesheet" href="tema-krem.css?v=20261230masuk1"></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
 <div id="hdrSalam" aria-live="polite">Assalamualaikum</div>
@@ -161,7 +161,7 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
 <div class="baris baris-aksi-masjid" style="margin-top:12px">
 <button id="btnCariKota" type="button" class="btn btn-garis">🔍 Cari</button>
 <button id="btnFilter" type="button" class="btn btn-garis" aria-expanded="false" aria-controls="panelFilter">🔎 Filter</button>
-<a id="btnTambahMasjid" class="btn btn-garis" href="#" data-link-form="" target="_blank" rel="noopener">➕ Tambah Masjid</a>
+<a id="btnTambahMasjid" class="btn btn-garis" href="#" data-link-form="" target="_blank" rel="noopener">+ Tambah Masjid</a>
 </div>
 <p style="margin:8px 0 0"><span id="ringkasFilter"></span></p>
 <div id="panelFilter" hidden>
@@ -756,7 +756,7 @@ else pakaiLokasiSaya();
 <script src="ikon.js?v=20261230cepat1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
 <script src="font-arab.js?v=20261230cepat1"></script>
-<script src="header-bersama.js?v=20261230cepat1"></script>
+<script src="header-bersama.js?v=20261230masuk1"></script>
 <script>
 /* Tambah Masjid -> Google Form. Link dari data-link-form tombol, atau
    Firebase religizzSite/settings/linkFormMasjid bila admin mengisinya.

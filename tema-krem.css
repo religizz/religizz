@@ -581,3 +581,6 @@ html[data-tema="gelap"].header-mockup #hdrSalam b{color:#e8c96a}
 html[data-tema="gelap"].header-mockup .hdr-apk-kiri #btnAkun{background:#262115}
 html[data-tema="gelap"].header-mockup header .hdr-aksi button{background:#262115!important}
 html.header-mockup header .hdr-aksi #btnNotifHdr,html.header-mockup header .hdr-aksi #btnTema{width:46px!important;height:46px!important}
+
+/* Panah kartu Quran/Doa jadi emas di dark (Fariz 2026-12-30) */
+html[data-tema="gelap"] body.beranda .duo-panah{color:#e8c96a;border-color:rgba(201,164,76,.65);background:rgba(201,164,76,.14)}
