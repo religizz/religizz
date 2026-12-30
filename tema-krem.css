@@ -737,3 +737,117 @@ html.apk-religizz #menuBawah{background:linear-gradient(180deg,rgba(255,253,247,
 html[data-tema="gelap"].apk-religizz #menuBawah{background:linear-gradient(180deg,rgba(38,48,36,.90),rgba(27,35,26,.84) 60%,rgba(20,27,20,.92))!important}
 html.apk-religizz #menuBawah a.aktif .mb-ikon{background:linear-gradient(155deg,#f4fff6,#c9f0d5 58%,#a9dfbc)!important}
 html[data-tema="gelap"].apk-religizz #menuBawah a.aktif .mb-ikon{background:linear-gradient(155deg,#337552,#24513a 62%,#183a28)!important}
+
+/* ===== LIQUID JELAS DI APK (Fariz 2026-12-30: "di apk belum kelihatan") =====
+   Sebab: aliran latar liquid2 terlalu pucat di layar HP + lapisan body::before
+   z-index:-1 bisa tertutup latar opak html. Perbaikan: aliran dipasang LANGSUNG
+   di background body (tidak bisa tertutup) dengan warna emerald-emas-mint yang
+   nyata terlihat, kilau kartu/hero/menu bawah diperkuat. Tetap tanpa
+   backdrop-filter; gradasi statis + satu lapisan aliran pelan. */
+html{background:#f7ecd2}
+body{
+  background:
+    radial-gradient(ellipse 78% 46% at -6% -4%,rgba(10,138,96,.46),rgba(10,138,96,0) 62%),
+    radial-gradient(ellipse 82% 50% at 106% 8%,rgba(232,183,64,.52),rgba(232,183,64,0) 62%),
+    radial-gradient(ellipse 76% 48% at 104% 96%,rgba(16,160,116,.42),rgba(16,160,116,0) 62%),
+    radial-gradient(ellipse 72% 46% at -8% 88%,rgba(240,199,92,.46),rgba(240,199,92,0) 62%),
+    radial-gradient(ellipse 64% 40% at 50% 48%,rgba(110,231,183,.30),rgba(110,231,183,0) 66%),
+    linear-gradient(180deg,#fdf3d8 0%,#f9ecc9 46%,#f2dfae 100%)!important;
+  background-attachment:fixed!important;
+}
+body::before{
+  z-index:0;inset:-22%;
+  background:
+    radial-gradient(ellipse 46% 30% at 16% 12%,rgba(5,150,105,.42),transparent 66%),
+    radial-gradient(ellipse 48% 32% at 86% 20%,rgba(245,197,66,.46),transparent 66%),
+    radial-gradient(ellipse 44% 30% at 78% 84%,rgba(20,184,166,.36),transparent 66%),
+    radial-gradient(ellipse 42% 28% at 14% 78%,rgba(250,204,21,.36),transparent 66%),
+    linear-gradient(118deg,transparent 24%,rgba(255,255,255,.38) 42%,rgba(232,201,106,.20) 54%,transparent 72%);
+  animation:rgLiquidAlir 18s ease-in-out infinite alternate;
+}
+body>main,body>header{z-index:1}
+#menuBawah{z-index:60}
+/* kartu: kaca berwarna nyata — tint mint-emas + pita kilau diagonal */
+.card,.artikel-kartu,.sholat,.kartu,.doa-card,.kartu-asma,.ayat{
+  background:
+    linear-gradient(118deg,transparent 18%,rgba(255,255,255,.72) 36%,rgba(255,255,255,.10) 52%,transparent 68%),
+    linear-gradient(155deg,rgba(209,250,229,.92),rgba(255,253,248,.88) 42%,rgba(254,243,199,.92) 78%,rgba(167,243,208,.88))!important;
+  border:1px solid rgba(201,164,76,.78)!important;
+  box-shadow:inset 0 2px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -22px 30px -20px rgba(217,164,32,.62),inset 18px 0 30px -24px rgba(5,150,105,.55),0 16px 36px rgba(122,96,40,.20)!important;
+}
+body.beranda .duo-kartu .card{
+  background:
+    linear-gradient(118deg,transparent 16%,rgba(255,255,255,.76) 36%,rgba(255,255,255,.10) 54%,transparent 70%),
+    linear-gradient(155deg,rgba(209,250,229,.94),rgba(255,253,248,.90) 44%,rgba(254,243,199,.94) 80%,rgba(167,243,208,.90))!important;
+}
+/* hero: pita kilau kaca jelas + pancaran mint/emas */
+body.beranda .hero,.hero{
+  background:
+    linear-gradient(118deg,transparent 14%,rgba(255,255,255,.34) 34%,rgba(255,255,255,.06) 50%,transparent 66%),
+    linear-gradient(155deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 36%,transparent 60%),
+    radial-gradient(ellipse 72% 92% at 92% 0%,rgba(250,204,21,.48),transparent 56%),
+    radial-gradient(ellipse 66% 82% at 0% 104%,rgba(52,211,153,.58),transparent 62%),
+    linear-gradient(160deg,#065f46 0%,#024a3a 48%,#013f31 100%)!important;
+  border:1px solid rgba(232,201,106,.85)!important;
+  box-shadow:inset 0 2px 0 rgba(253,248,236,.65),inset 0 0 0 1px rgba(232,201,106,.42),inset 0 -26px 38px -24px rgba(250,204,21,.55),0 22px 46px rgba(1,63,49,.42)!important;
+}
+body.beranda .ramadhan-banner{
+  background:
+    linear-gradient(118deg,transparent 16%,rgba(255,255,255,.80) 38%,rgba(255,255,255,.12) 56%,transparent 72%),
+    linear-gradient(115deg,#fde68a 0%,#fbeac8 40%,#fcd34d 78%,#f8d7a3 100%)!important;
+  border:1px solid rgba(217,164,32,.70)!important;
+}
+/* menu bawah: kaca mint-emas nyata, bukan krem polos */
+#menuBawah,html.apk-religizz #menuBawah{
+  background:
+    linear-gradient(118deg,transparent 20%,rgba(255,255,255,.65) 40%,transparent 62%),
+    linear-gradient(180deg,rgba(236,253,245,.96),rgba(254,243,199,.94) 58%,rgba(209,250,229,.96))!important;
+  border-top:2px solid rgba(201,164,76,.85)!important;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -16px 26px -18px rgba(217,164,32,.65),0 -14px 34px rgba(10,107,79,.26)!important;
+}
+#menuBawah a.aktif .mb-ikon,html.apk-religizz #menuBawah a.aktif .mb-ikon{
+  background:linear-gradient(155deg,#ecfdf5,#6ee7b7 58%,#34d399)!important;
+  box-shadow:inset 0 2px 0 #fff,0 8px 18px rgba(5,150,105,.42);
+}
+html.header-mockup .hdr-apk-kiri #btnAkun,html.header-mockup header .hdr-aksi button{
+  background:linear-gradient(155deg,#ffffff,#fef3c7 55%,#a7f3d0)!important;
+  border:1.5px solid rgba(201,164,76,.80)!important;
+}
+/* ===== liquid jelas di dark ===== */
+html[data-tema="gelap"]{background:#0c1712}
+html[data-tema="gelap"] body{
+  background:
+    radial-gradient(ellipse 78% 46% at -6% -4%,rgba(16,185,129,.42),transparent 62%),
+    radial-gradient(ellipse 82% 50% at 106% 8%,rgba(245,197,66,.38),transparent 62%),
+    radial-gradient(ellipse 76% 48% at 104% 96%,rgba(20,184,166,.38),transparent 62%),
+    radial-gradient(ellipse 72% 46% at -8% 88%,rgba(217,164,32,.34),transparent 62%),
+    linear-gradient(180deg,#12241b 0%,#0e1d15 48%,#0a1710 100%)!important;
+  background-attachment:fixed!important;
+}
+html[data-tema="gelap"] body::before{
+  background:
+    radial-gradient(ellipse 46% 30% at 16% 12%,rgba(52,211,153,.40),transparent 66%),
+    radial-gradient(ellipse 48% 32% at 86% 20%,rgba(250,204,21,.36),transparent 66%),
+    radial-gradient(ellipse 44% 30% at 78% 84%,rgba(45,212,191,.34),transparent 66%),
+    linear-gradient(118deg,transparent 24%,rgba(253,248,236,.18) 42%,transparent 66%);
+}
+html[data-tema="gelap"] .card,html[data-tema="gelap"] .artikel-kartu,html[data-tema="gelap"] .sholat,
+html[data-tema="gelap"] .kartu,html[data-tema="gelap"] .doa-card,html[data-tema="gelap"] .kartu-asma,
+html[data-tema="gelap"] .ayat,html[data-tema="gelap"] body.beranda .duo-kartu .card{
+  background:
+    linear-gradient(118deg,transparent 18%,rgba(253,248,236,.26) 38%,rgba(253,248,236,.04) 54%,transparent 70%),
+    linear-gradient(155deg,rgba(6,78,59,.96),rgba(24,38,28,.95) 48%,rgba(69,53,16,.94) 84%,rgba(6,95,70,.94))!important;
+  border:1px solid rgba(232,201,106,.66)!important;
+  box-shadow:inset 0 2px 0 rgba(253,248,236,.42),inset 0 -22px 30px -20px rgba(250,204,21,.45),0 16px 36px rgba(0,0,0,.52)!important;
+}
+html[data-tema="gelap"] #menuBawah,html[data-tema="gelap"].apk-religizz #menuBawah{
+  background:
+    linear-gradient(118deg,transparent 20%,rgba(253,248,236,.22) 40%,transparent 62%),
+    linear-gradient(180deg,rgba(6,78,59,.97),rgba(20,32,22,.96) 58%,rgba(69,53,16,.96))!important;
+  border-top:2px solid rgba(232,201,106,.75)!important;
+}
+html[data-tema="gelap"].header-mockup .hdr-apk-kiri #btnAkun,
+html[data-tema="gelap"].header-mockup header .hdr-aksi button{
+  background:linear-gradient(155deg,#065f46,#2c2718 58%,#713f12)!important;
+  border:1.5px solid rgba(232,201,106,.80)!important;
+}
