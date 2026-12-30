@@ -24,14 +24,15 @@ var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda
 ["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 99 Name","asmaul-husna.html"],
 ["https://farizgenz.github.io/farizgenz/","🏠 farizgenz",""]];
 var DIAPK=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
-var BAWAH=DIAPK?[["./","beranda","🏠","Beranda"],
-["quran.html","quran","📖","Quran"],
-["sholat.html?v=20261226c","sholat","🧎","Sholat"],
-["pengaturan-adzan.html","pengaturan","⚙️","Pengaturan"]]
-:[["quran.html","quran","📖","Quran"],
-["sholat.html?v=20261226c","sholat","🧎","Sholat"],
-["agenda.html","agenda","✅","Agenda"],
-["pengaturan-adzan.html","pengaturan","⚙️","Pengaturan"]];
+function mbIkon(n){return '<img class="rg-ikon rg-3d" src="ikon3d/'+n+'.svg?v=20261230cepat1" alt="" decoding="async">';}
+var BAWAH=DIAPK?[["./","beranda",mbIkon("home"),"Beranda"],
+["quran.html","quran",mbIkon("book"),"Quran"],
+["sholat.html?v=20261226c","sholat",mbIkon("kneeling"),"Sholat"],
+["pengaturan-adzan.html","pengaturan",mbIkon("gear"),"Pengaturan"]]
+:[["quran.html","quran",mbIkon("book"),"Quran"],
+["sholat.html?v=20261226c","sholat",mbIkon("kneeling"),"Sholat"],
+["agenda.html","agenda",mbIkon("checkCircle"),"Agenda"],
+["pengaturan-adzan.html","pengaturan",mbIkon("gear"),"Pengaturan"]];
 var TOMBOL=[["btnNotifHdr","🔔","Notifikasi adzan dan artikel baru","Notifikasi adzan & artikel baru"],
 ["btnTema","🌙","Mode gelap / terang","Mode gelap / terang"],
 ["btnAkun","👤","Akun Religizz","Akun Religizz"],
@@ -260,7 +261,10 @@ siap(function(){
     }
     paintSalam();
     salam.onclick=function(){akun.click();};
-    setInterval(paintSalam,1500); /* auth Firebase bisa termuat belakangan */
+    var cekSalam=0,intSalam=setInterval(function(){ /* auth Firebase bisa termuat belakangan */
+      paintSalam();
+      if(namaDepan()||++cekSalam>=20)clearInterval(intSalam);
+    },1500);
     /* Salam tetap Assalamualaikum + nama panggilan (tidak berganti tanggal). */
     if(diApk){
     var titik=document.createElement("span");titik.id="titikNotif";bell.appendChild(titik);
@@ -502,3 +506,56 @@ window.ReligizzBagikan=function(opsi){
 
 /* Offline: daftarkan service worker (cache halaman) di semua halaman */
 try{if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}}catch(e){}
+
+/* ---------- Percepat perpindahan halaman (Fariz 2026-12-30) ----------
+   Prefetch semua halaman menu saat idle + prerender menu bawah, dan
+   prefetch tautan .html saat disentuh/di-hover, supaya pindah halaman
+   tidak menunggu unduhan dari nol. Dilewati bila hemat data / 2G. */
+(function(){
+  "use strict";
+  var conn=navigator.connection||{};
+  if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
+  var HALAMAN=["./","quran.html","sholat.html","pengaturan-adzan.html","menu.html",
+    "doa.html","kiblat.html","masjid.html","makkah-madinah.html","agenda.html",
+    "tasbih.html","asmaul-husna.html","artikel.html","panduan-sholat.html"];
+  var sudah={};
+  function prefetch(url){
+    if(sudah[url])return; sudah[url]=1;
+    var l=document.createElement("link");l.rel="prefetch";l.href=url;l.as="document";
+    document.head.appendChild(l);
+  }
+  function idle(fn){
+    if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:2500});
+    else setTimeout(fn,1200);
+  }
+  idle(function(){
+    var kini=location.pathname.split("/").pop()||"index.html";
+    HALAMAN.forEach(function(u){
+      var nama=u==="./"?"index.html":u;
+      if(nama!==kini)prefetch(u);
+    });
+    /* Prerender menu bawah (selain Beranda: ada push/lokasi) bila didukung */
+    try{
+      if(HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules")){
+        var urls=["quran.html","sholat.html","pengaturan-adzan.html"].filter(function(u){return u!==kini;});
+        if(urls.length){
+          var sc=document.createElement("script");sc.type="speculationrules";
+          sc.textContent=JSON.stringify({prerender:[{urls:urls,eagerness:"moderate"}]});
+          document.head.appendChild(sc);
+        }
+      }
+    }catch(e){}
+  });
+  /* Sentuh/hover tautan halaman: mulai unduh sebelum klik selesai */
+  var timer=null;
+  function dariEvent(e){
+    var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+    if(!a)return;
+    var href=a.getAttribute("href")||"";
+    if(/^[a-z-]+\.html(\?|#|$)/.test(href)||href==="./")prefetch(href.split("#")[0]);
+  }
+  document.addEventListener("touchstart",dariEvent,{passive:true});
+  document.addEventListener("mouseover",function(e){
+    clearTimeout(timer);timer=setTimeout(function(){dariEvent(e);},65);
+  },{passive:true});
+})();

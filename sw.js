@@ -12,8 +12,8 @@ try{
       data:{url:d.url||"./"}});
   });
 }catch(e){/* CDN Firebase gagal: SW tetap terpasang, klik notifikasi tetap jalan */}
-var CACHE="religizz-cache-v54";
-var PRECACHE=["./","index.html","quran.html","sholat.html","agenda.html","menu.html","doa.html","doa-detail.html","surat.html","kiblat.html","masjid.html","makkah-madinah.html","tasbih.html","asmaul-husna.html","panduan-sholat.html","artikel.html","pengaturan-adzan.html","header-bersama.js","akun-bersama.js","ikon.js","doa-bersama.js","quran-bersama.js","font-arab.js","lokasi-nama.js","latin-bersama.js","icon.svg","manifest.webmanifest"];
+var CACHE="religizz-cache-v55-cep1";
+var PRECACHE=["./","index.html","quran.html","sholat.html","agenda.html","menu.html","doa.html","doa-detail.html","surat.html","kiblat.html","masjid.html","makkah-madinah.html","tasbih.html","asmaul-husna.html","panduan-sholat.html","artikel.html","pengaturan-adzan.html","header-bersama.js","akun-bersama.js","ikon.js","doa-bersama.js","quran-bersama.js","font-arab.js","lokasi-nama.js","latin-bersama.js","icon.svg","manifest.webmanifest","ikon3d/beads.svg?v=20261230cepat1","ikon3d/book.svg?v=20261230cepat1","ikon3d/checkCircle.svg?v=20261230cepat1","ikon3d/clock.svg?v=20261230cepat1","ikon3d/compass.svg?v=20261230cepat1","ikon3d/doa.svg?v=20261230cepat1","ikon3d/gear.svg?v=20261230cepat1","ikon3d/home.svg?v=20261230cepat1","ikon3d/kaaba.svg?v=20261230cepat1","ikon3d/kneeling.svg?v=20261230cepat1","ikon3d/moon.svg?v=20261230cepat1","ikon3d/mosque.svg?v=20261230cepat1","ikon3d/news.svg?v=20261230cepat1","ikon3d/sparkles.svg?v=20261230cepat1","ikon-apple.svg?v=20261230cepat1","font-kemenag.css?v=20261230cepat1"];
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(PRECACHE.map(function(u){return c.add(u).catch(function(){});}));}));});
 self.addEventListener("activate",function(e){e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);}));})]));});
 self.addEventListener("fetch",function(e){
@@ -22,6 +22,19 @@ self.addEventListener("fetch",function(e){
   var u;try{u=new URL(req.url);}catch(err){return;}
   if(u.origin!==self.location.origin)return;
   if(/\.txt$/.test(u.pathname)||u.pathname.indexOf("/audio/")>=0)return;
+  /* Aset statis (JS/CSS/ikon/font): cache-first, versi di query string
+     memastikan versi baru tetap terambil. HTML: network-first. */
+  var aset=/\.(js|css|svg|webp|png|jpg|jpeg|woff2|webmanifest)$/.test(u.pathname);
+  if(aset){
+    e.respondWith(caches.match(req).then(function(hit){
+      if(hit)return hit;
+      return fetch(req).then(function(res){
+        if(res&&res.ok){var salin=res.clone();caches.open(CACHE).then(function(c){c.put(req,salin);});}
+        return res;
+      });
+    }));
+    return;
+  }
   e.respondWith(fetch(req).then(function(res){
     if(res&&res.ok){var salin=res.clone();caches.open(CACHE).then(function(c){c.put(req,salin);});}
     return res;

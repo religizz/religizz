@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panduan Sholat Lengkap — Religizz</title>
 <meta name="theme-color" content="#faf4e6">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin><link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Religizz">
@@ -535,15 +535,30 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 }
 </style>
 <nav id="menuBawah" aria-label="Menu bawah Religizz">
-<a href="quran.html" data-bawah="quran"><span class="mb-ikon">📖</span>Quran</a>
-<a href="sholat.html?v=20261226c" data-bawah="sholat"><span class="mb-ikon">🧎</span>Sholat</a>
-<a href="agenda.html" data-bawah="agenda"><span class="mb-ikon">✅</span>Agenda</a>
-<a href="pengaturan-adzan.html" data-bawah="pengaturan"><span class="mb-ikon">⚙️</span>Pengaturan</a>
+<a href="quran.html" data-bawah="quran"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/book.svg?v=20261230cepat1" alt="" decoding="async"></span>Quran</a>
+<a href="sholat.html?v=20261226c" data-bawah="sholat"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/kneeling.svg?v=20261230cepat1" alt="" decoding="async"></span>Sholat</a>
+<a href="agenda.html" data-bawah="agenda"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/checkCircle.svg?v=20261230cepat1" alt="" decoding="async"></span>Agenda</a>
+<a href="pengaturan-adzan.html" data-bawah="pengaturan"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/gear.svg?v=20261230cepat1" alt="" decoding="async"></span>Pengaturan</a>
 </nav>
 <script id="menuBawahJs">
 (function(){
+  /* Menu bawah final sejak HTML pertama (Fariz 2026-12-30): di APK item
+     Agenda langsung diganti Beranda sebelum halaman tampil, ikon sudah
+     gambar 3D final — tidak ada menu lama/emoji yang muncul sesaat. */
+  var diApk=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
+  if(diApk){
+    var ag=document.querySelector('#menuBawah a[data-bawah="agenda"]');
+    if(ag){ag.href="./";ag.dataset.bawah="beranda";
+      ag.innerHTML='<span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/home.svg?v=20261230cepat1" alt="" decoding="async"></span>Beranda';
+      ag.parentNode.insertBefore(ag,ag.parentNode.firstChild);}
+  }
   var p=location.pathname;
-  var aktif=p.indexOf("makkah-madinah.html")>-1?"makkah":(p.indexOf("masjid.html")>-1?"masjid":(p.indexOf("sholat.html")>-1?"sholat":(p.indexOf("doa.html")>-1?"doa":((p.indexOf("quran.html")>-1||p.indexOf("surat.html")>-1)?"quran":(p.indexOf("agenda.html")>-1?"agenda":"")))));
+  var aktif=p.indexOf("pengaturan-adzan.html")>-1?"pengaturan":
+    p.indexOf("makkah-madinah.html")>-1?"makkah":(p.indexOf("masjid.html")>-1?"masjid":
+    (p.indexOf("sholat.html")>-1?"sholat":(p.indexOf("doa.html")>-1?"doa":
+    ((p.indexOf("quran.html")>-1||p.indexOf("surat.html")>-1)?"quran":
+    (p.indexOf("agenda.html")>-1?"agenda":
+    ((p==="/"||p.slice(-1)==="/"||p.indexOf("index.html")>-1)?"beranda":""))))));
   window.setAktifBawah=function(k){
     document.querySelectorAll("#menuBawah a").forEach(function(a){a.classList.toggle("aktif",a.dataset.bawah===k);});
   };
@@ -552,8 +567,8 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 </script>
 <!-- /menuBawahReligizz -->
 <!-- headerSeragam -->
-<script src="ikon.js?v=20261230rumah1"></script>
+<script src="ikon.js?v=20261230cepat1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
-<script src="font-arab.js?v=20261229fitur1"></script>
-<script src="header-bersama.js?v=20261230hdrall1"></script>
+<script src="font-arab.js?v=20261230cepat1"></script>
+<script src="header-bersama.js?v=20261230cepat1"></script>
 </body></html>
