@@ -20,12 +20,25 @@ function berhentiAudio(btn){
   document.querySelectorAll("[data-audio-btn]").forEach(b=>b.innerHTML="🔊<small>Audio</small>");
   ttsBtn=null;
 }
+const BISMILLAH_ARAB="بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ";
 function bacaArab(teks,btn,toast){
   if(ttsBtn===btn&&(ttsAudio||("speechSynthesis" in window&&speechSynthesis.speaking))){berhentiAudio(btn);return;}
   berhentiAudio(btn);
   const bersih=String(teks||"").replace(/[\u0600-\u06FF]*[\(\[][^)\]]*[\)\]]/g,m=>/[\u0600-\u06FF]/.test(m)?m:"").replace(/۝/g," ").trim();
   ttsBtn=btn;btn.innerHTML="⏸<small>Audio</small>";
   const selesai=()=>{btn.innerHTML="🔊<small>Audio</small>";if(ttsBtn===btn)ttsBtn=null;ttsAudio=null;};
+  // Fariz 2026-12-30: audio doa diawali suara Bismillah (suara sama,
+  // file audio/dda893e5.txt), kecuali doa yang sudah diawali Bismillah
+  // penuh (Sebelum Wudhu) supaya tidak dobel.
+  const antre=bersih.indexOf(BISMILLAH_ARAB)===0?[bersih]:[BISMILLAH_ARAB,bersih];
+  const jalan=()=>{
+    if(ttsBtn!==btn)return;
+    if(!antre.length){selesai();return;}
+    mainkanSatuArab(antre.shift(),btn,toast,jalan);
+  };
+  jalan();
+}
+function mainkanSatuArab(bersih,btn,toast,selesai){
   // audioQari: file MP3 suara Arab laki-laki fasih, diputar langsung (berfungsi di APK)
   let h=0x811c9dc5;const bytes=new TextEncoder().encode(bersih);
   for(let i=0;i<bytes.length;i++){h^=bytes[i];h=Math.imul(h,0x01000193)>>>0;}

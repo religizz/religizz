@@ -176,8 +176,8 @@ function paintPemutar(){
   }
   const a=surahAktif.ayat[putarSuratState.idx];
   btn.textContent=putarSuratState.jeda?"▶ Lanjut":"⏸ Pause";
-  info.textContent=(putarSuratState.jeda?"Jeda · Ayat ":"Ayat ")+a.no+" dari "+putarSuratState.total;
-  if(bar)bar.style.width=Math.round((putarSuratState.idx+1)/putarSuratState.total*100)+"%";
+  info.textContent=putarSuratState.faseBismillah?(putarSuratState.jeda?"Jeda · Bismillahirrahmanirrahim":"Bismillahirrahmanirrahim"):(putarSuratState.jeda?"Jeda · Ayat ":"Ayat ")+a.no+" dari "+putarSuratState.total;
+  if(bar)bar.style.width=(putarSuratState.faseBismillah?0:Math.round((putarSuratState.idx+1)/putarSuratState.total*100))+"%";
   if(stop)stop.disabled=false;
 }
 function gulirKeAyat(el){
@@ -219,14 +219,51 @@ function hentikanPutarSurat(){
 function mulaiPutarSurat(dariIdx){
   if(!surahAktif||!surahAktif.ayat.length)return;
   const idx=Math.max(0,Math.min(dariIdx||0,surahAktif.ayat.length-1));
-  putarSuratState={idx:idx,total:surahAktif.ayat.length,jeda:false,gagal:0};
-  mainkanAyatSurat(idx,true);
+  putarSuratState={idx:idx,total:surahAktif.ayat.length,jeda:false,gagal:0,faseBismillah:false};
+  // Fariz 2026-12-30: play surat dari ayat 1 diawali suara Bismillah
+  // Mishary (ayat 1 Al-Fatihah); Al-Fatihah tidak dobel, At-Taubah tanpa.
+  if(idx===0&&surahAktif.no!==1&&surahAktif.no!==9)mainkanBismillahSurat();
+  else mainkanAyatSurat(idx,true);
+}
+function mainkanBismillahSurat(){
+  if(!putarSuratState||!surahAktif)return;
+  putarSuratState.idx=0;putarSuratState.jeda=false;putarSuratState.faseBismillah=true;
+  if(audioAyat){audioAyat.onended=null;audioAyat.onerror=null;audioAyat.pause();}
+  resetAudioBtn();
+  audioAyat=new Audio("https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3");
+  const btnAyat=document.querySelector('[data-tool="audio"][data-ayat="1"]');
+  if(btnAyat){audioBtn=btnAyat;const i=btnAyat.querySelector(".audio-ikon");if(i)i.textContent="⏸";}
+  document.querySelectorAll(".ayat-diputar").forEach(el=>el.classList.remove("ayat-diputar"));
+  const elB=document.querySelector(".bismillah-awal");
+  if(elB){elB.classList.add("ayat-diputar");gulirKeAyat(elB);}
+  paintPemutar();
+  const berikut=surahAktif.ayat[0];
+  audioBerikutnya=berikut?new Audio(urlAudioAyat(berikut)):null;
+  if(audioBerikutnya)audioBerikutnya.preload="auto";
+  try{
+    if("mediaSession" in navigator){
+      navigator.mediaSession.metadata=new MediaMetadata({title:surahAktif.nama+" · Bismillahirrahmanirrahim",artist:"Mishary Alafasy",album:"Religizz Quran"});
+      navigator.mediaSession.setActionHandler("pause",togglePutarSurat);
+      navigator.mediaSession.setActionHandler("play",togglePutarSurat);
+      navigator.mediaSession.setActionHandler("stop",hentikanPutarSurat);
+      navigator.mediaSession.setActionHandler("nexttrack",()=>{if(putarSuratState)mainkanAyatSurat(0,true);});
+      navigator.mediaSession.setActionHandler("previoustrack",()=>{if(putarSuratState)mainkanBismillahSurat();});
+    }
+  }catch(e){}
+  const lanjut=()=>{if(putarSuratState&&putarSuratState.faseBismillah)mainkanAyatSurat(0,true);};
+  audioAyat.onended=lanjut;
+  audioAyat.onerror=lanjut;
+  audioAyat.play().catch(()=>{
+    if(!putarSuratState)return;
+    putarSuratState.jeda=true;resetAudioBtn();paintPemutar();
+    toastQuran("⚠️ Audio belum bisa diputar, ketuk ▶ Lanjut");
+  });
 }
 function mainkanAyatSurat(idx,scroll){
   if(!putarSuratState||!surahAktif)return;
   const a=surahAktif.ayat[idx];
   if(!a){const nama=surahAktif.nama;hentikanPutarSurat();toastQuran("✅ Selesai memutar surat "+nama);return;}
-  putarSuratState.idx=idx;putarSuratState.jeda=false;
+  putarSuratState.idx=idx;putarSuratState.jeda=false;putarSuratState.faseBismillah=false;
   if(audioAyat){audioAyat.onended=null;audioAyat.onerror=null;audioAyat.pause();}
   resetAudioBtn();
   audioAyat=new Audio(urlAudioAyat(a));
