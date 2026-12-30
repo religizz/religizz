@@ -25,13 +25,11 @@ var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda
 ["https://farizgenz.github.io/farizgenz/","🏠 farizgenz",""]];
 var DIAPK=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
 function mbIkon(n){return '<img class="rg-ikon rg-3d" src="ikon3d/'+n+'.svg?v=20261230cepat1" alt="" decoding="async">';}
-var BAWAH=DIAPK?[["./","beranda",mbIkon("home"),"Beranda"],
+/* Menu bawah sama web+APK (Fariz 2026-12-30): Beranda paling kiri,
+   Agenda TIDAK di menu bawah (tetap di Fitur/menu lain). */
+var BAWAH=[["./","beranda",mbIkon("home"),"Beranda"],
 ["quran.html","quran",mbIkon("book"),"Quran"],
 ["sholat.html?v=20261226c","sholat",mbIkon("kneeling"),"Sholat"],
-["pengaturan-adzan.html","pengaturan",mbIkon("gear"),"Pengaturan"]]
-:[["quran.html","quran",mbIkon("book"),"Quran"],
-["sholat.html?v=20261226c","sholat",mbIkon("kneeling"),"Sholat"],
-["agenda.html","agenda",mbIkon("checkCircle"),"Agenda"],
 ["pengaturan-adzan.html","pengaturan",mbIkon("gear"),"Pengaturan"]];
 var TOMBOL=[["btnNotifHdr","🔔","Notifikasi adzan dan artikel baru","Notifikasi adzan & artikel baru"],
 ["btnTema","🌙","Mode gelap / terang","Mode gelap / terang"],
@@ -394,7 +392,6 @@ siap(function(){
     }).join("");
     var aktif=path.indexOf("makkah-madinah.html")>-1?"makkah":path.indexOf("masjid.html")>-1?"masjid":
       path.indexOf("sholat.html")>-1?"sholat":path.indexOf("doa.html")>-1?"doa":
-      path.indexOf("agenda.html")>-1?"agenda":
       (path.indexOf("quran.html")>-1||path.indexOf("surat.html")>-1)?"quran":
       (path.indexOf("pengaturan-adzan.html")>-1?"pengaturan":
       (path==="/"||path.endsWith("/")||path.indexOf("index.html")>-1)?"beranda":"");
