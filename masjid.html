@@ -198,6 +198,7 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
 <button id="btnPerbesarRadius" type="button" class="btn btn-utama" style="display:none">📏 Perbesar Radius</button>
 <button id="btnCobaLagi" type="button" class="btn btn-garis">🔄 Coba Lagi</button>
 </div>
+<p class="note" style="font-size:.78rem;text-align:center;margin-top:22px">Data masjid: © OpenStreetMap contributors (ODbL) • Overture Maps Foundation, Places 2026-12-16.0 (CDLA-Permissive-2.0)</p>
 </main>
 <script>
 (function(){
@@ -300,9 +301,60 @@ function queryPhoton(lat,lon,radius){
     }).catch(function(){return [];});
   })).then(function(semua){return [].concat.apply([],semua);});
 }
+/* Sumber tambahan 2026-12-30: data masjid Indonesia dari Overture Maps
+   Places (gratis, CDLA-Permissive-2.0) disimpan per tile 0,5 derajat di
+   data-masjid/, digabung+dedupe dengan OSM. Di luar Indonesia: kosong. */
+function queryOverture(lat,lon,radius){
+  if(lat<-11.5||lat>6.5||lon<95||lon>141.5)return Promise.resolve([]);
+  var dLat=radius/111320, dLon=radius/(111320*Math.cos(lat*Math.PI/180));
+  var i0=Math.floor((lat-dLat)*2),i1=Math.floor((lat+dLat)*2);
+  var j0=Math.floor((lon-dLon)*2),j1=Math.floor((lon+dLon)*2);
+  var janji=[];
+  for(var i=i0;i<=i1;i++)for(var j=j0;j<=j1;j++){
+    (function(i,j){
+      janji.push(fetchTimeout("data-masjid/m_"+i+"_"+j+".json?v=20261216",{},15000)
+        .then(function(r){if(!r.ok)return[];return r.json();})
+        .then(function(d){return ((d&&d.d)||[]).map(function(e){
+          return {lat:e[1],lon:e[2],tags:{name:e[0],"addr:full":e[3]||""}};
+        });})
+        .catch(function(){return[];}));
+    })(i,j);
+  }
+  return Promise.all(janji).then(function(semua){return [].concat.apply([],semua);});
+}
+/* Google Places (opsional): aktif hanya bila admin memasang key di Firebase
+   religizzSite/settings/googlePlacesKey. Key TIDAK ada di kode/repo; key
+   browser memang terlihat publik, jadi wajib dibatasi HTTP referrer
+   religizz.my.id + hanya Places API di Google Cloud Console. */
+var janjiKunciGoogle=null;
+function ambilKunciGoogle(){
+  if(!janjiKunciGoogle){
+    janjiKunciGoogle=fetchTimeout("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religizzSite/settings/googlePlacesKey.json",{},10000)
+      .then(function(r){return r.json();})
+      .then(function(k){return (typeof k==="string"&&k.trim())?k.trim():null;})
+      .catch(function(){return null;});
+  }
+  return janjiKunciGoogle;
+}
+function queryGooglePlaces(lat,lon,radius){
+  return ambilKunciGoogle().then(function(key){
+    if(!key)return[];
+    return fetchTimeout("https://places.googleapis.com/v1/places:searchNearby",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","X-Goog-Api-Key":key,
+               "X-Goog-FieldMask":"places.displayName,places.location,places.formattedAddress"},
+      body:JSON.stringify({includedTypes:["mosque"],maxResultCount:20,rankPreference:"DISTANCE",
+        locationRestriction:{circle:{center:{latitude:lat,longitude:lon},radius:Math.min(radius,50000)}}})
+    },15000).then(function(r){if(!r.ok)throw new Error("Google "+r.status);return r.json();})
+    .then(function(d){return (d.places||[]).filter(function(p){return p.location;}).map(function(p){
+      return {lat:p.location.latitude,lon:p.location.longitude,
+              tags:{name:(p.displayName&&p.displayName.text)||"Masjid","addr:full":p.formattedAddress||""}};
+    });});
+  }).catch(function(){return[];});
+}
 var nomorCari=0;
 function queryMasjidGabung(lat,lon,radius,saatAda,selesai){
-  var gabungan=[],sumberSelesai=0,totalSumber=3;
+  var gabungan=[],sumberSelesai=0,totalSumber=5;
   function terima(elemen){
     gabungan=gabungan.concat(elemen||[]);
     sumberSelesai++;
@@ -312,6 +364,8 @@ function queryMasjidGabung(lat,lon,radius,saatAda,selesai){
   queryOverpass(lat,lon,radius).then(terima,function(){terima([]);});
   queryPhoton(lat,lon,radius).then(terima,function(){terima([]);});
   queryNominatim(lat,lon,radius).then(terima,function(){terima([]);});
+  queryOverture(lat,lon,radius).then(terima,function(){terima([]);});
+  queryGooglePlaces(lat,lon,radius).then(terima,function(){terima([]);});
 }
 
 function alamatDari(tags){
@@ -382,14 +436,15 @@ function tampilHasil(elemen,lat,lon,radius,namaLokasi){
   hasil=hasil.filter(function(m){return m.jarak<=(radius/1000)+0.05;});
   hasil.sort(function(a,b){return (a.nama==="Masjid / Musholla")-(b.nama==="Masjid / Musholla")||a.jarak-b.jarak;});
   function normNama(n){return n.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+  function intiNama(n){return normNama(n).replace(/\b(masjid|mesjid|musholla|mushola|musholah|musalla|musala|langgar|surau|mosque|jami|jamia|al|the)\b/g," ").replace(/\s+/g," ").trim();}
   var unik=[];
   hasil.forEach(function(m){
     var nn=normNama(m.nama),sama=null;
     for(var i=0;i<unik.length;i++){
       var u=unik[i];
       if(jarakKm(m.lat,m.lon,u.lat,u.lon)>0.06)continue;
-      var un=normNama(u.nama);
-      if(nn===un||m.nama==="Masjid / Musholla"||u.nama==="Masjid / Musholla"||nn.indexOf(un)>-1||un.indexOf(nn)>-1){sama=u;break;}
+      var un=normNama(u.nama),im=intiNama(m.nama),iu=intiNama(u.nama);
+      if(nn===un||m.nama==="Masjid / Musholla"||u.nama==="Masjid / Musholla"||nn.indexOf(un)>-1||un.indexOf(nn)>-1||(im&&iu&&(im===iu||im.indexOf(iu)>-1||iu.indexOf(im)>-1))){sama=u;break;}
     }
     if(sama){if(!sama.alamat&&m.alamat)sama.alamat=m.alamat;}
     else unik.push(m);
