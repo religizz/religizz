@@ -237,9 +237,11 @@ siap(function(){
     kiri.appendChild(akun);kiri.appendChild(salam);
     header.insertBefore(kiri,header.firstChild);
     aksi.appendChild(bell);aksi.appendChild(tm); /* lonceng, lalu dark/night paling kanan */
+    var penggunaSalam; /* undefined=belum diketahui, null=logout */
     function namaDepan(){
       try{
-        var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;
+        var u=penggunaSalam!==undefined?penggunaSalam
+          :(window.firebase&&firebase.auth&&firebase.auth().currentUser);
         if(!u)return "";
         var google=(u.providerData||[]).some(function(pr){return pr&&pr.providerId==="google.com";});
         if(!google)return ""; /* nama panggilan hanya setelah login Gmail/Google */
@@ -259,10 +261,36 @@ siap(function(){
     }
     paintSalam();
     salam.onclick=function(){akun.click();};
+    /* Nama panggilan mengikuti status login SAAT ITU JUGA (Fariz
+       2026-12-30: nama tidak langsung hilang saat logout). Dulu
+       pemeriksaan berhenti begitu nama ketemu, jadi logout tidak
+       pernah terdeteksi. Sekarang dengarkan onAuthStateChanged:
+       login -> nama tampil, logout -> langsung "Masuk ›". */
+    var dengarSalam=false;
+    function pasangDengarSalam(){
+      if(dengarSalam)return true;
+      try{
+        if(window.firebase&&firebase.auth){
+          firebase.auth().onAuthStateChanged(function(user){
+            penggunaSalam=user||null;paintSalam();
+          });
+          dengarSalam=true;return true;
+        }
+      }catch(e){}
+      return false;
+    }
+    document.addEventListener("religizz:logout",function(){
+      penggunaSalam=null;paintSalam(); /* hilang seketika, tanpa refresh */
+    });
+    document.addEventListener("visibilitychange",function(){
+      if(!document.hidden){pasangDengarSalam();paintSalam();}
+    });
+    window.addEventListener("focus",function(){pasangDengarSalam();paintSalam();});
     var cekSalam=0,intSalam=setInterval(function(){ /* auth Firebase bisa termuat belakangan */
       paintSalam();
-      if(namaDepan()||++cekSalam>=20)clearInterval(intSalam);
-    },1500);
+      if(pasangDengarSalam()||++cekSalam>=40)clearInterval(intSalam);
+    },1000);
+    pasangDengarSalam();
     /* Salam tetap Assalamualaikum + nama panggilan (tidak berganti tanggal). */
     if(diApk){
     var titik=document.createElement("span");titik.id="titikNotif";bell.appendChild(titik);

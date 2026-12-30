@@ -501,7 +501,10 @@ $("akGoogle").onclick=function(){
       pesan(galat(e));});
 };
 $("akKeluar").onclick=function(){
+  /* Nama panggilan di header hilang seketika saat logout diklik */
+  try{document.dispatchEvent(new Event("religizz:logout"));}catch(e){}
   denganAuth(function(){keluarSengaja=true;auth().signOut().then(function(){
+    try{document.dispatchEvent(new Event("religizz:logout"));}catch(e){}
     pesan("Sudah keluar. Adzan offline di HP ini tetap jalan seperti biasa.");});});
 };
 
