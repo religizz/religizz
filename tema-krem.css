@@ -948,3 +948,97 @@ html[data-tema="gelap"].header-mockup header .hdr-aksi button{
   background:linear-gradient(155deg,#24382a,#2c2718 58%,#3a2c12)!important;
   border:1px solid rgba(232,201,106,.52)!important;
 }
+
+/* ===== LIQUID DIKURANGI LAGI (Fariz 2026-12-30: "liquid masih dikurangi lagi") =====
+   Kira-kira separuh liquid4: halus, tetap sedikit terlihat. Light+dark. */
+body,body.beranda{
+  background:
+    radial-gradient(ellipse 78% 46% at -6% -4%,rgba(10,138,96,.11),rgba(10,138,96,0) 62%),
+    radial-gradient(ellipse 82% 50% at 106% 8%,rgba(232,183,64,.13),rgba(232,183,64,0) 62%),
+    radial-gradient(ellipse 76% 48% at 104% 96%,rgba(16,160,116,.10),rgba(16,160,116,0) 62%),
+    radial-gradient(ellipse 72% 46% at -8% 88%,rgba(240,199,92,.11),rgba(240,199,92,0) 62%),
+    radial-gradient(ellipse 64% 40% at 50% 48%,rgba(110,231,183,.07),rgba(110,231,183,0) 66%),
+    linear-gradient(180deg,#fdf8ea 0%,#fbf3de 46%,#f8ecd0 100%)!important;
+}
+body::before{
+  background:
+    radial-gradient(ellipse 46% 30% at 16% 12%,rgba(5,150,105,.10),transparent 66%),
+    radial-gradient(ellipse 48% 32% at 86% 20%,rgba(245,197,66,.11),transparent 66%),
+    radial-gradient(ellipse 44% 30% at 78% 84%,rgba(20,184,166,.085),transparent 66%),
+    radial-gradient(ellipse 42% 28% at 14% 78%,rgba(250,204,21,.085),transparent 66%),
+    linear-gradient(118deg,transparent 24%,rgba(255,255,255,.10) 42%,rgba(232,201,106,.05) 54%,transparent 72%);
+  animation-duration:28s;
+}
+.card,.artikel-kartu,.sholat,.kartu,.doa-card,.kartu-asma,.ayat,body.beranda .duo-kartu .card{
+  background:
+    linear-gradient(118deg,transparent 20%,rgba(255,255,255,.21) 38%,rgba(255,255,255,.03) 54%,transparent 70%),
+    linear-gradient(155deg,rgba(244,253,248,.96),rgba(255,253,248,.96) 45%,rgba(254,250,236,.96) 80%,rgba(244,253,248,.95))!important;
+  border:1px solid rgba(201,164,76,.35)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -16px 24px -20px rgba(217,164,32,.19),inset 14px 0 24px -24px rgba(5,150,105,.17),0 10px 24px rgba(122,96,40,.09)!important;
+}
+body.beranda .hero,.hero{
+  background:
+    linear-gradient(118deg,transparent 16%,rgba(255,255,255,.09) 36%,rgba(255,255,255,.015) 52%,transparent 68%),
+    linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 36%,transparent 60%),
+    radial-gradient(ellipse 72% 92% at 92% 0%,rgba(250,204,21,.13),transparent 56%),
+    radial-gradient(ellipse 66% 82% at 0% 104%,rgba(52,211,153,.16),transparent 62%),
+    linear-gradient(160deg,#03503e 0%,#024a3a 48%,#013f31 100%)!important;
+  border:1px solid rgba(232,201,106,.40)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.28),inset 0 -20px 30px -24px rgba(250,204,21,.16),0 16px 36px rgba(1,63,49,.26)!important;
+}
+body.beranda .ramadhan-banner{
+  background:
+    linear-gradient(118deg,transparent 18%,rgba(255,255,255,.23) 40%,rgba(255,255,255,.03) 58%,transparent 74%),
+    linear-gradient(115deg,#feeed4 0%,#fbeac8 40%,#fddcac 78%,#f8d7a3 100%)!important;
+  border:1px solid rgba(217,164,32,.32)!important;
+}
+#menuBawah,html.apk-religizz #menuBawah{
+  background:
+    linear-gradient(118deg,transparent 22%,rgba(255,255,255,.19) 42%,transparent 64%),
+    linear-gradient(180deg,rgba(255,253,247,.97),rgba(252,246,239,.96) 58%,rgba(247,238,218,.97))!important;
+  border-top:1px solid rgba(201,164,76,.38)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -12px 20px -18px rgba(217,164,32,.19),0 -8px 22px rgba(10,107,79,.10)!important;
+}
+#menuBawah a.aktif .mb-ikon,html.apk-religizz #menuBawah a.aktif .mb-ikon{
+  background:linear-gradient(155deg,#f7fff8,#dcf5e3 58%,#c4e9d0)!important;
+  box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(5,150,105,.16);
+}
+html.header-mockup .hdr-apk-kiri #btnAkun,html.header-mockup header .hdr-aksi button{
+  background:linear-gradient(155deg,#ffffff,#fffaf0 55%,#eff8f1)!important;
+  border:1px solid rgba(201,164,76,.38)!important;
+}
+html[data-tema="gelap"] body,html[data-tema="gelap"] body.beranda{
+  background:
+    radial-gradient(ellipse 78% 46% at -6% -4%,rgba(16,185,129,.105),transparent 62%),
+    radial-gradient(ellipse 82% 50% at 106% 8%,rgba(245,197,66,.095),transparent 62%),
+    radial-gradient(ellipse 76% 48% at 104% 96%,rgba(20,184,166,.095),transparent 62%),
+    radial-gradient(ellipse 72% 46% at -8% 88%,rgba(217,164,32,.085),transparent 62%),
+    linear-gradient(180deg,#151d16 0%,#121913 48%,#0f1611 100%)!important;
+}
+html[data-tema="gelap"] body::before{
+  background:
+    radial-gradient(ellipse 46% 30% at 16% 12%,rgba(52,211,153,.10),transparent 66%),
+    radial-gradient(ellipse 48% 32% at 86% 20%,rgba(250,204,21,.09),transparent 66%),
+    radial-gradient(ellipse 44% 30% at 78% 84%,rgba(45,212,191,.085),transparent 66%),
+    linear-gradient(118deg,transparent 24%,rgba(253,248,236,.05) 42%,transparent 66%);
+}
+html[data-tema="gelap"] .card,html[data-tema="gelap"] .artikel-kartu,html[data-tema="gelap"] .sholat,
+html[data-tema="gelap"] .kartu,html[data-tema="gelap"] .doa-card,html[data-tema="gelap"] .kartu-asma,
+html[data-tema="gelap"] .ayat,html[data-tema="gelap"] body.beranda .duo-kartu .card{
+  background:
+    linear-gradient(118deg,transparent 20%,rgba(253,248,236,.07) 40%,rgba(253,248,236,.01) 56%,transparent 72%),
+    linear-gradient(155deg,rgba(23,38,29,.96),rgba(24,32,24,.96) 50%,rgba(38,34,20,.95) 86%,rgba(21,38,30,.95))!important;
+  border:1px solid rgba(232,201,106,.30)!important;
+  box-shadow:inset 0 1px 0 rgba(253,248,236,.16),inset 0 -16px 24px -20px rgba(250,204,21,.13),0 12px 28px rgba(0,0,0,.40)!important;
+}
+html[data-tema="gelap"] #menuBawah,html[data-tema="gelap"].apk-religizz #menuBawah{
+  background:
+    linear-gradient(118deg,transparent 22%,rgba(253,248,236,.06) 42%,transparent 64%),
+    linear-gradient(180deg,rgba(27,38,29,.97),rgba(22,30,22,.96) 58%,rgba(32,29,18,.96))!important;
+  border-top:1px solid rgba(232,201,106,.34)!important;
+}
+html[data-tema="gelap"].header-mockup .hdr-apk-kiri #btnAkun,
+html[data-tema="gelap"].header-mockup header .hdr-aksi button{
+  background:linear-gradient(155deg,#22342a,#2a2518 58%,#332a14)!important;
+  border:1px solid rgba(232,201,106,.38)!important;
+}
