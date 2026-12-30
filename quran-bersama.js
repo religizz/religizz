@@ -56,6 +56,7 @@ async function bukaSurah(no,keAyat){
      +'<span class="tengah-pemutar"><span id="namaSuratPemutar">'+arab.number+'. '+esc(surahAktif.nama)+'</span><span id="infoAyatDiputar">'+arab.numberOfAyahs+' ayat · Mishary Alafasy</span>'
      +'<span class="bar-ayat"><span id="isiBarAyat" style="display:block"></span></span></span>'
      +'<button type="button" id="btnStopSurat" disabled aria-label="Stop" title="Stop">⏹</button></div>' 
+     +(arab.number!==1&&arab.number!==9?'<div class="bismillah-awal"><div class="arab">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div><div class="latin">Bismillāhir-rahmānir-rahīm.</div><div class="arti">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.</div></div>':'')
      +arab.ayahs.map((a,i)=>{
        const ditandai=penanda&&penanda.surah===arab.number&&penanda.ayat===a.numberInSurah;
        const penandaTersimpan=!!(window.ReligizzAkun&&ReligizzAkun.data().quran&&ReligizzAkun.data().quran.penanda&&ReligizzAkun.data().quran.penanda[arab.number+"_"+a.numberInSurah]);

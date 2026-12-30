@@ -18,7 +18,7 @@
    window.ReligizzBagikan (menu Share bersama semua halaman). */
 (function(){
 "use strict";
-var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda","agenda.html"],["./#artikel","📰 Artikel",""],
+var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda","agenda.html"],["artikel.html","📰 Artikel",""],
 ["quran.html","📖 Quran","quran.html"],["sholat.html?v=20261226c","🧎 Sholat","sholat.html"],["kiblat.html","🧭 Kiblat","kiblat.html"],["masjid.html","🕌 Masjid","masjid.html"],
 ["makkah-madinah.html","🕋 Makkah & Madinah","makkah-madinah.html"],["doa.html","🤲 Doa","doa.html"],
 ["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 Asmaul Husna","asmaul-husna.html"],
@@ -359,7 +359,7 @@ siap(function(){
             var a=v[id]||{};
             items.push({id:"artikel-"+id,judul:"📰 Artikel baru: "+(a.judul||"Artikel Religizz"),
               isi:String(a.isi||"").replace(/\s+/g," ").slice(0,120),
-              waktu:Number(a.createdAt||0),url:"./#artikel"});
+              waktu:Number(a.createdAt||0),url:"artikel.html"});
           });
         }).catch(function(){});
       var janjiAdzan=!lok?Promise.resolve():fetch("https://api.aladhan.com/v1/calendar/"+kini.getFullYear()+"/"+(kini.getMonth()+1)+
