@@ -99,6 +99,12 @@ html.wv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html[data-tema="gelap"] .card,html[data-tema="gelap"] .sholat{background:#211b0e;border-color:#6b5207}
 html[data-tema="gelap"] .sholat.berikutnya{background:#17301f}
 html[data-tema="gelap"] .btn.ghost{background:#211b0e;color:#e8c96a}
+html.apk-religizz #btnLokasi{display:none!important}
+html.apk-religizz #jadwalGrid{grid-template-columns:repeat(3,1fr);gap:8px}
+html.apk-religizz .sholat{padding:12px 4px}
+html.apk-religizz .sholat b{font-size:1.15rem}
+.sholat .sisa-waktu{display:block;margin-top:5px;font-size:.72rem;font-weight:800;color:#1e7a46;line-height:1.25}
+html[data-tema="gelap"] .sholat .sisa-waktu{color:#4ade80}
 </style>
 <script>try{if(localStorage.getItem("religizzTema")==="gelap")document.documentElement.dataset.tema="gelap";}catch(e){}</script>
 <script>try{if(/;\s*wv\)/.test(navigator.userAgent))document.documentElement.classList.add("wv");}catch(e){}</script>
@@ -205,10 +211,14 @@ window.terapkanLokasiAkun=function(la,lo,nama){lat=la;lon=lo;adaLokasi=true;nama
 function waktuHariIni(jam){const[a,b]=jam.split(":").map(Number);const d=new Date();d.setHours(a,b,0,0);return d;}
 function berikutnya(){const now=new Date();for(const k of WAJIB){const t=waktuHariIni(jadwal[k]);if(t>now)return{nama:NAMA[k],waktu:t};}
  const besok=waktuHariIni(jadwal.Fajr);besok.setDate(besok.getDate()+1);return{nama:"Subuh (besok)",waktu:besok};}
+function sisaTeks(nx){const menit=Math.max(0,Math.ceil((nx.waktu-new Date())/60000));const j=Math.floor(menit/60),m=menit%60;
+ return menit<1?"sebentar lagi":(j>0?"dalam "+j+" jam "+m+" menit lagi":"dalam "+m+" menit lagi");}
 function paintJadwal(){const nx=berikutnya();
- $("jadwalGrid").innerHTML=URUT.map(k=>'<div class="sholat'+((NAMA[k]===nx.nama||(nx.nama==="Subuh (besok)"&&k==="Fajr"))?" berikutnya":"")+'"><div>'+NAMA[k]+'</div><b>'+jadwal[k]+'</b></div>').join("");}
+ $("jadwalGrid").innerHTML=URUT.map(k=>{const ini=NAMA[k]===nx.nama||(nx.nama==="Subuh (besok)"&&k==="Fajr");
+  return '<div class="sholat'+(ini?" berikutnya":"")+'"><div>'+NAMA[k]+'</div><b>'+jadwal[k]+'</b>'+(ini?'<span class="sisa-waktu">'+sisaTeks(nx)+'</span>':"")+'</div>';}).join("");}
+setInterval(()=>{if(adaLokasi&&jadwal.Fajr&&$("jadwalBulanan").hidden)paintJadwal();},30000);
 async function muatJadwal(){
- if(!adaLokasi){tampilNamaLokasi();$("jadwalGrid").innerHTML='<p class="note">Ketuk Lokasi Saya untuk melihat jadwal adzan.</p>';return;}
+ if(!adaLokasi){tampilNamaLokasi();$("jadwalGrid").innerHTML='<p class="note">'+(document.documentElement.classList.contains("apk-religizz")?"Tidak ada lokasi — izinkan lokasi atau cari kota manual.":"Ketuk Lokasi Saya untuk melihat jadwal adzan.")+'</p>';return;}
  try{const d=new Date();const tgl=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
   const r=await fetch("https://api.aladhan.com/v1/timings/"+tgl+"?latitude="+lat+"&longitude="+lon+"&method=20");
   const j=await r.json();jadwal=j.data.timings;tampilNamaLokasi();paintJadwal();
