@@ -133,7 +133,7 @@ function picker(){
  ov.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(20,16,8,.55);display:flex;align-items:center;justify-content:center;padding:20px";
  var box=document.createElement("div");
  box.style.cssText="background:#fffaf0;color:#3f3413;border-radius:22px;padding:22px;width:min(340px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid #e8c96a";
- box.innerHTML="<div style='font-weight:800;font-size:1.15rem;margin-bottom:14px;text-align:center'>🌐 "+tr("Pilih Bahasa")+"</div>";
+ box.innerHTML="<div style='font-weight:800;font-size:1.15rem;margin-bottom:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:9px'><img src='ikon3d/translate.svg?v=20261230translate1' alt='' style='width:36px;height:36px;object-fit:contain'>"+tr("Pilih Bahasa")+"</div>";
  BAHASA.forEach(function(b){
   var btn=document.createElement("button");btn.textContent=(b[0]===lang?"✓ ":"")+b[1];
   btn.style.cssText="display:block;width:100%;padding:13px;margin:8px 0;border-radius:14px;border:1px solid #e8c96a;background:"+(b[0]===lang?"#03503e":"#fff")+";color:"+(b[0]===lang?"#fff":"#3f3413")+";font:inherit;font-weight:700;cursor:pointer";
@@ -152,8 +152,8 @@ function init(){
  var header=document.querySelector("header");
  if(header&&!document.getElementById("rgBahasaBtn")){
   var btn=document.createElement("button");btn.id="rgBahasaBtn";btn.type="button";
-  btn.textContent="🌐";btn.title=tr("Bahasa");btn.setAttribute("aria-label",tr("Bahasa"));
-  btn.style.cssText="width:40px;height:40px;border-radius:50%;border:1px solid rgba(200,160,60,.55);background:rgba(255,255,255,.75);font-size:19px;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center";
+  btn.innerHTML="<img src='ikon3d/translate.svg?v=20261230translate1' alt='' style='width:34px!important;height:34px!important;object-fit:contain;display:block'>";btn.title=tr("Bahasa");btn.setAttribute("aria-label",tr("Bahasa"));
+  btn.style.cssText="width:46px!important;height:46px!important;min-width:46px;border-radius:50%;border:1px solid rgba(200,160,60,.55);background:rgba(255,255,255,.75);cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0";
   btn.onclick=picker;
   var bell=header.querySelector("[class*=lonceng],[class*=bell],button[aria-label*=otifikasi]");
   if(bell&&bell.parentElement)bell.parentElement.insertBefore(btn,bell);
@@ -165,7 +165,7 @@ function init(){
   var card=document.createElement("section");card.id="rgBahasaKartu";
   card.style.cssText="margin:14px;padding:16px;border-radius:18px;border:1px solid rgba(200,160,60,.5);background:rgba(255,250,240,.85);display:flex;align-items:center;gap:12px;justify-content:space-between";
   var cur=BAHASA.filter(function(b){return b[0]===lang;})[0][1];
-  card.innerHTML="<div><div style='font-weight:800'>🌐 "+tr("Bahasa")+"</div><div style='opacity:.75;font-size:.9rem'>"+tr("Bahasa aplikasi")+"</div></div>";
+  card.innerHTML="<div style='display:flex;align-items:center;gap:11px'><img src='ikon3d/translate.svg?v=20261230translate1' alt='' style='width:42px;height:42px;object-fit:contain'><div><div style='font-weight:800'>"+tr("Bahasa")+"</div><div style='opacity:.75;font-size:.9rem'>"+tr("Bahasa aplikasi")+"</div></div></div>";
   var b2=document.createElement("button");b2.textContent=cur+" ›";
   b2.style.cssText="padding:10px 16px;border-radius:999px;border:1px solid #c8a03c;background:#03503e;color:#fff;font:inherit;font-weight:700;cursor:pointer";
   b2.onclick=picker;card.appendChild(b2);
