@@ -423,3 +423,26 @@ body.beranda #menuBawah a .mb-ikon img,body.beranda #menuBawah a .mb-ikon svg,bo
  body.beranda #fiturBeranda .fitur-judul::after{display:none}
 }
 body.beranda #fiturBeranda .fitur-item span:last-child{white-space:nowrap}
+
+/* Fitur bisa digeser ke kanan (Fariz 2026-12-30): jarak antar ikon,
+   item berikutnya (Agenda, Artikel) muncul saat di-slide */
+body.beranda #fiturBeranda .fitur-grid{
+  display:flex!important;overflow-x:auto!important;overflow-y:hidden;
+  gap:14px!important;padding:12px 2px 6px!important;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+body.beranda #fiturBeranda .fitur-grid::-webkit-scrollbar{display:none}
+body.beranda #fiturBeranda .fitur-item{
+  flex:0 0 calc((100% - 70px)/6)!important;scroll-snap-align:start;
+}
+@media(max-width:560px){
+  body.beranda #fiturBeranda .fitur-grid{gap:12px!important}
+  body.beranda #fiturBeranda .fitur-item{flex-basis:calc((100% - 60px)/6)!important}
+}
+/* koreksi lebar item Fitur: ~5,6 terlihat, berikutnya mengintip = tanda bisa digeser */
+body.beranda #fiturBeranda .fitur-grid{gap:12px!important}
+body.beranda #fiturBeranda .fitur-item{flex:0 0 calc((100% - 60px)/5.6)!important}
+@media(max-width:360px){
+  body.beranda #fiturBeranda .fitur-ikon,body.beranda #fiturBeranda .fitur-ikon img,body.beranda #fiturBeranda .fitur-ikon svg,body.beranda #fiturBeranda .fitur-ikon .rg-3d{width:40px!important;height:40px!important}
+}
