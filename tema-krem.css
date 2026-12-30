@@ -1042,3 +1042,9 @@ html[data-tema="gelap"].header-mockup header .hdr-aksi button{
   background:linear-gradient(155deg,#22342a,#2a2518 58%,#332a14)!important;
   border:1px solid rgba(232,201,106,.38)!important;
 }
+
+/* Kartu Quran/Doa: seluruh kartu bisa diklik (Fariz 2026-12-30) */
+body.beranda .duo-kartu .card{cursor:pointer}
+body.beranda .duo-tautan{position:absolute;inset:0;z-index:3;border-radius:inherit}
+body.beranda .duo-panah{z-index:4}
+body.beranda .duo-kartu .card:active{transform:scale(.985)}
