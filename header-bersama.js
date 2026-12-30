@@ -199,21 +199,26 @@ siap(function(){
      bergantian 5 detik; kanan lonceng riwayat notifikasi lalu
      dark/night paling kanan. */
   var diApk=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
-  if(diApk){
-    document.documentElement.classList.add("apk-religizz");
+  /* Header mockup Beranda untuk SEMUA halaman publik, web + APK
+     (Fariz 2026-12-30: tombol akun header lain berbeda, samakan semua) */
+  document.documentElement.classList.add("header-mockup");
+  if(diApk)document.documentElement.classList.add("apk-religizz");
+  {
     var cssApk=document.createElement("style");cssApk.id="headerApkCss";
     cssApk.textContent=
-    "html.apk-religizz header{position:static!important;margin-bottom:5px;border-bottom:0!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"+
+    "html.header-mockup header{position:static!important;margin-bottom:5px;border-bottom:0!important;box-shadow:none!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"+
     "html.apk-religizz,html.apk-religizz body{overflow-x:clip!important}"+
     "html.apk-religizz body{padding-top:0}"+
-    "html.apk-religizz header .logo,html.apk-religizz header>nav:not(#panelMenuDesktop),html.apk-religizz #btnPengaturan,html.apk-religizz #btnAgendaHdr,html.apk-religizz #btnKiblatHdr,html.apk-religizz #btnMenuDesktop{display:none!important}"+
+    "html.header-mockup header .logo,html.header-mockup header>nav:not(#panelMenuDesktop),html.header-mockup #btnPengaturan,html.header-mockup #btnAgendaHdr,html.header-mockup #btnKiblatHdr,html.header-mockup #btnMenuDesktop,html.header-mockup #panelMenuDesktop{display:none!important}"+
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
     ".hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
     "html[data-tema=\"gelap\"] .hdr-apk-kiri #btnAkun{background:#262115;border-color:#8a6508}"+
-    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;opacity:0;animation:hdrSalamNaik 5s ease forwards;will-change:transform,opacity}"+
+    "#hdrSalam{min-width:0;overflow:hidden;white-space:normal;line-height:1.12;font-weight:500;color:#4c5a50;font-size:.88rem;opacity:0;animation:hdrSalamNaik 1.2s ease forwards;will-change:transform,opacity;cursor:pointer}"+
+    "#hdrSalam b{display:block;font-size:1.55rem;font-weight:800;color:#0a4a36;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
+    "#hdrSalam .hdr-masuk{display:block;font-size:.82rem;font-weight:700;color:#9a742f}"+
     "@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}"+
-    "html[data-tema=\"gelap\"] #hdrSalam{color:#e8c96a}"+
-    "html.apk-religizz #btnNotifHdr.notif-aktif::after{display:none!important}"+
+    "html[data-tema=\"gelap\"] #hdrSalam{color:#cfc3a4}html[data-tema=\"gelap\"] #hdrSalam b{color:#e8c96a}"+
+    "html.header-mockup.apk-religizz #btnNotifHdr.notif-aktif::after{display:none!important}"+
     "#titikNotif{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:4;pointer-events:none;display:none}"+
     "#btnNotifHdr.ada-baru #titikNotif{display:block}"+
     "#panelRiwayatNotif{position:fixed;inset:0;background:rgba(20,16,4,.62);z-index:10002;display:flex;align-items:flex-end;justify-content:center;padding:14px}"+
@@ -233,81 +238,33 @@ siap(function(){
     kiri.appendChild(akun);kiri.appendChild(salam);
     header.insertBefore(kiri,header.firstChild);
     aksi.appendChild(bell);aksi.appendChild(tm); /* lonceng, lalu dark/night paling kanan */
-    var titik=document.createElement("span");titik.id="titikNotif";bell.appendChild(titik);
-    bell.title="Riwayat notifikasi";bell.setAttribute("aria-label","Riwayat notifikasi");
-    /* Header static: tanpa ukur tinggi/padding kompensasi; menu bawah tetap fixed. */
-    /* Salam fade-in 5 detik, lalu tanggal Hijriah dan BERHENTI di situ
-       (Fariz 2026-12-30: tidak kembali ke Assalamualaikum).
-       Tanggal mengikuti kalender Islam Aladhan (sama seperti beranda),
-       format "21 Rajab 1448 H"; Intl islamic di WebView bisa jatuh ke
-       tanggal Masehi, jadi tidak dipakai sebagai sumber utama. */
     function namaDepan(){
       try{
         var u=window.firebase&&firebase.auth&&firebase.auth().currentUser;
         if(!u)return "";
+        var google=(u.providerData||[]).some(function(pr){return pr&&pr.providerId==="google.com";});
+        if(!google)return ""; /* nama panggilan hanya setelah login Gmail/Google */
         var n=(u.displayName||"").trim();
         if(!n&&u.email)n=u.email.split("@")[0].replace(/[._-]+/g," ").trim();
         n=n.split(/\s+/)[0]||"";
         return n?n.charAt(0).toUpperCase()+n.slice(1):"";
       }catch(e){return "";}
     }
-    var BULAN_HIJRI=["Muharram","Safar","Rabiul Awal","Rabiul Akhir","Jumadil Awal","Jumadil Akhir",
-      "Rajab","Sya'ban","Ramadhan","Syawal","Dzulqa'dah","Dzulhijjah"];
-    function kunciHariIni(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
-    var teksHijriah="";
-    try{
-      var cacheH=JSON.parse(localStorage.getItem("religizzHijriah")||"null");
-      if(cacheH&&cacheH.tanggal===kunciHariIni()&&cacheH.teks)teksHijriah=cacheH.teks;
-    }catch(e){}
-    function muatHijriah(){
-      var d=new Date();
-      var url="https://api.aladhan.com/v1/gToH/"+d.getDate()+"-"+(d.getMonth()+1)+"-"+d.getFullYear();
-      fetch(url).then(function(r){return r.json();}).then(function(j){
-        var h=j&&j.data&&j.data.hijri;if(!h)return;
-        var bulan=BULAN_HIJRI[Number(h.month.number)-1]||h.month.en;
-        teksHijriah=Number(h.day)+" "+bulan+" "+h.year+" H";
-        try{localStorage.setItem("religizzHijriah",JSON.stringify({tanggal:kunciHariIni(),teks:teksHijriah}));}catch(e){}
-        if(sudahHijriah&&salam.textContent!==teksHijriah)gantiKeHijriah();
-      }).catch(function(){});
-    }
-    muatHijriah();
-    var sudahHijriah=false;
-    var diBeranda=document.body&&document.body.classList.contains("beranda");
+    function escSalam(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    var salamTerakhir="";
     function paintSalam(){
       var nama=namaDepan();
-      if(diBeranda){salam.innerHTML="Assalamualaikum,<br><b>"+(nama||"Fariz")+"</b>";}
-      else salam.textContent="Assalamualaikum"+(nama?", "+nama:"");
+      var html=nama?"Assalamualaikum,<br><b>"+escSalam(nama)+"</b>"
+        :"Assalamualaikum,<br><span class=\"hdr-masuk\">Masuk dengan Gmail \u203a</span>";
+      if(html!==salamTerakhir){salamTerakhir=html;salam.innerHTML=html;}
     }
     paintSalam();
-    var cekNama=setInterval(function(){if(!sudahHijriah)paintSalam();},1000);
-    /* Fade-in Assalamualaikum 5 detik sejak awal halaman (Fariz
-       2026-12-30: justru tidak langsung muncul); setelah muncul
-       penuh baru berganti tanggal Hijriah dan berhenti di situ. */
-    var sisaFade=Math.max(0,5100-(Date.now()-(window.__hdrSalamMulai||Date.now())));
-    /* Tanggal Islam naik dari bawah menggantikan Assalamualaikum,
-       lalu berhenti di tanggal (Fariz 2026-12-30). */
-    function gantiKeHijriah(){
-      if(diBeranda||!teksHijriah)return;
-      salam.style.animation="none";
-      salam.style.transition="opacity .35s ease,transform .35s ease";
-      salam.style.opacity="0";
-      salam.style.transform="translateY(-14px)";
-      setTimeout(function(){
-        salam.textContent=teksHijriah;
-        salam.style.transition="none";
-        salam.style.transform="translateY(20px)";
-        salam.style.opacity="0";
-        void salam.offsetWidth;
-        salam.style.transition="opacity .6s ease,transform .6s ease";
-        salam.style.transform="translateY(0)";
-        salam.style.opacity="1";
-      },380);
-    }
-    setTimeout(function(){
-      sudahHijriah=true;clearInterval(cekNama);
-      if(teksHijriah)gantiKeHijriah();
-      else muatHijriah(); /* salam tetap tampil sampai tanggal tiba */
-    },sisaFade);
+    salam.onclick=function(){akun.click();};
+    setInterval(paintSalam,1500); /* auth Firebase bisa termuat belakangan */
+    /* Salam tetap Assalamualaikum + nama panggilan (tidak berganti tanggal). */
+    if(diApk){
+    var titik=document.createElement("span");titik.id="titikNotif";bell.appendChild(titik);
+    bell.title="Riwayat notifikasi";bell.setAttribute("aria-label","Riwayat notifikasi");
     /* ----- Riwayat notifikasi -----
        Sumber: artikel baru (server Firebase) + waktu adzan yang sudah
        lewat menurut jadwal lokasi tersimpan (Aladhan Kemenag), plus
@@ -418,6 +375,7 @@ siap(function(){
     paintTitik();muatRiwayat();
     setInterval(function(){muatRiwayat();},5*60*1000);
     document.addEventListener("visibilitychange",function(){if(!document.hidden)muatRiwayat();});
+    }
   }
   /* Menu hijau bulat mengambang dihapus (Fariz 2026-12-30):
      menu lain lewat tombol Lainnya di Fitur -> menu.html. */

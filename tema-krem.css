@@ -569,3 +569,38 @@ body.beranda .ramadhan-bulan{flex:none;display:grid;place-items:center}
 body.beranda .ramadhan-teks{flex:1;min-width:0;align-items:flex-start}
 body.beranda .ramadhan-judul{font-size:clamp(.95rem,4.15vw,1.42rem)}
 body.beranda .ramadhan-bulan img,body.beranda .ramadhan-bulan svg,body.beranda .ramadhan-bulan .rg-3d{transform:scale(1.3)}
+
+/* ===== HEADER MOCKUP SEMUA HALAMAN PUBLIK (Fariz 2026-12-30) =====
+   Sama persis header Beranda: avatar ring emas kiri (tombol akun),
+   Assalamualaikum, + nama panggilan besar; kanan lonceng+bulan
+   lingkaran putih. Web + APK. Admin tidak memuat header-bersama.js
+   sehingga tidak kena aturan html.header-mockup ini. */
+html.header-mockup header{
+  position:static!important;margin-bottom:5px;border-bottom:0!important;box-shadow:none!important;
+  background:transparent!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  display:flex;align-items:center;gap:10px;
+  padding:12px clamp(12px,3vw,34px) 8px!important;
+  max-width:1100px;margin-left:auto;margin-right:auto;box-sizing:border-box;width:100%;
+}
+html.header-mockup .hdr-apk-kiri{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+html.header-mockup .hdr-apk-kiri #btnAkun{
+  width:50px;height:50px;border-radius:50%;border:2px solid var(--emas);background:#fff8ea;
+  box-shadow:0 4px 14px rgba(122,96,40,.18);overflow:hidden;padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+html.header-mockup .hdr-apk-kiri #btnAkun img,html.header-mockup .hdr-apk-kiri #btnAkun svg,html.header-mockup .hdr-apk-kiri #btnAkun .rg-3d{width:40px!important;height:40px!important}
+html.header-mockup #hdrSalam{white-space:normal;line-height:1.12;font-weight:500;color:#4c5a50;font-size:.88rem}
+html.header-mockup #hdrSalam b{display:block;font-size:1.55rem;font-weight:800;color:var(--emerald);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.header-mockup #hdrSalam .hdr-masuk{display:block;font-size:.82rem;font-weight:700;color:#9a742f}
+html.header-mockup header .hdr-aksi{display:flex;gap:9px;align-items:center;margin-left:auto;flex:none}
+html.header-mockup header .hdr-aksi button{
+  width:46px;height:46px;border-radius:50%;background:#fffdf7!important;border:0!important;
+  box-shadow:0 5px 16px rgba(122,96,40,.16);padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;position:relative;
+}
+html.header-mockup header .hdr-aksi button img,html.header-mockup header .hdr-aksi button svg,html.header-mockup header .hdr-aksi button .rg-3d{width:27px!important;height:27px!important}
+html[data-tema="gelap"].header-mockup #hdrSalam{color:#cfc3a4}
+html[data-tema="gelap"].header-mockup #hdrSalam b{color:#e8c96a}
+html[data-tema="gelap"].header-mockup .hdr-apk-kiri #btnAkun{background:#262115}
+html[data-tema="gelap"].header-mockup header .hdr-aksi button{background:#262115!important}
+html.header-mockup header .hdr-aksi #btnNotifHdr,html.header-mockup header .hdr-aksi #btnTema{width:46px!important;height:46px!important}
