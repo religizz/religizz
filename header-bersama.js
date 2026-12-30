@@ -23,7 +23,12 @@ var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda
 ["makkah-madinah.html","🕋 Makkah & Madinah","makkah-madinah.html"],["doa.html","🤲 Doa","doa.html"],
 ["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 Asmaul Husna","asmaul-husna.html"],
 ["https://farizgenz.github.io/farizgenz/","🏠 farizgenz",""]];
-var BAWAH=[["quran.html","quran","📖","Quran"],
+var DIAPK=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
+var BAWAH=DIAPK?[["./","beranda","🏠","Beranda"],
+["quran.html","quran","📖","Quran"],
+["sholat.html?v=20261226c","sholat","🧎","Sholat"],
+["./?pengaturan=1","pengaturan","⚙️","Pengaturan"]]
+:[["quran.html","quran","📖","Quran"],
 ["sholat.html?v=20261226c","sholat","🧎","Sholat"],
 ["agenda.html","agenda","✅","Agenda"],
 ["./?pengaturan=1","pengaturan","⚙️","Pengaturan"]];
@@ -436,7 +441,8 @@ siap(function(){
       path.indexOf("sholat.html")>-1?"sholat":path.indexOf("doa.html")>-1?"doa":
       path.indexOf("agenda.html")>-1?"agenda":
       (path.indexOf("quran.html")>-1||path.indexOf("surat.html")>-1)?"quran":
-      (new URLSearchParams(location.search).get("pengaturan")==="1"?"pengaturan":"");
+      (new URLSearchParams(location.search).get("pengaturan")==="1"?"pengaturan":
+      (path==="/"||path.endsWith("/")||path.indexOf("index.html")>-1)?"beranda":"");
     bawah.querySelectorAll("a").forEach(function(a){a.classList.toggle("aktif",a.dataset.bawah===aktif);});
     var bpBawah=bawah.querySelector('[data-bawah="pengaturan"]');
     if(bpBawah)bpBawah.onclick=function(e){
