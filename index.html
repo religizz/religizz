@@ -23,7 +23,7 @@ main{width:100%;padding:0 clamp(14px,3vw,40px) 50px}
 .hero{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:44px clamp(16px,4vw,56px);text-align:center;background:radial-gradient(circle at 20% 10%,rgba(212,160,23,.28),transparent 45%),radial-gradient(circle at 85% 90%,rgba(30,122,70,.20),transparent 45%),linear-gradient(150deg,#fffdf5,#ffefc2 55%,#e3f2e3);border-bottom:2px solid #e8c96a}
 .hero h1{margin:0;font-size:clamp(2rem,6vw,3.4rem);color:#8a6508}.hero p{color:#6b5207;font-weight:600}
 #countdown{font-size:clamp(2.4rem,9vw,4.6rem);font-weight:900;color:#1e7a46;font-variant-numeric:tabular-nums;line-height:1.1}
-#nextPrayer{font-weight:800;color:#8a6508;font-size:1.15rem}
+#nextPrayer{font-weight:800;color:#8a6508;font-size:1.15rem}#nextPrayer .hero-besok{font-size:.36em;font-weight:700;letter-spacing:.02em;opacity:.85;vertical-align:.55em;margin-left:.15em}
 section{margin-top:34px}h2{color:#8a6508;margin:0 0 14px}
 .card{background:rgba(255,255,255,.9);border:1.5px solid #ecd28a;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(138,101,8,.10)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
@@ -405,13 +405,14 @@ function ambilLokasiPresisi(berhasil,gagal,dariKlik){
     if(berhasil)berhasil();
   },err=>{if(gagal)gagal(err);},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
+function tampilNamaBerikutnya(nama){const el=$("nextPrayer");if(/\(besok\)/.test(nama)){el.innerHTML=nama.replace(/\s*\(besok\)/,' <span class="hero-besok">(besok)</span>');}else el.textContent=nama;}
 function paintHeroDariCache(){
   try{const c=JSON.parse(localStorage.getItem("religizzJadwalCacheV1")||"null");if(!c||!c.timings||!c.timings.Fajr)return false;
   const d=new Date();const tgl=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
   if(c.tgl!==tgl||Math.abs(c.lat-lat)>0.05||Math.abs(c.lon-lon)>0.05)return false;
   jadwal=c.timings;if(c.hijri)$("hijriInfo").textContent=c.hijri;tampilMasehi();tampilNamaLokasi();
   const nx=berikutnya();let sisa=Math.max(0,Math.floor((nx.waktu-new Date())/1000));const j=Math.floor(sisa/3600),m=Math.floor(sisa%3600/60),dtk=sisa%60;
-  $("nextPrayer").textContent=nx.nama;$("heroJam").textContent=String(nx.waktu.getHours()).padStart(2,"0")+"."+String(nx.waktu.getMinutes()).padStart(2,"0");
+  tampilNamaBerikutnya(nx.nama);$("heroJam").textContent=String(nx.waktu.getHours()).padStart(2,"0")+"."+String(nx.waktu.getMinutes()).padStart(2,"0");
   $("countdown").textContent=j>0?("dalam "+j+" jam "+m+" menit lagi"):("dalam "+Math.max(1,m+(dtk>0?1:0))+" menit lagi");
   return true;}catch(e){return false;}
 }
@@ -481,7 +482,7 @@ setInterval(()=>{
   if(!jadwal.Fajr)return;
   const nx=berikutnya();let s=Math.max(0,Math.floor((nx.waktu-new Date())/1000));
   const j=Math.floor(s/3600),m=Math.floor(s%3600/60),d=s%60;
-  $("nextPrayer").textContent=nx.nama;$("heroJam").textContent=String(nx.waktu.getHours()).padStart(2,"0")+"."+String(nx.waktu.getMinutes()).padStart(2,"0");
+  tampilNamaBerikutnya(nx.nama);$("heroJam").textContent=String(nx.waktu.getHours()).padStart(2,"0")+"."+String(nx.waktu.getMinutes()).padStart(2,"0");
   $("countdown").textContent=j>0?("dalam "+j+" jam "+m+" menit lagi"):("dalam "+Math.max(1,m+(d>0?1:0))+" menit lagi");
   cekAdzan();
 },1000);
