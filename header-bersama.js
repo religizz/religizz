@@ -27,11 +27,11 @@ var DIAPK=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
 var BAWAH=DIAPK?[["./","beranda","🏠","Beranda"],
 ["quran.html","quran","📖","Quran"],
 ["sholat.html?v=20261226c","sholat","🧎","Sholat"],
-["./?pengaturan=1","pengaturan","⚙️","Pengaturan"]]
+["pengaturan-adzan.html","pengaturan","⚙️","Pengaturan"]]
 :[["quran.html","quran","📖","Quran"],
 ["sholat.html?v=20261226c","sholat","🧎","Sholat"],
 ["agenda.html","agenda","✅","Agenda"],
-["./?pengaturan=1","pengaturan","⚙️","Pengaturan"]];
+["pengaturan-adzan.html","pengaturan","⚙️","Pengaturan"]];
 var TOMBOL=[["btnNotifHdr","🔔","Notifikasi adzan dan artikel baru","Notifikasi adzan & artikel baru"],
 ["btnTema","🌙","Mode gelap / terang","Mode gelap / terang"],
 ["btnAkun","👤","Akun Religizz","Akun Religizz"],
@@ -147,7 +147,7 @@ siap(function(){
   function ke(url){location.href=url;}
   var akun=document.getElementById("btnAkun"),pg=document.getElementById("btnPengaturan");
   if(!document.getElementById("panelAkun"))akun.onclick=function(){ke("./?akun=1");};
-  if(!document.getElementById("panelPengaturan"))pg.onclick=function(){ke("./?pengaturan=1");};
+  pg.onclick=function(){ke("pengaturan-adzan.html");};
   var ag=document.getElementById("btnAgendaHdr"),kb=document.getElementById("btnKiblatHdr");
   ag.onclick=function(){ke("agenda.html");};
   kb.onclick=function(){ke("kiblat.html");};
@@ -210,8 +210,8 @@ siap(function(){
     ".hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}"+
     ".hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+
     "html[data-tema=\"gelap\"] .hdr-apk-kiri #btnAkun{background:#262115;border-color:#8a6508}"+
-    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;opacity:0;animation:hdrSalamFade 5s ease forwards}"+
-    "@keyframes hdrSalamFade{from{opacity:0}to{opacity:1}}"+
+    "#hdrSalam{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem;opacity:0;animation:hdrSalamNaik 5s ease forwards;will-change:transform,opacity}"+
+    "@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}"+
     "html[data-tema=\"gelap\"] #hdrSalam{color:#e8c96a}"+
     "html.apk-religizz #btnNotifHdr.notif-aktif::after{display:none!important}"+
     "#titikNotif{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:4;pointer-events:none;display:none}"+
@@ -267,7 +267,7 @@ siap(function(){
         var bulan=BULAN_HIJRI[Number(h.month.number)-1]||h.month.en;
         teksHijriah=Number(h.day)+" "+bulan+" "+h.year+" H";
         try{localStorage.setItem("religizzHijriah",JSON.stringify({tanggal:kunciHariIni(),teks:teksHijriah}));}catch(e){}
-        if(sudahHijriah)salam.textContent=teksHijriah;
+        if(sudahHijriah&&salam.textContent!==teksHijriah)gantiKeHijriah();
       }).catch(function(){});
     }
     muatHijriah();
@@ -282,16 +282,29 @@ siap(function(){
        2026-12-30: justru tidak langsung muncul); setelah muncul
        penuh baru berganti tanggal Hijriah dan berhenti di situ. */
     var sisaFade=Math.max(0,5100-(Date.now()-(window.__hdrSalamMulai||Date.now())));
+    /* Tanggal Islam naik dari bawah menggantikan Assalamualaikum,
+       lalu berhenti di tanggal (Fariz 2026-12-30). */
+    function gantiKeHijriah(){
+      if(!teksHijriah)return;
+      salam.style.animation="none";
+      salam.style.transition="opacity .35s ease,transform .35s ease";
+      salam.style.opacity="0";
+      salam.style.transform="translateY(-14px)";
+      setTimeout(function(){
+        salam.textContent=teksHijriah;
+        salam.style.transition="none";
+        salam.style.transform="translateY(20px)";
+        salam.style.opacity="0";
+        void salam.offsetWidth;
+        salam.style.transition="opacity .6s ease,transform .6s ease";
+        salam.style.transform="translateY(0)";
+        salam.style.opacity="1";
+      },380);
+    }
     setTimeout(function(){
       sudahHijriah=true;clearInterval(cekNama);
-      salam.style.animation="none";
-      salam.style.transition="opacity .35s ease";
-      salam.style.opacity="0";
-      setTimeout(function(){
-        salam.textContent=teksHijriah||"";
-        salam.style.opacity="1";
-        if(!teksHijriah)muatHijriah();
-      },180);
+      if(teksHijriah)gantiKeHijriah();
+      else muatHijriah(); /* salam tetap tampil sampai tanggal tiba */
     },sisaFade);
     /* ----- Riwayat notifikasi -----
        Sumber: artikel baru (server Firebase) + waktu adzan yang sudah
@@ -419,18 +432,14 @@ siap(function(){
       path.indexOf("sholat.html")>-1?"sholat":path.indexOf("doa.html")>-1?"doa":
       path.indexOf("agenda.html")>-1?"agenda":
       (path.indexOf("quran.html")>-1||path.indexOf("surat.html")>-1)?"quran":
-      (new URLSearchParams(location.search).get("pengaturan")==="1"?"pengaturan":
+      (path.indexOf("pengaturan-adzan.html")>-1?"pengaturan":
       (path==="/"||path.endsWith("/")||path.indexOf("index.html")>-1)?"beranda":"");
     bawah.querySelectorAll("a").forEach(function(a){a.classList.toggle("aktif",a.dataset.bawah===aktif);});
-    var bpBawah=bawah.querySelector('[data-bawah="pengaturan"]');
-    if(bpBawah)bpBawah.onclick=function(e){
-      if(document.getElementById("panelPengaturan")){e.preventDefault();pg.click();}
-    };
   }
   /* Tiba dari halaman lain: buka panel Akun/Pengaturan */
   var q=new URLSearchParams(location.search);
   if(q.get("akun")==="1"&&document.getElementById("panelAkun"))setTimeout(function(){akun.click();},400);
-  if(q.get("pengaturan")==="1"&&document.getElementById("panelPengaturan"))setTimeout(function(){pg.click();},400);
+  if(q.get("pengaturan")==="1")location.replace("pengaturan-adzan.html"); /* tautan lama */
 });
 
 /* ---------- Share bersama (Quran/Doa/Sholat/Artikel) ----------

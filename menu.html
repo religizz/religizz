@@ -157,8 +157,8 @@ html[data-tema="gelap"] #menuBawah a{color:#e8c96a}html[data-tema="gelap"] #menu
 
 <script>/* Header APK fixed sejak awal (Fariz 2026-12-30); web tidak berubah */
 try{if(window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent)){document.documentElement.classList.add("apk-religizz");
-var st=document.createElement("style");st.textContent="html.apk-religizz header{position:static!important;margin-bottom:5px;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.apk-religizz body{padding-top:0}html.apk-religizz header .logo,html.apk-religizz #btnPengaturan,html.apk-religizz #btnMenuDesktop{display:none!important}html.apk-religizz header{border-bottom:0!important;box-shadow:none!important}#hdrSalam{display:none}html.apk-religizz #hdrSalam{display:block;opacity:0;animation:hdrSalamFade 5s ease forwards;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem}html[data-tema=\"gelap\"].apk-religizz #hdrSalam{color:#e8c96a}html.apk-religizz .hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}html.apk-religizz .hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+(location.pathname.indexOf("surat.html")>-1&&innerWidth<=760?"html.apk-religizz body{padding-top:0}":"");
-st.textContent+="@keyframes hdrSalamFade{from{opacity:0}to{opacity:1}}";window.__hdrSalamMulai=Date.now();document.head.appendChild(st);}}catch(e){}</script>
+var st=document.createElement("style");st.textContent="html.apk-religizz header{position:static!important;margin-bottom:5px;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.apk-religizz body{padding-top:0}html.apk-religizz header .logo,html.apk-religizz #btnPengaturan,html.apk-religizz #btnMenuDesktop{display:none!important}html.apk-religizz header{border-bottom:0!important;box-shadow:none!important}#hdrSalam{display:none}html.apk-religizz #hdrSalam{display:block;opacity:0;animation:hdrSalamNaik 5s ease forwards;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem}html[data-tema=\"gelap\"].apk-religizz #hdrSalam{color:#e8c96a}html.apk-religizz .hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}html.apk-religizz .hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+(location.pathname.indexOf("surat.html")>-1&&innerWidth<=760?"html.apk-religizz body{padding-top:0}":"");
+st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}";window.__hdrSalamMulai=Date.now();document.head.appendChild(st);}}catch(e){}</script>
 <style id="transisiGeser">html,body{overflow-x:clip}main,.hero{animation:geserKiri .45s cubic-bezier(.22,.8,.3,1) backwards}@keyframes geserKiri{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}</style></head>
 <body>
 <header>
@@ -185,7 +185,7 @@ html[data-tema="gelap"] .menu-item{color:#f3e9cf}
 .menu-ikon{flex:none;width:52px;height:52px}
 .menu-item>span:last-child{display:block;min-height:2.4em;line-height:1.2}
 </style>
-<div class="menu-grid"><a class="menu-item" href="sholat.html#adzan"><span class="menu-ikon">🕐</span><span>Jadwal Adzan</span></a><a class="menu-item" href="agenda.html"><span class="menu-ikon">✅</span><span>Agenda</span></a><a class="menu-item" href="artikel.html"><span class="menu-ikon">📰</span><span>Artikel</span></a><a class="menu-item" href="quran.html"><span class="menu-ikon">📖</span><span>Quran</span></a><a class="menu-item" href="sholat.html"><span class="menu-ikon">🧎</span><span>Sholat</span></a><a class="menu-item" href="kiblat.html"><span class="menu-ikon">🧭</span><span>Kiblat</span></a><a class="menu-item" href="masjid.html"><span class="menu-ikon">🕌</span><span>Masjid</span></a><a class="menu-item" href="makkah-madinah.html"><span class="menu-ikon">🕋</span><span>Makkah & Madinah</span></a><a class="menu-item" href="doa.html"><span class="menu-ikon">🤲</span><span>Doa</span></a><a class="menu-item" href="tasbih.html"><span class="menu-ikon">📿</span><span>Tasbih</span></a><a class="menu-item" href="asmaul-husna.html"><span class="menu-ikon">🌟</span><span>99 Name</span></a><a class="menu-item" href="./?pengaturan=1"><span class="menu-ikon">⚙️</span><span>Pengaturan</span></a></div>
+<div class="menu-grid"><a class="menu-item" href="sholat.html#adzan"><span class="menu-ikon">🕐</span><span>Jadwal Adzan</span></a><a class="menu-item" href="agenda.html"><span class="menu-ikon">✅</span><span>Agenda</span></a><a class="menu-item" href="artikel.html"><span class="menu-ikon">📰</span><span>Artikel</span></a><a class="menu-item" href="quran.html"><span class="menu-ikon">📖</span><span>Quran</span></a><a class="menu-item" href="sholat.html"><span class="menu-ikon">🧎</span><span>Sholat</span></a><a class="menu-item" href="kiblat.html"><span class="menu-ikon">🧭</span><span>Kiblat</span></a><a class="menu-item" href="masjid.html"><span class="menu-ikon">🕌</span><span>Masjid</span></a><a class="menu-item" href="makkah-madinah.html"><span class="menu-ikon">🕋</span><span>Makkah & Madinah</span></a><a class="menu-item" href="doa.html"><span class="menu-ikon">🤲</span><span>Doa</span></a><a class="menu-item" href="tasbih.html"><span class="menu-ikon">📿</span><span>Tasbih</span></a><a class="menu-item" href="asmaul-husna.html"><span class="menu-ikon">🌟</span><span>99 Name</span></a><a class="menu-item" href="pengaturan-adzan.html"><span class="menu-ikon">⚙️</span><span>Pengaturan</span></a></div>
 </main>
 <!-- menuBawahReligizz -->
 <style id="menuBawahCss">
@@ -211,7 +211,7 @@ html[data-tema="gelap"] .menu-item{color:#f3e9cf}
 <a href="quran.html" data-bawah="quran"><span class="mb-ikon">📖</span>Quran</a>
 <a href="sholat.html?v=20261226c" data-bawah="sholat"><span class="mb-ikon">🧎</span>Sholat</a>
 <a href="agenda.html" data-bawah="agenda" class="aktif"><span class="mb-ikon">✅</span>Agenda</a>
-<a href="./?pengaturan=1" data-bawah="pengaturan"><span class="mb-ikon">⚙️</span>Pengaturan</a>
+<a href="pengaturan-adzan.html" data-bawah="pengaturan"><span class="mb-ikon">⚙️</span>Pengaturan</a>
 </nav>
 <script id="menuBawahJs">
 (function(){
@@ -228,5 +228,5 @@ html[data-tema="gelap"] .menu-item{color:#f3e9cf}
 <script src="ikon.js?v=20261230rumah1"></script>
 <script src="akun-bersama.js?v=20261228iospair3"></script>
 <script src="font-arab.js?v=20261229fitur1"></script>
-<script src="header-bersama.js?v=20261230hdrstatic"></script>
+<script src="header-bersama.js?v=20261230pgadzan1"></script>
 </body></html>
