@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+<defs>
+<linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12a37c"/><stop offset=".55" stop-color="#03503e"/><stop offset="1" stop-color="#013f31"/></linearGradient>
+<linearGradient id="emas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e8c96a"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+<radialGradient id="koin" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#e8c96a"/><stop offset="1" stop-color="#a87408"/></radialGradient>
+</defs>
+<ellipse cx="96" cy="168" rx="58" ry="10" fill="#013f31" opacity=".22"/>
+<path d="M62 58c8-14 24-20 34-20s26 6 34 20l8 18c14 34 4 84-42 84S40 110 54 76z" fill="url(#em)"/>
+<path d="M62 58c8-14 24-20 34-20s26 6 34 20l4 9H58z" fill="#0a7a5c"/>
+<rect x="56" y="64" width="80" height="12" rx="6" fill="url(#emas)"/>
+<circle cx="96" cy="116" r="30" fill="url(#koin)" stroke="#8a6508" stroke-width="3"/>
+<circle cx="96" cy="116" r="22" fill="none" stroke="#fff3c4" stroke-width="2.5" opacity=".8"/>
+<text x="96" y="129" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="#7a5806">ز</text>
+<circle cx="52" cy="52" r="17" fill="url(#koin)" stroke="#8a6508" stroke-width="2.5"/>
+<circle cx="142" cy="44" r="13" fill="url(#koin)" stroke="#8a6508" stroke-width="2.5"/>
+<path d="M70 84c-8 18-8 44 4 62" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".28"/>
+</svg>

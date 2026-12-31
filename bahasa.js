@@ -10,7 +10,7 @@ var D=[
 ["Jadwal Adzan","Adhan Schedule","مواقيت الأذان","Jadual Azan"],["Agenda","Agenda","الأجندة","Agenda"],
 ["Artikel","Articles","المقالات","Artikel"],["Kiblat","Qibla","القبلة","Kiblat"],["Masjid","Mosques","المساجد","Masjid"],
 ["Makkah & Madinah","Makkah & Madinah","مكة والمدينة","Makkah & Madinah"],["Doa","Duas","الأدعية","Doa"],
-["Tasbih","Tasbih","المسبحة","Tasbih"],["99 Name","99 Names","أسماء الله الحسنى","99 Name"],
+["Tasbih","Tasbih","المسبحة","Tasbih"],["Zakat","Zakat","الزكاة","Zakat"],["Syahadat","Shahada","الشهادة","Syahadah"],["Perhitungan Zakat","Zakat Calculator","حاسبة الزكاة","Pengiraan Zakat"],["Zakat Maal","Zakat on Wealth","زكاة المال","Zakat Harta"],["Zakat Penghasilan","Zakat on Income","زكاة الدخل","Zakat Pendapatan"],["Zakat Emas","Zakat on Gold","زكاة الذهب","Zakat Emas"],["Zakat Fitrah","Zakat al-Fitr","زكاة الفطر","Zakat Fitrah"],["Dengarkan","Listen","استمع","Dengar"],["Dengarkan Keduanya","Listen to Both","استمع لكليهما","Dengar Kedua-duanya"],["Makna Syahadat","Meaning of Shahada","معنى الشهادة","Makna Syahadah"],["99 Name","99 Names","أسماء الله الحسنى","99 Name"],
 ["Fitur","Features","المزايا","Ciri"],["Lainnya ›","More ›","المزيد ›","Lain-lain ›"],
 ["Sholat Berikutnya","Next Prayer","الصلاة التالية","Solat Seterusnya"],["Sholat berikutnya","Next prayer","الصلاة التالية","Solat seterusnya"],
 ["Lihat Jadwal Sholat","View Prayer Schedule","عرض مواقيت الصلاة","Lihat Jadual Solat"],

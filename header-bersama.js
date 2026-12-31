@@ -21,7 +21,7 @@
 var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda","agenda.html"],["artikel.html","📰 Artikel",""],
 ["quran.html","📖 Quran","quran.html"],["sholat.html?v=20261226c","🧎 Sholat","sholat.html"],["kiblat.html","🧭 Kiblat","kiblat.html"],["masjid.html","🕌 Masjid","masjid.html"],
 ["makkah-madinah.html","🕋 Makkah & Madinah","makkah-madinah.html"],["doa.html","🤲 Doa","doa.html"],
-["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 99 Name","asmaul-husna.html"],
+["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 99 Name","asmaul-husna.html"],["zakat.html","🧮 Zakat","zakat.html"],["syahadat.html","☝️ Syahadat","syahadat.html"],
 ["https://farizgenz.github.io/farizgenz/","🏠 farizgenz",""]];
 var DIAPK=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
 function mbIkon(n){return '<img class="rg-ikon rg-3d" src="ikon3d/'+n+'.svg?v=20261230cepat1" alt="" decoding="async">';}
@@ -542,7 +542,7 @@ try{if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").ca
   if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
   var HALAMAN=["./","quran.html","sholat.html","pengaturan-adzan.html","menu.html",
     "doa.html","kiblat.html","masjid.html","makkah-madinah.html","agenda.html",
-    "tasbih.html","asmaul-husna.html","artikel.html","panduan-sholat.html"];
+    "tasbih.html","asmaul-husna.html","artikel.html","panduan-sholat.html","zakat.html","syahadat.html"];
   var sudah={};
   function prefetch(url){
     if(sudah[url])return; sudah[url]=1;
