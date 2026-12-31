@@ -1048,3 +1048,11 @@ body.beranda .duo-kartu .card{cursor:pointer}
 body.beranda .duo-tautan{position:absolute;inset:0;z-index:3;border-radius:inherit}
 body.beranda .duo-panah{z-index:4}
 body.beranda .duo-kartu .card:active{transform:scale(.985)}
+
+/* Harakat lebih besar & jelas (Fariz 2026-12-31): huruf Arab diperbesar,
+   ditebalkan, kontras dinaikkan — harakat ikut membesar & menebal.
+   Membungkus harakat dalam span merusak sambungan huruf, jadi tidak dipakai. */
+.arab{font-size:2.08rem;line-height:2.3;font-weight:700;color:#140e02}
+.doa-detail .arab{font-size:2.3rem}
+html[data-tema="gelap"] .arab{color:#fff6dd}
+@media(max-width:760px){.arab{font-size:1.74rem;line-height:2.3}.doa-detail .arab{font-size:1.86rem}}
