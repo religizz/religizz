@@ -35,28 +35,47 @@ function statusOfflineQuran(teks){
    (cache APK / service worker). Audio tetap online. */
 async function unduhQuranOffline(){
   if(unduhOfflineJalan||!$("surahList"))return;
-  let sudah=0;try{sudah=Number(localStorage.getItem("religizzQuranOffline"))||0;}catch(e){}
-  if(sudah>=114){statusOfflineQuran("✓ Quran tersimpan — bisa dibaca offline");return;}
+  /* APK 5.8+: data 114 surat terbundel di aplikasi, offline sejak
+     terpasang tanpa unduh. APK lama tidak punya fungsi jembatan ini. */
+  try{
+    if(window.ReligizzAndroid&&ReligizzAndroid.quranOfflineSiap&&ReligizzAndroid.quranOfflineSiap()){
+      statusOfflineQuran("✓ Quran tersimpan di aplikasi — bisa dibaca offline");return;
+    }
+  }catch(e){}
   if(!navigator.onLine){statusOfflineQuran("📖 Mode offline — surat yang sudah tersimpan bisa dibaca");return;}
   unduhOfflineJalan=true;
   statusOfflineQuran("⏳ Mengunduh Quran untuk offline… 0/114 surat");
   let selesai=0,gagal=0,berikut=1;
+  /* Simpan eksplisit ke Cache Storage dan tunggu selesai menulis,
+     bukan sekadar fetch berhasil (status lama bisa bohong). */
+  let cacheQ=null;
+  try{if(window.caches)cacheQ=await caches.open("religizz-quran-offline-v1");}catch(e){}
   async function pekerja(){
     while(berikut<=114){
-      const no=berikut++;
-      try{const r=await fetch("data-quran/"+no+".json");if(!r.ok)throw 0;await r.text();}
-      catch(e){gagal++;}
+      const no=berikut++,url="data-quran/"+no+".json";
+      try{
+        const r=await fetch(url);if(!r.ok)throw 0;
+        if(cacheQ)await cacheQ.put(url,r.clone());
+        const d=await r.json();if(!d||!d.ayat||!d.ayat.length)throw 0;
+      }catch(e){gagal++;}
       selesai++;
       if(selesai%10===0||selesai===114)
         statusOfflineQuran("⏳ Mengunduh Quran untuk offline… "+selesai+"/114 surat");
     }
   }
   await Promise.all([pekerja(),pekerja(),pekerja(),pekerja()]);
+  /* Verifikasi benar-benar tersimpan sebelum bilang tersimpan. */
+  let terverifikasi=0;
+  if(cacheQ){
+    for(let no=1;no<=114;no++){
+      try{if(await cacheQ.match("data-quran/"+no+".json"))terverifikasi++;}catch(e){}
+    }
+  }
   unduhOfflineJalan=false;
-  if(!gagal){
+  if(!gagal&&(!cacheQ||terverifikasi>=114)){
     try{localStorage.setItem("religizzQuranOffline","114");}catch(e){}
     statusOfflineQuran("✓ Quran tersimpan — bisa dibaca offline");
-  }else statusOfflineQuran("📖 Sebagian surat belum tersimpan offline, buka halaman ini lagi saat online.");
+  }else statusOfflineQuran("📖 Baru "+terverifikasi+"/114 surat tersimpan offline, buka halaman ini lagi saat online sampai selesai.");
 }
 const ALIAS_SURAH={1:"alfatihah fatihah",2:"albaqarah baqarah",3:"aliimran imran",18:"alkahfi kahfi",19:"maryam",36:"yasin yasiin",55:"arrahman rahman",56:"alwaqiah waqiah",67:"almulk mulk",78:"annaba naba",97:"alqadr qadr lailatulqadar",105:"alfil fil",108:"alkautsar kautsar",112:"alikhlas ikhlas",113:"alfalaq falaq",114:"annas nas"};
 const normSurah=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
