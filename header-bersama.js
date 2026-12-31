@@ -540,6 +540,10 @@ try{if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").ca
   "use strict";
   var conn=navigator.connection||{};
   if(conn.saveData||/2g/.test(conn.effectiveType||""))return;
+  /* Di APK halaman/aset sudah dari cache native: prefetch 15 halaman
+     hanya berebut jaringan dan bikin pindah menu lemot. */
+  var diApk=/ReligizzApp\//.test(navigator.userAgent||"")||!!window.ReligizzAndroid;
+  if(diApk)return;
   var HALAMAN=["./","quran.html","sholat.html","pengaturan-adzan.html","menu.html",
     "doa.html","kiblat.html","masjid.html","makkah-madinah.html","agenda.html",
     "tasbih.html","asmaul-husna.html","artikel.html","panduan-sholat.html","zakat.html","syahadat.html"];
@@ -555,7 +559,9 @@ try{if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").ca
   }
   idle(function(){
     var kini=location.pathname.split("/").pop()||"index.html";
-    HALAMAN.forEach(function(u){
+    /* Web: prefetch menu bawah saja saat idle; halaman lain cukup
+       saat disentuh/di-hover (di bawah), tidak membanjiri jaringan. */
+    ["./","quran.html","sholat.html","pengaturan-adzan.html"].forEach(function(u){
       var nama=u==="./"?"index.html":u;
       if(nama!==kini)prefetch(u);
     });
