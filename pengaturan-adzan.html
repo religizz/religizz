@@ -236,7 +236,7 @@ function bunyiSekali(){
 }
 // Notifikasi sistem via service worker (andal di Android), fallback Notification biasa
 let swReg=null;
-if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r;}).catch(()=>{});}
+if("serviceWorker"in navigator&&!/ReligizzApp\//.test(navigator.userAgent)){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r;}).catch(()=>{});}
 function notifSistem(judul,isi){
   if(!("Notification"in window)||Notification.permission!=="granted")return;
   const opsi={body:isi||judul,tag:"religizz-adzan",renotify:true,requireInteraction:true,vibrate:[800,300,800,300,800]};
@@ -545,5 +545,5 @@ const btnTesPg=document.getElementById("btnTesPengaturan");if(btnTesPg)btnTesPg.
 <script src="ikon.js?v=20261230cepat1"></script>
 <script src="akun-bersama.js?v=20261230logout1"></script>
 <script src="font-arab.js?v=20261230cepat1"></script>
-<script src="header-bersama.js?v=20261231cepat2"></script>
+<script src="header-bersama.js?v=20261231tampil63"></script>
 <script src="bahasa.js?v=20261231zakat1"></script></body></html>

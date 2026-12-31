@@ -530,7 +530,7 @@ window.ReligizzBagikan=function(opsi){
 })();
 
 /* Offline: daftarkan service worker (cache halaman) di semua halaman */
-try{if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}}catch(e){}
+try{if("serviceWorker"in navigator){var diApkSW=/ReligizzApp\//.test(navigator.userAgent||"")||!!window.ReligizzAndroid;if(diApkSW){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){});}else navigator.serviceWorker.register("sw.js").catch(function(){});}}catch(e){}
 
 /* ---------- Percepat perpindahan halaman (Fariz 2026-12-30) ----------
    Prefetch semua halaman menu saat idle + prerender menu bawah, dan
