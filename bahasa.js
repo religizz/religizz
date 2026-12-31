@@ -5,7 +5,7 @@ var lang="id";try{lang=localStorage.getItem("religizzBahasa")||"id";}catch(e){}
 if(!BAHASA.some(function(b){return b[0]===lang;}))lang="id";
 var D=[
 ["Beranda","Home","الرئيسية","Laman Utama"],["Quran","Quran","القرآن","Quran"],["Sholat","Prayer","الصلاة","Solat"],
-["Pengaturan","Settings","الإعدادات","Tetapan"],["Masuk ›","Sign in ›","تسجيل الدخول ›","Log masuk ›"],
+["Pengaturan","Settings","الإعدادات","Tetapan"],["Adzan","Adhan","الأذان","Azan"],["Input","Input","الإدخال","Input"],["Hasil","Results","النتائج","Hasil"],["Masuk ›","Sign in ›","تسجيل الدخول ›","Log masuk ›"],
 ["Assalamualaikum,","Assalamu alaikum,","السلام عليكم،","Assalamualaikum,"],
 ["Jadwal Adzan","Adhan Schedule","مواقيت الأذان","Jadual Azan"],["Agenda","Agenda","الأجندة","Agenda"],
 ["Artikel","Articles","المقالات","Artikel"],["Kiblat","Qibla","القبلة","Kiblat"],["Masjid","Mosques","المساجد","Masjid"],
@@ -159,18 +159,22 @@ function init(){
   if(bell&&bell.parentElement)bell.parentElement.insertBefore(btn,bell);
   else header.appendChild(btn);
  }
- /* kartu Bahasa di Pengaturan Adzan */
- if(/pengaturan-adzan/.test(location.pathname)&&!document.getElementById("rgBahasaKartu")){
-  var main=document.querySelector("main")||document.body;
-  var card=document.createElement("section");card.id="rgBahasaKartu";
-  card.style.cssText="margin:14px;padding:16px;border-radius:18px;border:1px solid rgba(200,160,60,.5);background:rgba(255,250,240,.85);display:flex;align-items:center;gap:12px;justify-content:space-between";
+ /* Menu Bahasa Aplikasi di panel Akun (Fariz 2026-12-31, dipindah
+    dari Pengaturan Adzan; tombol globe header tetap). */
+ (function kartuBahasaAkun(coba){
+  if(document.getElementById("rgBahasaKartu"))return;
+  var panel=document.getElementById("panelAkun");
+  var status=document.getElementById("akStatus");
+  if(!panel||!status){if((coba||0)<50)setTimeout(function(){kartuBahasaAkun((coba||0)+1);},200);return;}
+  var card=document.createElement("div");card.id="rgBahasaKartu";
+  card.style.cssText="margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(201,162,39,.45);display:flex;align-items:center;gap:12px;justify-content:space-between";
   var cur=BAHASA.filter(function(b){return b[0]===lang;})[0][1];
-  card.innerHTML="<div style='display:flex;align-items:center;gap:11px'><img src='ikon3d/translate.svg?v=20261230translate1' alt='' style='width:42px;height:42px;object-fit:contain'><div><div style='font-weight:800'>"+tr("Bahasa")+"</div><div style='opacity:.75;font-size:.9rem'>"+tr("Bahasa aplikasi")+"</div></div></div>";
-  var b2=document.createElement("button");b2.textContent=cur+" ›";
-  b2.style.cssText="padding:10px 16px;border-radius:999px;border:1px solid #c8a03c;background:#03503e;color:#fff;font:inherit;font-weight:700;cursor:pointer";
+  card.innerHTML="<div style='display:flex;align-items:center;gap:11px;min-width:0'><img src='ikon3d/translate.svg?v=20261230translate1' alt='' style='width:40px;height:40px;object-fit:contain;flex:none'><div><div style='font-weight:800;color:#f6d365'>"+tr("Bahasa")+"</div><div style='opacity:.8;font-size:.88rem'>"+tr("Bahasa aplikasi")+"</div></div></div>";
+  var b2=document.createElement("button");b2.type="button";b2.textContent=cur+" ›";
+  b2.style.cssText="padding:10px 16px;border-radius:999px;border:1.5px solid #c9a227;background:transparent;color:#f6d365;font:inherit;font-weight:800;cursor:pointer;flex:none";
   b2.onclick=picker;card.appendChild(b2);
-  main.insertBefore(card,main.firstChild);
- }
+  status.parentNode.insertBefore(card,status);
+ })(0);
  apply(document.body);
  if(lang!=="id"){
   var mo=new MutationObserver(function(muts){

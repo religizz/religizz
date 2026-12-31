@@ -9,18 +9,54 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Quran
 let daftarSurah=[];
+/* Data Quran lokal (data-quran/*.json, Fariz 2026-12-31): 114 surat +
+   ayat + latin + terjemahan tersimpan di situs sendiri, jadi di APK
+   ikut cache halaman offline dan di web ikut cache service worker.
+   Sekali dibuka online, Quran bisa dibaca tanpa internet. */
 async function muatDaftarSurah(){
   if(daftarSurah.length)return daftarSurah;
   try{
-    const r=await fetch("https://api.alquran.cloud/v1/surah");const j=await r.json();daftarSurah=j.data;
-    try{
-      const r2=await fetch("https://equran.id/api/v2/surat");const j2=await r2.json();
-      const peta={};(j2.data||[]).forEach(x=>peta[x.nomor]=x);
-      daftarSurah.forEach(x=>{const e=peta[x.number];if(e){x.namaIndo=e.namaLatin;x.artiIndo=e.arti;}});
-    }catch(e){}
+    const r=await fetch("data-quran/daftar.json");if(!r.ok)throw 0;
+    daftarSurah=await r.json();
     if($("surahList"))paintSurah($("cariSurah")?$("cariSurah").value:"");
   }catch(e){if($("surahList"))$("surahList").innerHTML='<p class="note">Gagal memuat daftar surah, cek koneksi lalu refresh.</p>';}
   return daftarSurah;
+}
+let unduhOfflineJalan=false;
+function statusOfflineQuran(teks){
+  let el=$("quranOfflineStatus");
+  if(!el){const list=$("surahList");if(!list)return;
+    el=document.createElement("p");el.id="quranOfflineStatus";el.className="note";
+    el.style.cssText="font-weight:800;color:#1e7a46;margin:10px 0";
+    list.parentNode.insertBefore(el,list);}
+  el.textContent=teks;
+}
+/* Unduh semua surat di latar belakang supaya tersimpan offline
+   (cache APK / service worker). Audio tetap online. */
+async function unduhQuranOffline(){
+  if(unduhOfflineJalan||!$("surahList"))return;
+  let sudah=0;try{sudah=Number(localStorage.getItem("religizzQuranOffline"))||0;}catch(e){}
+  if(sudah>=114){statusOfflineQuran("✓ Quran tersimpan — bisa dibaca offline");return;}
+  if(!navigator.onLine){statusOfflineQuran("📖 Mode offline — surat yang sudah tersimpan bisa dibaca");return;}
+  unduhOfflineJalan=true;
+  statusOfflineQuran("⏳ Mengunduh Quran untuk offline… 0/114 surat");
+  let selesai=0,gagal=0,berikut=1;
+  async function pekerja(){
+    while(berikut<=114){
+      const no=berikut++;
+      try{const r=await fetch("data-quran/"+no+".json");if(!r.ok)throw 0;await r.text();}
+      catch(e){gagal++;}
+      selesai++;
+      if(selesai%10===0||selesai===114)
+        statusOfflineQuran("⏳ Mengunduh Quran untuk offline… "+selesai+"/114 surat");
+    }
+  }
+  await Promise.all([pekerja(),pekerja(),pekerja(),pekerja()]);
+  unduhOfflineJalan=false;
+  if(!gagal){
+    try{localStorage.setItem("religizzQuranOffline","114");}catch(e){}
+    statusOfflineQuran("✓ Quran tersimpan — bisa dibaca offline");
+  }else statusOfflineQuran("📖 Sebagian surat belum tersimpan offline, buka halaman ini lagi saat online.");
 }
 const ALIAS_SURAH={1:"alfatihah fatihah",2:"albaqarah baqarah",3:"aliimran imran",18:"alkahfi kahfi",19:"maryam",36:"yasin yasiin",55:"arrahman rahman",56:"alwaqiah waqiah",67:"almulk mulk",78:"annaba naba",97:"alqadr qadr lailatulqadar",105:"alfil fil",108:"alkautsar kautsar",112:"alikhlas ikhlas",113:"alfalaq falaq",114:"annas nas"};
 const normSurah=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -44,8 +80,13 @@ async function bukaSurah(no,keAyat){
   hentikanPutarSurat();if(audioAyat){audioAyat.pause();resetAudioBtn();}
   $("quranIsi").innerHTML='<p class="note">⏳ Memuat surah…</p>';
   try{
-    const r=await fetch("https://api.alquran.cloud/v1/surah/"+no+"/editions/quran-tajweed,en.transliteration,id.indonesian");
-    const j=await r.json();const[arab,latin,arti]=j.data;
+    const r=await fetch("data-quran/"+no+".json");if(!r.ok)throw 0;
+    const d=await r.json();
+    const arab={number:d.no,name:d.namaArab,englishName:d.nama,englishNameTranslation:d.artiNama,
+      revelationType:d.turun,numberOfAyahs:d.jumlah,
+      ayahs:d.ayat.map((a,i)=>({number:a[0],numberInSurah:i+1,juz:a[1],page:a[2],text:a[3]}))};
+    const latin={ayahs:d.ayat.map(a=>({text:a[4]}))};
+    const arti={ayahs:d.ayat.map(a=>({text:a[5]}))};
     const infoIndo=daftarSurah.find(x=>x.number===arab.number)||{};
     surahAktif={no:arab.number,nama:infoIndo.namaIndo||arab.englishName,namaArab:arab.name,artiNama:infoIndo.artiIndo||arab.englishNameTranslation,turun:arab.revelationType,jumlah:arab.numberOfAyahs,
       halaman:(arab.ayahs[arab.ayahs.length-1].page-arab.ayahs[0].page+1),
@@ -568,6 +609,7 @@ document.addEventListener("religizz-akun",()=>{paintPenandaBanner();segarkanLabe
     paintPenandaBanner();
     await muatDaftarSurah();
     paintPenandaBanner();
+    unduhQuranOffline();
   }
   if($("quranIsi")){
     const q=new URLSearchParams(location.search);

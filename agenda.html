@@ -24,6 +24,18 @@ nav a:hover,nav a.aktif{background:linear-gradient(135deg,#d4a017,#b8860b);color
 .hdr-aksi button.aktif{background:linear-gradient(135deg,#d4a017,#b8860b);border-color:#b8860b}
 main{width:100%;padding:24px clamp(14px,3vw,40px) 50px}
 h1{color:#8a6508;margin:0 0 6px}h2{color:#8a6508}
+/* Tombol Input | Hasil kiri-kanan di atas (Fariz 2026-12-31) */
+.agenda-mode{display:flex;gap:0;margin:12px 0 14px;padding:4px;border:1.5px solid #e8c96a;border-radius:999px;background:rgba(255,253,245,.95);max-width:520px}
+.agenda-mode button{flex:1;padding:12px 10px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:900;color:#8a6508;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.agenda-mode button.aktif{background:linear-gradient(135deg,#0a7a5c,#03503e);color:#fff;box-shadow:0 6px 16px rgba(3,80,62,.30)}
+html[data-tema="gelap"] .agenda-mode{background:#262115;border-color:#8a6508}
+html[data-tema="gelap"] .agenda-mode button{color:#e8c96a}
+html[data-tema="gelap"] .agenda-mode button.aktif{color:#fff}
+.hasil-ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:6px 0 14px}
+.hasil-kotak{border:1.5px solid #ecd28a;border-radius:16px;padding:14px;background:rgba(255,250,240,.9);text-align:center}
+.hasil-kotak b{display:block;font-size:1.5rem;color:#03503e}
+html[data-tema="gelap"] .hasil-kotak{background:#262115;border-color:#6b5207}
+html[data-tema="gelap"] .hasil-kotak b{color:#4ade80}
 .note{color:#7a6414;font-size:.92rem}
 .card{background:rgba(255,255,255,.9);border:1.5px solid #ecd28a;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(138,101,8,.10)}
 .btn{padding:11px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#d4a017,#b8860b);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
@@ -189,7 +201,7 @@ html[data-tema="gelap"] #menuBawah a{color:#e8c96a}html[data-tema="gelap"] #menu
 try{document.documentElement.classList.add("header-mockup");var st0=document.createElement("style");st0.textContent="html.header-mockup header .logo,html.header-mockup header>nav,html.header-mockup #btnPengaturan,html.header-mockup #btnMenuDesktop{display:none!important}html.header-mockup header{position:static!important}";document.head.appendChild(st0);if(window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent)){document.documentElement.classList.add("apk-religizz");
 var st=document.createElement("style");st.textContent="html.apk-religizz header{position:static!important;margin-bottom:5px;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.apk-religizz body{padding-top:0}html.apk-religizz header .logo,html.apk-religizz #btnPengaturan,html.apk-religizz #btnMenuDesktop{display:none!important}html.apk-religizz header{border-bottom:0!important;box-shadow:none!important}#hdrSalam{display:none}html.apk-religizz #hdrSalam{display:block;opacity:0;animation:hdrSalamNaik 5s ease forwards;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem}html[data-tema=\"gelap\"].apk-religizz #hdrSalam{color:#e8c96a}html.apk-religizz .hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}html.apk-religizz .hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+(location.pathname.indexOf("surat.html")>-1&&innerWidth<=760?"html.apk-religizz body{padding-top:0}":"");
 st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}";window.__hdrSalamMulai=Date.now();document.head.appendChild(st);}}catch(e){}</script>
-<style id="transisiGeser">html,body{overflow-x:clip}main,.hero{animation:geserKiri .45s cubic-bezier(.22,.8,.3,1) backwards}@keyframes geserKiri{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}</style><link rel="stylesheet" href="tema-krem.css?v=20261231ayat57"></head>
+<style id="transisiGeser">html,body{overflow-x:clip}main,.hero{animation:geserKiri .45s cubic-bezier(.22,.8,.3,1) backwards}@keyframes geserKiri{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}</style><link rel="stylesheet" href="tema-krem.css?v=20261231fitur6"></head>
 <body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
@@ -208,6 +220,10 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
 <p style="margin:0 0 10px"><a href="./" style="font-weight:800;color:#1e7a46;text-decoration:none">← Kembali ke Beranda Religizz</a></p>
 <h1>✅ Agenda Sholat</h1>
 <p class="note" id="agendaStatusAkun">⏳ Memuat agenda sholat…</p>
+<div class="agenda-mode" role="tablist" aria-label="Pilih tampilan agenda sholat">
+<button type="button" id="agendaModeInput" class="aktif" role="tab" aria-selected="true">✍️ Input</button>
+<button type="button" id="agendaModeHasil" role="tab" aria-selected="false">📊 Hasil</button>
+</div>
 <section>
 <div class="card">
 <div class="row" style="margin-bottom:6px">
@@ -254,6 +270,7 @@ function tglISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,
 function tglValid(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||"")&&!isNaN(new Date(s+"T00:00:00"))&&tglISO(new Date(s+"T00:00:00"))===s;}
 let agendaTgl=tglValid(new URLSearchParams(location.search).get("tanggal"))?new URLSearchParams(location.search).get("tanggal"):tglISO(new Date());
 let dataPribadi=null,refPribadi=null,db=null;
+let agendaMode="input";
 let authDiketahui=false,memuatPribadi=false,menyimpan=false,jadwal={},jadwalKunci="";
 let lat=null,lon=null;
 try{const s=JSON.parse(localStorage.getItem("religizzLokasiSaya")||localStorage.getItem("religizzMasjidLokasi")||"null");
@@ -283,6 +300,17 @@ function daftarHtml(data,bisaKlik){
   +'<h3 class="agenda-judul sunnah">Sholat Sunnah</h3>'
   +SUNNAH.map(([k,nama])=>barisAgenda(k,nama,"",data,bisaKlik)).join("");
 }
+function hasilHtml(data){
+ const hitung=keys=>{const c={berjamaah:0,sendiri:0,tidak:0};keys.forEach(k=>{const st=data[k]&&data[k].status;if(c[st]!=null)c[st]++;});return c;};
+ const w=hitung(WAJIB),sn=hitung(SUNNAH.map(x=>x[0]));
+ const kotak=(judul,c,total)=>'<div class="hasil-kotak"><span>'+judul+'</span><b>'+(c.berjamaah+c.sendiri)+'/'+total+'</b><span class="note">Berjamaah '+c.berjamaah+' · Sendiri '+c.sendiri+' · Tidak '+c.tidak+'</span></div>';
+ const baris=(k,nama)=>{const st=data[k]&&data[k].status;
+   return '<div class="agenda-item"><span class="nama">'+nama+'</span>'
+    +(st&&LABEL_STATUS[st]?'<span class="label-status '+st+'">'+LABEL_STATUS[st]+'</span>':'<span class="note">Belum diisi</span>')+'</div>';};
+ return '<div class="hasil-ringkas">'+kotak("Sholat Wajib",w,WAJIB.length)+kotak("Sholat Sunnah",sn,SUNNAH.length)+'</div>'
+  +'<h3 class="agenda-judul">Sholat Wajib</h3>'+WAJIB.map(k=>baris(k,NAMA[k])).join("")
+  +'<h3 class="agenda-judul sunnah">Sholat Sunnah</h3>'+SUNNAH.map(([k,nama])=>baris(k,nama)).join("");
+}
 function paintAgenda(){
  const inp=$("agendaTanggalPilih");if(inp&&inp.value!==agendaTgl)inp.value=agendaTgl;
  const d=new Date(agendaTgl+"T00:00:00");
@@ -298,13 +326,13 @@ function paintAgenda(){
    $("agendaList").innerHTML='<p class="note">⏳ Memuat agenda sholatmu…</p>';$("agendaRingkas").textContent="";
   }else{
    const data=dataPribadi||{};
-   $("agendaList").innerHTML=daftarHtml(data,true);
+   $("agendaList").innerHTML=agendaMode==="hasil"?hasilHtml(data):daftarHtml(data,true);
    $("agendaRingkas").textContent="Wajib "+ringkasSholat(WAJIB,data)+" · Sunnah "+ringkasSholat(SUNNAH.map(x=>x[0]),data);
   }
  }else{
   $("agendaStatusAkun").textContent="🔐 Masuk akun untuk mengisi agenda sholat pribadimu.";
-  $("agendaList").innerHTML=daftarHtml({},true);
-  $("agendaRingkas").textContent="Pilih status untuk masuk akun.";
+  $("agendaList").innerHTML=agendaMode==="hasil"?hasilHtml({}):daftarHtml({},true);
+  $("agendaRingkas").textContent=agendaMode==="hasil"?"Masuk akun untuk melihat hasil agenda sholatmu.":"Pilih status untuk masuk akun.";
  }
 }
 async function muatJam(){
@@ -369,6 +397,16 @@ $("agendaList").addEventListener("click",async e=>{
  }
  menyimpan=false;paintAgenda();
 });
+function setAgendaMode(mode){
+ agendaMode=mode;
+ $("agendaModeInput").classList.toggle("aktif",mode==="input");
+ $("agendaModeHasil").classList.toggle("aktif",mode==="hasil");
+ $("agendaModeInput").setAttribute("aria-selected",String(mode==="input"));
+ $("agendaModeHasil").setAttribute("aria-selected",String(mode==="hasil"));
+ paintAgenda();
+}
+$("agendaModeInput").onclick=()=>setAgendaMode("input");
+$("agendaModeHasil").onclick=()=>setAgendaMode("hasil");
 paintAgenda();muatJam();
 /* Firebase diinisialisasi akun-bersama.js; tunggu sampai siap. */
 (function tungguDb(coba){
@@ -402,7 +440,7 @@ paintAgenda();muatJam();
   html[data-tema="gelap"] #menuBawah a.aktif{color:#fff}
 }
 </style>
-<nav id="menuBawah" aria-label="Menu bawah Religizz"><a href="./" data-bawah="beranda"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/home.svg?v=20261230cepat1" alt="" decoding="async"></span>Beranda</a><a href="quran.html" data-bawah="quran"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/book.svg?v=20261230cepat1" alt="" decoding="async"></span>Quran</a><a href="sholat.html?v=20261226c" data-bawah="sholat"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/kneeling.svg?v=20261230cepat1" alt="" decoding="async"></span>Sholat</a><a href="pengaturan-adzan.html" data-bawah="pengaturan"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/gear.svg?v=20261230cepat1" alt="" decoding="async"></span>Pengaturan</a></nav>
+<nav id="menuBawah" aria-label="Menu bawah Religizz"><a href="./" data-bawah="beranda"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/home.svg?v=20261230cepat1" alt="" decoding="async"></span>Beranda</a><a href="quran.html" data-bawah="quran"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/book.svg?v=20261230cepat1" alt="" decoding="async"></span>Quran</a><a href="sholat.html?v=20261226c" data-bawah="sholat"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/kneeling.svg?v=20261230cepat1" alt="" decoding="async"></span>Sholat</a><a href="pengaturan-adzan.html" data-bawah="pengaturan"><span class="mb-ikon"><img class="rg-ikon rg-3d" src="ikon3d/adzan.svg?v=20261231adzan1" alt="" decoding="async"></span>Adzan</a></nav>
 <script id="menuBawahJs">
 (function(){
   /* Menu bawah final sejak HTML pertama, sama web+APK (Fariz 2026-12-30):
@@ -424,5 +462,5 @@ paintAgenda();muatJam();
 <script src="ikon.js?v=20261230cepat1"></script>
 <script src="akun-bersama.js?v=20261230logout1"></script>
 <script src="font-arab.js?v=20261230cepat1"></script>
-<script src="header-bersama.js?v=20261230logout1"></script>
-<script src="bahasa.js?v=20261230translate1"></script></body></html>
+<script src="header-bersama.js?v=20261231adzan1"></script>
+<script src="bahasa.js?v=20261231bahasa-akun1"></script></body></html>

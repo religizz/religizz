@@ -30,7 +30,7 @@ function mbIkon(n){return '<img class="rg-ikon rg-3d" src="ikon3d/'+n+'.svg?v=20
 var BAWAH=[["./","beranda",mbIkon("home"),"Beranda"],
 ["quran.html","quran",mbIkon("book"),"Quran"],
 ["sholat.html?v=20261226c","sholat",mbIkon("kneeling"),"Sholat"],
-["pengaturan-adzan.html","pengaturan",mbIkon("gear"),"Pengaturan"]];
+["pengaturan-adzan.html","pengaturan",'<img class="rg-ikon rg-3d" src="ikon3d/adzan.svg?v=20261231adzan1" alt="" decoding="async">',"Adzan"]];
 var TOMBOL=[["btnNotifHdr","🔔","Notifikasi adzan dan artikel baru","Notifikasi adzan & artikel baru"],
 ["btnTema","🌙","Mode gelap / terang","Mode gelap / terang"],
 ["btnAkun","👤","Akun Religizz","Akun Religizz"],

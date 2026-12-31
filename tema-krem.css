@@ -1049,3 +1049,12 @@ body.beranda .duo-tautan{position:absolute;inset:0;z-index:3;border-radius:inher
 body.beranda .duo-panah{z-index:4}
 body.beranda .duo-kartu .card:active{transform:scale(.985)}
 
+
+/* Fitur hanya 6: Doa Kiblat 99 Name Tasbih Masjid Makkah (Fariz
+   2026-12-31), jarak antar ikon sedikit lebih lebar, keenamnya muat. */
+body.beranda #fiturBeranda .fitur-grid{gap:18px!important}
+body.beranda #fiturBeranda .fitur-item{flex:0 0 calc((100% - 90px)/6)!important}
+@media(max-width:560px){
+  body.beranda #fiturBeranda .fitur-grid{gap:14px!important}
+  body.beranda #fiturBeranda .fitur-item{flex-basis:calc((100% - 70px)/6)!important}
+}

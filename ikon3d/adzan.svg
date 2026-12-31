@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+<defs>
+<linearGradient id="gEm" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0a7a5c"/><stop offset=".55" stop-color="#03503e"/><stop offset="1" stop-color="#013f31"/>
+</linearGradient>
+<linearGradient id="gEmas" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e8c96a"/><stop offset="1" stop-color="#b8860b"/>
+</linearGradient>
+<linearGradient id="gKubah" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#12a37c"/><stop offset="1" stop-color="#024a3a"/>
+</linearGradient>
+</defs>
+<!-- gelombang suara adzan -->
+<g fill="none" stroke="url(#gEmas)" stroke-width="9" stroke-linecap="round">
+<path d="M138 62a34 34 0 0 1 0 52"/>
+<path d="M152 48a54 54 0 0 1 0 80" opacity=".65"/>
+<path d="M54 62a34 34 0 0 0 0 52"/>
+<path d="M40 48a54 54 0 0 0 0 80" opacity=".65"/>
+</g>
+<!-- bulan sabit + bintang -->
+<path d="M108 14a15 15 0 1 0 10 24 18 18 0 0 1-10-24z" fill="url(#gEmas)"/>
+<!-- kubah menara -->
+<path d="M96 34c3 12 16 17 16 32H80c0-15 13-20 16-32z" fill="url(#gKubah)"/>
+<rect x="74" y="66" width="44" height="9" rx="4" fill="url(#gEmas)"/>
+<!-- badan menara -->
+<path d="M80 75h32l4 84a6 6 0 0 1-6 7H82a6 6 0 0 1-6-7z" fill="url(#gEm)"/>
+<path d="M80 75h10l-3 91h-5a6 6 0 0 1-6-7z" fill="#ffffff" opacity=".18"/>
+<!-- jendela lengkung bercahaya -->
+<path d="M96 92c6 5 8 9 8 15v16H88v-16c0-6 2-10 8-15z" fill="#fff3cf"/>
+<path d="M96 92c6 5 8 9 8 15v16h-8z" fill="#f6d365" opacity=".7"/>
+<!-- balkon muadzin -->
+<rect x="70" y="128" width="52" height="8" rx="4" fill="url(#gEmas)"/>
+<!-- alas -->
+<rect x="64" y="164" width="64" height="10" rx="5" fill="url(#gEmas)"/>
+</svg>
