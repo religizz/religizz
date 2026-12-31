@@ -211,40 +211,42 @@ html[data-tema="gelap"] .zk-card label{color:#9fe8bb}
 <button class="sy-btn" type="button" data-ucap="أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا ٱللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ ٱللَّهِ">🔊 Dengarkan Keduanya</button></section>
 </main>
 <script>
-/* Dengarkan Syahadat: file audio Arab tersimpan (audio/*.txt, sama seperti
-   audio doa) supaya bunyi di APK WebView yang speechSynthesis-nya diam.
-   Klik lagi untuk berhenti. Cadangan: speechSynthesis bila file gagal. */
-var syAudio=null,syBtn=null;
+/* Dengarkan Syahadat: suara laki-laki, file audio Arab tersimpan
+   (audio/*.txt) dan DI-PRELOAD sejak halaman dibuka (fetch + Audio
+   siap) supaya tap langsung bunyi tanpa delay. Hening awal file
+   sudah dipotong. Klik lagi untuk berhenti. */
+var syAudio=null,syBtn=null,sySiap={};
+function syNama(teks){var h=0x811c9dc5,bytes=new TextEncoder().encode(teks);
+ for(var i=0;i<bytes.length;i++){h^=bytes[i];h=Math.imul(h,0x01000193)>>>0;}
+ return ("0000000"+h.toString(16)).slice(-8);}
+function syMuat(teks){
+ var nama=syNama(teks);
+ if(sySiap[nama])return sySiap[nama];
+ sySiap[nama]=fetch("audio/"+nama+".txt?v=20261231cowo1").then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(b64){
+  var bin=atob(b64.trim()),arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  var a=new Audio(URL.createObjectURL(new Blob([arr],{type:"audio/mpeg"})));
+  a.preload="auto";a.load();return a;
+ });
+ return sySiap[nama];
+}
 function syBerhenti(){
- if(syAudio){try{syAudio.pause();}catch(e){}syAudio=null;}
- if("speechSynthesis" in window)try{speechSynthesis.cancel();}catch(e){}
+ if(syAudio){try{syAudio.pause();syAudio.currentTime=0;}catch(e){}syAudio=null;}
  document.querySelectorAll("[data-ucap]").forEach(function(x){x.textContent=x.dataset.label;});
  syBtn=null;
 }
-function syCadangan(teks,b){
- if(!("speechSynthesis" in window)){syBerhenti();return;}
- try{var u=new SpeechSynthesisUtterance(teks);u.lang="ar-SA";u.rate=0.75;
- u.onend=function(){if(syBtn===b)syBerhenti();};
- u.onerror=function(){if(syBtn===b)syBerhenti();};
- speechSynthesis.speak(u);}catch(e){syBerhenti();}
-}
 document.querySelectorAll("[data-ucap]").forEach(function(b){
  b.dataset.label=b.textContent;
+ syMuat(b.dataset.ucap).catch(function(){}); /* preload */
  b.onclick=function(){
   if(syBtn===b){syBerhenti();return;}
   syBerhenti();syBtn=b;b.textContent="⏸ Berhenti";
-  var teks=b.dataset.ucap,h=0x811c9dc5,bytes=new TextEncoder().encode(teks);
-  for(var i=0;i<bytes.length;i++){h^=bytes[i];h=Math.imul(h,0x01000193)>>>0;}
-  var nama=("0000000"+h.toString(16)).slice(-8);
-  fetch("audio/"+nama+".txt").then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(b64){
+  syMuat(b.dataset.ucap).then(function(a){
    if(syBtn!==b)return;
-   var bin=atob(b64.trim()),arr=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-   syAudio=new Audio(URL.createObjectURL(new Blob([arr],{type:"audio/mpeg"})));
-   syAudio.onended=function(){if(syBtn===b)syBerhenti();};
-   syAudio.onerror=function(){if(syBtn===b)syCadangan(teks,b);};
-   syAudio.play().catch(function(){if(syBtn===b)syCadangan(teks,b);});
-  }).catch(function(){if(syBtn===b)syCadangan(teks,b);});
+   syAudio=a;a.currentTime=0;
+   a.onended=function(){if(syBtn===b)syBerhenti();};
+   a.play().catch(function(){if(syBtn===b)syBerhenti();});
+  }).catch(function(){if(syBtn===b)syBerhenti();});
  };
 });
 </script>
