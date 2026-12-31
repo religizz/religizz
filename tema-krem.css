@@ -1058,3 +1058,9 @@ body.beranda #fiturBeranda .fitur-item{flex:0 0 calc((100% - 90px)/6)!important}
   body.beranda #fiturBeranda .fitur-grid{gap:14px!important}
   body.beranda #fiturBeranda .fitur-item{flex-basis:calc((100% - 70px)/6)!important}
 }
+
+/* Jarak kesamping antar ikon Fitur lebih lega (Fariz 2026-12-31) */
+body.beranda #fiturBeranda .fitur-grid{gap:30px!important}
+@media(max-width:560px){
+  body.beranda #fiturBeranda .fitur-grid{gap:24px!important}
+}
