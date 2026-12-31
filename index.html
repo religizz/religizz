@@ -925,11 +925,11 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 </div></div>
 <script>
 (function(){
-  var VERSI_APK="5.9";
+  var VERSI_APK="6.0";
   /* Panjang tiap chunk base64 APK versi ini — update bersama
      VERSI_APK dan file religizz-apk-*.txt. Chunk gagal / tak utuh
      = unduhan dibatalkan, jangan sampai APK rusak terunduh. */
-  var PANJANG_CHUNK_APK=[2329867,2329867,2329867,2329867,2329867,2329867,2329867,2329867];
+  var PANJANG_CHUNK_APK=[340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,283944];
   function bandingVersi(a,b){
     var x=String(a).split("."),y=String(b).split(".");
     for(var i=0;i<Math.max(x.length,y.length);i++){
@@ -991,7 +991,7 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
     }
     btn.disabled=true;btn.textContent="Menyiapkan unduhan…";
     try{
-      var bagian=["religizz-apk-00.txt","religizz-apk-01.txt","religizz-apk-02.txt","religizz-apk-03.txt","religizz-apk-04.txt","religizz-apk-05.txt","religizz-apk-06.txt","religizz-apk-07.txt"];
+      var bagian=PANJANG_CHUNK_APK.map(function(_,j){return "religizz-apk-"+String(j).padStart(2,"0")+".txt";});
       var b64="";
       for(var j=0;j<bagian.length;j++){
         var r=await fetch(bagian[j]+"?v="+VERSI_APK);
