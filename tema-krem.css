@@ -1064,3 +1064,8 @@ body.beranda #fiturBeranda .fitur-grid{gap:30px!important}
 @media(max-width:560px){
   body.beranda #fiturBeranda .fitur-grid{gap:24px!important}
 }
+
+/* Bulan normal segaya matahari + geser kiri cepat (Fariz 2027-01-01) */
+#btnTema{color:#9a742f!important;display:inline-flex!important;align-items:center;justify-content:center}
+#btnTema .ikon-tema{display:block}
+html[data-tema="gelap"] #btnTema{color:#e8c96a!important}

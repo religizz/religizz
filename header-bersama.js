@@ -32,7 +32,7 @@ var BAWAH=[["./","beranda",mbIkon("home"),"Beranda"],
 ["sholat.html?v=20261226c","sholat",mbIkon("kneeling"),"Sholat"],
 ["pengaturan-adzan.html","pengaturan",'<img class="rg-ikon rg-3d" src="ikon3d/adzan.svg?v=20261231adzan1" alt="" decoding="async">',"Adzan"]];
 var TOMBOL=[["btnNotifHdr","🔔","Notifikasi adzan dan artikel baru","Notifikasi adzan & artikel baru"],
-["btnTema","🌙","Mode gelap / terang","Mode gelap / terang"],
+["btnTema","","Mode gelap / terang","Mode gelap / terang"],
 ["btnAkun","👤","Akun Religizz","Akun Religizz"],
 ["btnPengaturan","⚙️","Pengaturan adzan","Pengaturan adzan"],
 ["btnAgendaHdr","✅","Agenda Sholat","Agenda Sholat"],
@@ -183,7 +183,9 @@ siap(function(){
   statusBell();
   /* Tema: di header semua halaman, di antara Notifikasi dan Akun */
   var tm=document.getElementById("btnTema");
-  function ikonTema(){tm.textContent=document.documentElement.dataset.tema==="gelap"?"☀️":"🌙";}
+  var IKON_BULAN='<svg class="ikon-tema" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+  var IKON_MATAHARI='<svg class="ikon-tema" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function ikonTema(){tm.innerHTML=document.documentElement.dataset.tema==="gelap"?IKON_MATAHARI:IKON_BULAN;}
   tm.onclick=function(){
     var gelap=document.documentElement.dataset.tema!=="gelap";
     if(gelap)document.documentElement.dataset.tema="gelap";else delete document.documentElement.dataset.tema;
@@ -218,6 +220,7 @@ siap(function(){
     "@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}"+
     "html[data-tema=\"gelap\"] #hdrSalam{color:#cfc3a4}html[data-tema=\"gelap\"] #hdrSalam b{color:#e8c96a}"+
     "html.header-mockup.apk-religizz #btnNotifHdr.notif-aktif::after{display:none!important}"+
+    "#btnTema{color:#9a742f;display:inline-flex!important;align-items:center;justify-content:center}#btnTema .ikon-tema{display:block}html[data-tema=\"gelap\"] #btnTema{color:#e8c96a}"+
     "#titikNotif{position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:4;pointer-events:none;display:none}"+
     "#btnNotifHdr.ada-baru #titikNotif{display:block}"+
     "#panelRiwayatNotif{position:fixed;inset:0;background:rgba(20,16,4,.62);z-index:10002;display:flex;align-items:flex-end;justify-content:center;padding:14px}"+
