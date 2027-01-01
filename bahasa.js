@@ -167,11 +167,12 @@ function init(){
   var status=document.getElementById("akStatus");
   if(!panel||!status){if((coba||0)<50)setTimeout(function(){kartuBahasaAkun((coba||0)+1);},200);return;}
   var card=document.createElement("div");card.id="rgBahasaKartu";
-  card.style.cssText="margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(201,162,39,.45);display:flex;align-items:center;gap:12px;justify-content:space-between";
+  card.style.cssText="display:flex;align-items:center;gap:16px;justify-content:space-between";
   var cur=BAHASA.filter(function(b){return b[0]===lang;})[0][1];
-  card.innerHTML="<div style='display:flex;align-items:center;gap:11px;min-width:0'><img src='ikon3d/translate.svg?v=20261230translate1' alt='' style='width:40px;height:40px;object-fit:contain;flex:none'><div><div style='font-weight:800;color:#14532d'>"+tr("Bahasa")+"</div><div style='opacity:.8;font-size:.88rem'>"+tr("Bahasa aplikasi")+"</div></div></div>";
+  card.innerHTML="<div class='rg-bahasa-kiri'><span class='rg-bahasa-ikon'><img src='ikon3d/translate.svg?v=20261230translate1' alt=''></span><span class='rg-bahasa-teks'><span class='rg-bahasa-judul'>"+tr("Bahasa")+"</span><br><span class='rg-bahasa-sub'>"+tr("Bahasa aplikasi")+"</span></span></div>";
+
   var b2=document.createElement("button");b2.type="button";b2.textContent=cur+" ›";
-  b2.style.cssText="padding:10px 16px;border-radius:999px;border:1.5px solid #c9a227;background:transparent;color:#14532d;font:inherit;font-weight:800;cursor:pointer;flex:none";
+  b2.style.cssText="flex:none;white-space:nowrap;cursor:pointer";card.onclick=picker;
   b2.onclick=picker;card.appendChild(b2);
   status.parentNode.insertBefore(card,status);
  })(0);

@@ -111,6 +111,7 @@ function modeLogin(){
 }
 function tahapPairing(t){
   var el=$("akDiag");if(!el)return;
+  if(iosPerangkat())document.documentElement.classList.add("ios-login");
   el.textContent="Versi login iPhone "+VERSI_LOGIN_IOS+" \u00B7 Mode: "+modeLogin()
     +" \u00B7 Tahap: "+t;
   try{localStorage.setItem("religizzPairingTahap",
@@ -197,7 +198,7 @@ $("akBagikan").onclick=function(){bagikanReligizz("Bagikan aplikasi Religizz Pro
   "Religizz Pro — jadwal sholat, adzan, Quran, doa, dan masjid terdekat.");};
 $("akUlasan").onclick=function(){bagikanReligizz("Beri kami ulasan",
   "Saya pakai Religizz Pro untuk jadwal sholat, adzan, dan Quran. Coba juga ya:");};
-$("akVersi").textContent=diApk?"Versi 6.3":"Religizz Pro Web";
+$("akVersi").textContent=diApk?"Versi 6.5":"Religizz Pro Web";
 function segarkanHeroAkun(user){
   var huruf=$("akAvatarHuruf"),badge=$("akBadge"),teks=$("akTeksKomunitas");
   if(user){
