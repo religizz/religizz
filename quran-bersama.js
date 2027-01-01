@@ -112,7 +112,7 @@ async function bukaSurah(no,keAyat){
       ayat:arab.ayahs.map((a,i)=>({no:a.numberInSurah,global:a.number,juz:a.juz,halaman:a.page,arab:bersihArab(a.text),latin:latin.ayahs[i].text,arti:arti.ayahs[i].text}))};
     const penanda=ambilPenanda();
     $("quranIsi").innerHTML="<h3 style='color:#8a6508'>"+arab.number+". "+esc(surahAktif.nama)+" ("+esc(surahAktif.artiNama)+") — "+esc(arab.name)+"</h3>"
-     +'<div id="pemutarSurat"><button type="button" id="btnPutarSurat" aria-label="Putar surat ini">▶ Putar</button>'
+     +'<div id="pemutarSurat"><button type="button" id="btnAyatSebelum" class="btn-nav-ayat" disabled aria-label="Ayat sebelumnya" title="Ayat sebelumnya">⏮</button><button type="button" id="btnPutarSurat" aria-label="Putar surat ini">▶ Putar</button><button type="button" id="btnAyatBerikut" class="btn-nav-ayat" disabled aria-label="Ayat berikutnya" title="Ayat berikutnya">⏭</button>'
      +'<span class="tengah-pemutar"><span id="namaSuratPemutar">'+arab.number+'. '+esc(surahAktif.nama)+'</span><span id="infoAyatDiputar">'+arab.numberOfAyahs+' ayat · Mishary Alafasy</span>'
      +'<span class="bar-ayat"><span id="isiBarAyat" style="display:block"></span></span></span>'
      +'<button type="button" id="btnStopSurat" disabled aria-label="Stop" title="Stop">⏹</button></div>' 
@@ -144,6 +144,8 @@ async function bukaSurah(no,keAyat){
       if(buka){tools.classList.add("buka");b.setAttribute("aria-expanded","true");b.querySelector("small").textContent="Tutup menu";}
     });
     $("btnPutarSurat").onclick=togglePutarSurat;
+    $("btnAyatSebelum").onclick=()=>{if(putarSuratState)mainkanAyatSurat(Math.max(0,putarSuratState.idx-1),true);};
+    $("btnAyatBerikut").onclick=()=>{if(putarSuratState)mainkanAyatSurat(putarSuratState.idx+1,true);};
     $("btnStopSurat").onclick=()=>{hentikanPutarSurat();toastQuran("⏹ Pemutaran surat dihentikan");};
     const hdr=document.querySelector("header");if(hdr)$("pemutarSurat").style.top=(hdr.offsetHeight+8)+"px";
     document.title=arab.number+". "+surahAktif.nama+" — Quran Religizz";
@@ -221,17 +223,19 @@ function toolAyat(tool,noAyat,btn){
 
 /* pemutarSuratMulai */
 let audioAyat=null,audioBtn=null,audioBerikutnya=null;
-let putarSuratState=null; // {idx,total,jeda,gagal}
+let putarSuratState=null;let audioTunggal=null; // {idx,total,jeda,gagal}
 function resetAudioBtn(){if(audioBtn){const i=audioBtn.querySelector(".audio-ikon");if(i)i.textContent="🔊";}audioBtn=null;}
 function urlAudioAyat(a){return "https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+a.global+".mp3";}
 function paintPemutar(){
-  const btn=$("btnPutarSurat"),info=$("infoAyatDiputar"),bar=$("isiBarAyat"),stop=$("btnStopSurat");
+  const btn=$("btnPutarSurat"),info=$("infoAyatDiputar"),bar=$("isiBarAyat"),stop=$("btnStopSurat"),sebelum=$("btnAyatSebelum"),berikut=$("btnAyatBerikut");
   if(!btn||!info||!surahAktif)return;
   if(!putarSuratState){
     btn.textContent="▶ Putar";
     info.textContent=surahAktif.jumlah+" ayat · Mishary Alafasy";
     if(bar)bar.style.width="0";
     if(stop)stop.disabled=true;
+    if(sebelum)sebelum.disabled=true;
+    if(berikut)berikut.disabled=true;
     return;
   }
   const a=surahAktif.ayat[putarSuratState.idx];
@@ -239,6 +243,8 @@ function paintPemutar(){
   info.textContent=putarSuratState.faseBismillah?(putarSuratState.jeda?"Jeda · Bismillahirrahmanirrahim":"Bismillahirrahmanirrahim"):(putarSuratState.jeda?"Jeda · Ayat ":"Ayat ")+a.no+" dari "+putarSuratState.total;
   if(bar)bar.style.width=(putarSuratState.faseBismillah?0:Math.round((putarSuratState.idx+1)/putarSuratState.total*100))+"%";
   if(stop)stop.disabled=false;
+  if(sebelum)sebelum.disabled=putarSuratState.faseBismillah||putarSuratState.idx<=0;
+  if(berikut)berikut.disabled=false;
 }
 function areaAmanAyat(){
   // Area aman layar: di bawah header/pill kembali (atas) dan di atas
@@ -345,7 +351,7 @@ function sorotAyatDiputar(idx,scroll){
 function hentikanPutarSurat(){
   hentikanIkutiAyat();
   if(audioAyat){audioAyat.onended=null;audioAyat.onerror=null;audioAyat.pause();}
-  putarSuratState=null;audioBerikutnya=null;
+  putarSuratState=null;audioTunggal=null;audioBerikutnya=null;
   resetAudioBtn();sorotAyatDiputar(null,false);paintPemutar();
 }
 function mulaiPutarSurat(dariIdx){
@@ -418,6 +424,7 @@ function mainkanAyatSurat(idx,scroll){
       navigator.mediaSession.setActionHandler("previoustrack",()=>{if(putarSuratState)mainkanAyatSurat(Math.max(0,putarSuratState.idx-1),true);});
     }
   }catch(e){}
+  audioAyat.ontimeupdate=()=>{const bar=$("isiBarAyat");if(bar&&audioAyat.duration&&putarSuratState)bar.style.width=Math.min(100,Math.round((idx+audioAyat.currentTime/audioAyat.duration)/putarSuratState.total*100))+"%";};
   audioAyat.onended=()=>{if(putarSuratState){putarSuratState.gagal=0;mainkanAyatSurat(idx+1,true);}};
   audioAyat.onerror=()=>{
     if(!putarSuratState)return;
@@ -433,6 +440,7 @@ function mainkanAyatSurat(idx,scroll){
   });
 }
 function togglePutarSurat(){
+  if(audioTunggal&&audioAyat){const btnP=$("btnPutarSurat");if(audioAyat.paused){audioAyat.play().catch(()=>{});if(btnP)btnP.textContent="⏸ Pause";const i=audioBtn&&audioBtn.querySelector(".audio-ikon");if(i)i.textContent="⏸";}else{audioAyat.pause();if(btnP)btnP.textContent="▶ Lanjut";resetAudioBtn();}return;}
   if(!putarSuratState){mulaiPutarSurat(0);return;}
   if(putarSuratState.jeda){
     putarSuratState.jeda=false;paintPemutar();
@@ -452,14 +460,15 @@ function putarAudioAyat(a,btn){
     if(surahAktif&&surahAktif.ayat[idxAktif]&&surahAktif.ayat[idxAktif].no===a.no){togglePutarSurat();return;}
     hentikanPutarSurat();
   }
-  if(audioAyat&&audioBtn===btn&&!audioAyat.paused){audioAyat.pause();resetAudioBtn();return;}
+  if(audioAyat&&audioBtn===btn&&!audioAyat.paused){audioAyat.pause();resetAudioBtn();const btnP=$("btnPutarSurat");if(btnP)btnP.textContent="▶ Lanjut";return;}
   if(audioAyat){audioAyat.onended=null;audioAyat.onerror=null;audioAyat.pause();resetAudioBtn();}
-  audioAyat=new Audio(urlAudioAyat(a));
+  audioAyat=new Audio(urlAudioAyat(a));audioTunggal=a;
+  const infoP=$("infoAyatDiputar"),btnP=$("btnPutarSurat"),barP=$("isiBarAyat");if(infoP)infoP.textContent="Ayat "+a.no+" dari "+(surahAktif?surahAktif.jumlah:a.no);if(btnP)btnP.textContent="⏸ Pause";const stopP=$("btnStopSurat");if(stopP)stopP.disabled=false;if(barP)barP.style.width=Math.round(a.no/(surahAktif?surahAktif.jumlah:a.no)*100)+"%";
   audioBtn=btn;btn.querySelector(".audio-ikon").textContent="⏸";
   const elAyat=$("ayat-"+a.no);
   if(elAyat){document.querySelectorAll(".ayat-diputar").forEach(x=>x.classList.remove("ayat-diputar"));elAyat.classList.add("ayat-diputar");gulirKeAyat(elAyat);mulaiIkutiAyat(elAyat,audioAyat);}
-  audioAyat.onended=()=>{hentikanIkutiAyat();resetAudioBtn();sorotAyatDiputar(null,false);};
-  audioAyat.onerror=()=>{hentikanIkutiAyat();resetAudioBtn();sorotAyatDiputar(null,false);toastQuran("⚠️ Audio ayat gagal dimuat, coba lagi");};
+  audioAyat.onended=()=>{audioTunggal=null;hentikanIkutiAyat();resetAudioBtn();sorotAyatDiputar(null,false);paintPemutar();};
+  audioAyat.onerror=()=>{audioTunggal=null;hentikanIkutiAyat();resetAudioBtn();sorotAyatDiputar(null,false);paintPemutar();toastQuran("⚠️ Audio ayat gagal dimuat, coba lagi");};
   audioAyat.play().catch(()=>{resetAudioBtn();toastQuran("⚠️ Audio ayat gagal diputar");});
 }
 /* pemutarSuratSelesai */
