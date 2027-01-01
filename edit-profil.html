@@ -183,10 +183,11 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
 #ep .ep-kembali .ep-panah{font-size:1.7rem;line-height:1}
 #ep #epBtnSampul{background:#fff;color:#10231b;border:0!important;border-radius:999px;padding:13px 24px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #ep .ep-foto-bungkus{display:flex;justify-content:center;margin-top:-86px;position:relative;z-index:2}
-#ep #epFoto{width:172px;height:172px;border-radius:50%;background:rgba(4,41,29,.55);border:2px solid rgba(255,255,255,.85)!important;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:0;position:relative}
-#ep #epFoto img{width:100%;height:100%;object-fit:cover;display:none}
+#ep #epFoto{width:172px;height:172px;border-radius:50%;background:rgba(4,41,29,.55);border:2px solid rgba(255,255,255,.85)!important;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:visible;padding:0;position:relative}
+#ep #epFoto img{width:100%;height:100%;object-fit:cover;display:none;border-radius:50%}
 #ep #epFoto .ep-kamera{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
-#ep #epFoto.ada-foto .ep-kamera{position:absolute;right:10px;bottom:10px;width:42px;height:42px;font-size:1.1rem;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#ep #epFoto.ada-foto .ep-kamera{position:absolute;right:-8px;bottom:2px;width:48px;height:48px;box-shadow:0 4px 14px rgba(0,0,0,.45);z-index:3}
+#ep .ep-kamera svg{width:26px;height:26px;display:block}
 #ep #epFoto.ada-foto img{display:block}
 #ep .ep-isi{padding:26px 22px 0;max-width:720px;margin:0 auto}
 #ep h2{color:#fff;font-size:1.55rem;margin:26px 0 18px}
@@ -250,7 +251,7 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
     </div>
   </div>
   <div class="ep-foto-bungkus">
-    <button type="button" id="epFoto" aria-label="Ganti foto profil"><img id="epFotoImg" alt="Foto profil"><span class="ep-kamera">📷</span></button>
+    <button type="button" id="epFoto" aria-label="Ganti foto profil"><img id="epFotoImg" alt="Foto profil"><span class="ep-kamera"><svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M9 3h6l1.2 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.8L9 3zm3 15.5A4.5 4.5 0 1 0 12 9.5a4.5 4.5 0 0 0 0 9zm0-2A2.5 2.5 0 1 1 12 11.5a2.5 2.5 0 0 1 0 5z"/><path d="M18.6 2.2h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7V5.6h-1.7V3.9h1.7z"/></svg></span></button>
   </div>
   <input type="file" id="epFileSampul" accept="image/*" hidden>
   <input type="file" id="epFileFoto" accept="image/*" hidden>
