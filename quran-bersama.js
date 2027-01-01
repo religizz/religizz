@@ -209,8 +209,8 @@ async function bukaSurah(no,keAyat){
     function tutupSheetAyat(){sheet.classList.remove("buka");latar.classList.remove("buka");}
     window.__tutupSheetAyat=tutupSheetAyat;
     document.querySelectorAll("#quranIsi .ayat").forEach(el=>{
-      el.onclick=e=>{
-        if(e.target.closest("button,a"))return;
+      let timerKlik=null,klikTerakhir=0;
+      const bukaMenuAyat=()=>{
         const no=Number(el.id.replace("ayat-",""));
         const tools=el.querySelector(".ayat-tools");if(!tools)return;
         $("judulSheetAyat").textContent="Menu ayat "+no+" — "+surahAktif.nama;
@@ -223,6 +223,18 @@ async function bukaSurah(no,keAyat){
         isi.appendChild(salin);
         latar.classList.add("buka");sheet.classList.add("buka");
       };
+      el.onclick=e=>{
+        if(e.target.closest("button,a"))return;
+        const sekarang=Date.now();
+        if(sekarang-klikTerakhir<350){ /* klik 2x: otomatis menandai */
+          klikTerakhir=0;clearTimeout(timerKlik);tutupSheetAyat();
+          tandaiTerakhir(Number(el.id.replace("ayat-","")));return;
+        }
+        klikTerakhir=sekarang;
+        clearTimeout(timerKlik);
+        timerKlik=setTimeout(()=>{klikTerakhir=0;bukaMenuAyat();},350);
+      };
+      el.ondblclick=e=>{if(e.target.closest("button,a"))return;e.preventDefault();};
     });
     $("btnTutupPemutar").onclick=()=>{hentikanPutarSurat();document.body.classList.add("sembunyi-pemutar");const v=$("atasSuara");if(v){v.classList.remove("aktif");v.setAttribute("aria-pressed","false");}};
     $("btnPutarSurat").onclick=togglePutarSurat;
@@ -241,6 +253,7 @@ async function bukaSurah(no,keAyat){
     paintNavSurat(arab.number);
     if(keAyat){const el=$("ayat-"+keAyat);if(el)setTimeout(()=>gulirKeAyat(el),150);}
     else window.scrollTo({top:0});
+    tampilkanPeringatanAyat();
   }catch(e){$("quranIsi").innerHTML='<p class="note">Gagal memuat surah, coba lagi.</p>';}
 }
 let surahAktif=null;
@@ -278,17 +291,78 @@ function paintPenandaBanner(){
     setTimeout(segarkanPanah,250);
   }
 }
+function tandaiTerakhir(noAyat){
+  if(!surahAktif)return false;
+  if(!window.ReligizzAkun||!ReligizzAkun.simpanTerakhirBaca(surahAktif.no,surahAktif.nama,noAyat))return false;
+  document.querySelectorAll(".ayat-penanda").forEach(el=>el.classList.remove("ayat-penanda"));
+  document.querySelectorAll(".label-penanda").forEach(el=>{if(el.textContent.indexOf("Terakhir")>-1)el.remove();});
+  const el=$("ayat-"+noAyat);if(el){el.classList.add("ayat-penanda");
+    const nomor=el.querySelector(".nomor");if(nomor)nomor.insertAdjacentHTML("afterend",'<span class="label-penanda">🔖 Terakhir dibaca</span>');}
+  paintPenandaBanner();toastQuran("🔖 Terakhir dibaca: "+surahAktif.nama+" ayat "+noAyat+" — tersinkron ke akunmu");
+  return true;
+}
+/* Pemberitahuan tiap masuk surat (Fariz 2027-01-01): klik sekali menu
+   ayat, klik 2x menandai; Ya/Belum + Jangan tampilkan lagi. */
+function tampilkanPeringatanAyat(){
+  try{if(localStorage.getItem("religizzPeringatanAyatSembunyi")==="1")return;}catch(e){}
+  let latar=$("peringatanAyatLatar");
+  if(!latar){
+    const st=document.createElement("style");st.id="peringatanAyatCss";
+    st.textContent="#peringatanAyatLatar{position:fixed;inset:0;z-index:1300;background:rgba(10,35,24,.55);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s ease}"
+    +"#peringatanAyatLatar.buka{opacity:1;pointer-events:auto}"
+    +"#peringatanAyat{width:min(430px,100%);max-height:92dvh;overflow:auto;background:#fffaf0;color:#173d28;border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(18px) scale(.98);transition:transform .28s cubic-bezier(.22,.8,.3,1)}"
+    +"#peringatanAyatLatar.buka #peringatanAyat{transform:none}"
+    +"#peringatanAyat .pa-kepala{display:flex;align-items:center;gap:10px;background:linear-gradient(165deg,#0b5c3f,#063d2b 60%,#04291d);color:#fff;padding:16px 20px;border-bottom:3px solid #e8c96a;border-radius:26px 26px 0 0}"
+    +"#peringatanAyat .pa-kepala b{flex:1;text-align:center;font-size:1.35rem;letter-spacing:.02em}"
+    +"#peringatanAyat .pa-x{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer}"
+    +"#peringatanAyat .pa-isi{padding:20px 22px 22px;text-align:center}"
+    +"#peringatanAyat .pa-tanya{font-size:1.22rem;font-weight:800;line-height:1.45;margin:0 0 16px;color:#14532d}"
+    +"#peringatanAyat .pa-contoh{border:2px solid #c9a227;border-radius:18px;background:linear-gradient(160deg,#fffdf5,#eef7ee);padding:14px 12px 10px;margin-bottom:16px;box-shadow:inset 0 0 0 3px rgba(232,201,106,.35)}"
+    +"#peringatanAyat .pa-arab{direction:rtl;font-size:1.7rem;line-height:1.9;color:#173d28}"
+    +"#peringatanAyat .pa-langkah{display:flex;justify-content:center;gap:10px;margin-top:8px;flex-wrap:wrap}"
+    +"#peringatanAyat .pa-langkah span{background:#0b8a4d;color:#fff;font-weight:800;font-size:.82rem;padding:6px 12px;border-radius:999px}"
+    +"#peringatanAyat .pa-langkah span:last-child{background:#c9a227;color:#3f3413}"
+    +"#peringatanAyat ol{text-align:left;margin:0 0 6px;padding-left:22px;line-height:1.65;font-size:1rem}"
+    +"#peringatanAyat .pa-atau{margin:8px 0 16px;line-height:1.55}"
+    +"#peringatanAyat .pa-jangan{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;cursor:pointer;margin-bottom:18px}"
+    +"#peringatanAyat .pa-jangan input{width:24px;height:24px;accent-color:#0b8a4d;cursor:pointer}"
+    +"#peringatanAyat .pa-tombol{display:flex;gap:12px}"
+    +"#peringatanAyat .pa-tombol button{flex:1;padding:15px;border-radius:999px;font:inherit;font-weight:800;font-size:1.08rem;cursor:pointer}"
+    +"#peringatanAyat #paYa{border:0;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;box-shadow:0 8px 20px rgba(11,138,77,.35)}"
+    +"#peringatanAyat #paBelum{border:1.5px solid #c9a227;background:#fff3d6;color:#6b5207}"
+    +'html[data-tema="gelap"] #peringatanAyat{background:#1d1910;color:#f3e5bb}'
+    +'html[data-tema="gelap"] #peringatanAyat .pa-tanya{color:#f6d365}'
+    +'html[data-tema="gelap"] #peringatanAyat .pa-contoh{background:linear-gradient(160deg,#262115,#14261a)}'
+    +'html[data-tema="gelap"] #peringatanAyat .pa-arab{color:#f7efda}'
+    +'html[data-tema="gelap"] #peringatanAyat #paBelum{background:#262115;color:#f6d365}';
+    document.head.appendChild(st);
+    latar=document.createElement("div");latar.id="peringatanAyatLatar";
+    latar.innerHTML='<div id="peringatanAyat" role="dialog" aria-modal="true" aria-label="Perhatian menandai ayat">'
+      +'<div class="pa-kepala"><span style="width:38px;flex:none"></span><b>Perhatian</b><button type="button" class="pa-x" id="paTutup" aria-label="Tutup pemberitahuan">✕</button></div>'
+      +'<div class="pa-isi"><p class="pa-tanya">Apakah anda sudah menandai ayat terakhir dibaca?</p>'
+      +'<div class="pa-contoh"><div class="pa-arab">قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝١</div>'
+      +'<div class="pa-langkah"><span>👆 1× klik = menu ayat</span><span>👆👆 2× klik = tandai 🔖</span></div></div>'
+      +'<ol><li>Klik ayat sekali untuk memunculkan menu ayat.</li>'
+      +'<li>Klik ayat 2x untuk otomatis menandai ayat terakhir dibaca.</li></ol>'
+      +'<p class="pa-atau">atau lewat menu ayat, ketuk <b>🔖 Terakhir</b> pada ayat yang akan ditandai.</p>'
+      +'<label class="pa-jangan"><input type="checkbox" id="paJangan"> Jangan tampilkan lagi</label>'
+      +'<div class="pa-tombol"><button type="button" id="paYa">Ya</button><button type="button" id="paBelum">Belum</button></div>'
+      +'</div></div>';
+    document.body.appendChild(latar);
+    const tutup=()=>{try{if($("paJangan").checked)localStorage.setItem("religizzPeringatanAyatSembunyi","1");}catch(e){}
+      latar.classList.remove("buka");};
+    latar.querySelector("#paTutup").onclick=tutup;
+    latar.querySelector("#paYa").onclick=tutup;
+    latar.querySelector("#paBelum").onclick=tutup;
+    latar.onclick=e=>{if(e.target===latar)tutup();};
+  }
+  const jangan=$("paJangan");if(jangan)jangan.checked=false;
+  requestAnimationFrame(()=>latar.classList.add("buka"));
+}
 function toolAyat(tool,noAyat,btn){
   if(!surahAktif)return;
   const a=surahAktif.ayat.find(x=>x.no===noAyat);if(!a)return;
-  if(tool==="penanda"){
-    if(!window.ReligizzAkun||!ReligizzAkun.simpanTerakhirBaca(surahAktif.no,surahAktif.nama,noAyat))return;
-    document.querySelectorAll(".ayat-penanda").forEach(el=>el.classList.remove("ayat-penanda"));
-    document.querySelectorAll(".label-penanda").forEach(el=>{if(el.textContent.indexOf("Terakhir")>-1)el.remove();});
-    const el=$("ayat-"+noAyat);el.classList.add("ayat-penanda");
-    el.querySelector(".nomor").insertAdjacentHTML("afterend",'<span class="label-penanda">🔖 Terakhir dibaca</span>');
-    paintPenandaBanner();toastQuran("🔖 Terakhir dibaca: "+surahAktif.nama+" ayat "+noAyat+" — tersinkron ke akunmu");
-  }
+  if(tool==="penanda"){tandaiTerakhir(noAyat);}
   else if(tool==="tandai"){
     if(!window.ReligizzAkun)return;
     const hasil=ReligizzAkun.togglePenandaAyat(surahAktif.no,surahAktif.nama,noAyat);
