@@ -169,21 +169,35 @@ var st=document.createElement("style");st.textContent="html.apk-religizz header{
 st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}";window.__hdrSalamMulai=Date.now();document.head.appendChild(st);}}catch(e){}</script>
 <style id="transisiGeser">html,body{overflow-x:clip}main{animation:geserKiri .28s cubic-bezier(.22,.8,.3,1) both;will-change:transform}@keyframes geserKiri{from{transform:translateX(34px)}to{transform:translateX(0)}}@media (prefers-reduced-motion:reduce){main{animation:none}}</style><link rel="stylesheet" href="tema-krem.css?v=20270101geser1"><style id="pemutarAyatTetap">main{animation-fill-mode:backwards!important;will-change:auto!important}@media(max-width:760px){#pemutarSurat{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;top:auto!important;z-index:1000!important;display:flex!important;visibility:visible!important;opacity:1!important}#pemutarSurat .btn-nav-ayat{width:42px;padding:0;border-radius:50%;background:#f3e3ae;color:#14532d;font-size:1rem}#pemutarSurat .btn-nav-ayat:disabled{opacity:.45}}</style><style id="atasSuratBaru">
 main{padding-top:0!important}
-.atas-surat{margin:0 calc(-1*clamp(14px,3vw,40px)) 16px;background:#fff8e6;border-bottom:1px solid #ecd28a}
+.atas-surat{position:relative;margin:0 calc(-1*clamp(14px,3vw,40px)) 16px;background:#fff8e6;border-bottom:1px solid #ecd28a}
 .bar-atas-surat{display:flex;align-items:center;min-height:64px;padding:8px clamp(14px,3vw,40px);background:linear-gradient(135deg,#14532d,#1e7a46);color:#fff}
 .bar-atas-surat a,.bar-atas-surat button{color:#fff;text-decoration:none;background:transparent;border:0;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:1.55rem;cursor:pointer}
+.bar-atas-surat button svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bar-atas-surat .ikon-kanan{margin-left:auto;display:flex;gap:4px}
-.panel-surat{position:relative;text-align:center;padding:20px 64px 18px;background:linear-gradient(180deg,#fffdf5,#fff3cf);box-shadow:inset 0 -8px 18px rgba(138,101,8,.08)}
-.panel-surat h1{font-size:1.65rem;color:#3f3413;margin:0}
-.panel-surat p{margin:4px 0 0;color:#5c4a12;font-size:1.05rem}
-.panah-surat{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;display:flex;align-items:center;justify-content:center;color:#b8860b;text-decoration:none;font-size:2rem;background:rgba(255,255,255,.55);box-shadow:0 0 18px rgba(138,101,8,.18)}
+.bar-atas-surat button.aktif{background:rgba(255,255,255,.22);border-radius:50%}
+.panel-atur-surat{position:absolute;top:66px;right:12px;z-index:90;width:min(320px,calc(100vw - 24px));background:#fffdf5;border:1.5px solid #e8c96a;border-radius:18px;box-shadow:0 18px 42px rgba(20,83,45,.30);padding:14px}
+.panel-atur-surat[hidden]{display:none!important}
+.panel-atur-surat h2{margin:0 0 10px;font-size:1rem;color:#14532d}
+.panel-atur-surat #pilihFontArab{margin:0!important;padding:0!important;border:0!important;background:transparent!important;flex-direction:column;align-items:stretch!important;overflow:visible!important}
+.panel-atur-surat #pilihFontArab label{font-weight:800;color:#8a6508}
+.panel-atur-surat #pilihFontArab select,.panel-atur-surat #btnLatinGlobal,.panel-atur-surat #btnTajwidGlobal{width:100%;justify-content:center}
+html[data-tema="gelap"] .panel-atur-surat{background:#262115;border-color:#8a6508}
+html[data-tema="gelap"] .panel-atur-surat h2{color:#e8c96a}
+.panel-surat{position:relative;text-align:center;padding:16px 64px 14px;background:linear-gradient(180deg,#fffdf5,#fff3cf);box-shadow:inset 0 -8px 18px rgba(138,101,8,.08)}
+.panel-surat h1{font-size:1.32rem;color:#3f3413;margin:0}
+.panel-surat p{margin:3px 0 0;color:#5c4a12;font-size:.94rem}
+.panah-surat{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;display:flex;align-items:center;justify-content:center;color:#14532d;text-decoration:none;background:linear-gradient(180deg,#f4f4f4,#d9d9d9);box-shadow:0 0 18px rgba(138,101,8,.18)}
+.panah-surat svg{width:26px;height:26px;fill:currentColor}
 .panah-surat.kiri{left:0;border-radius:0 14px 14px 0}.panah-surat.kanan{right:0;border-radius:14px 0 0 14px}
 .panah-surat[hidden]{display:none}
-.ornamen-surat{height:76px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#14532d 0 14px,#e8c96a 14px 16px,#fff3cf 16px 30px,#1e7a46 30px 44px);border-top:3px solid #e8c96a;border-bottom:3px solid #e8c96a}
-.ornamen-surat span{background:linear-gradient(135deg,#14532d,#1e7a46);color:#fff;font-size:2rem;line-height:1;padding:12px 54px;border-radius:8px 38px;box-shadow:0 4px 14px rgba(20,83,45,.35)}
-#judulSurat,#infoSurat{display:none}
+/* Ornamen Al-Quran: pola bintang delapan Islam + cartouche nama surat */
+.ornamen-surat{height:82px;display:flex;align-items:center;justify-content:center;border-top:3px solid #d4af37;border-bottom:3px solid #d4af37;background-color:#14532d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c96a' stroke-width='1.6' opacity='.85'%3E%3Cpath d='M36 6l8 14 14-8-8 14 14 8-14 8 8 14-14-8-8 14-8-14-14 8 8-14-14-8 14-8-8-14 14 8z'/%3E%3Ccircle cx='36' cy='36' r='9'/%3E%3Cpath d='M0 36h14M58 36h14M36 0v14M36 58v14'/%3E%3C/g%3E%3Cg fill='%23fff3cf' opacity='.9'%3E%3Ccircle cx='36' cy='36' r='2.6'/%3E%3Ccircle cx='0' cy='0' r='2.2'/%3E%3Ccircle cx='72' cy='0' r='2.2'/%3E%3Ccircle cx='0' cy='72' r='2.2'/%3E%3Ccircle cx='72' cy='72' r='2.2'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px;box-shadow:inset 0 0 0 2px rgba(255,243,207,.35),inset 0 10px 18px rgba(0,0,0,.18),inset 0 -10px 18px rgba(0,0,0,.18)}
+.ornamen-surat span{background:linear-gradient(135deg,#0f4426,#1e7a46);color:#fff;font-size:1.85rem;line-height:1;padding:12px 54px;border:2px solid #e8c96a;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,243,207,.35)}
+#judulSurat,#infoSurat{display:none!important}
+body.sembunyi-pemutar #pemutarSurat{display:none!important}
+@media(max-width:760px){body.sembunyi-pemutar{padding-bottom:24px!important}}
 html[data-tema="gelap"] .atas-surat{background:#171410}html[data-tema="gelap"] .panel-surat{background:linear-gradient(180deg,#262115,#171410)}html[data-tema="gelap"] .panel-surat h1{color:#f3e9cf}html[data-tema="gelap"] .panel-surat p{color:#cbbd8f}
-@media(max-width:760px){main{padding:0 12px 24px!important}.atas-surat{margin:0 -12px 14px}.bar-atas-surat{padding:6px 10px;min-height:58px}.panel-surat{padding:18px 56px 16px}.panel-surat h1{font-size:1.45rem}.ornamen-surat{height:68px}.ornamen-surat span{font-size:1.7rem;padding:10px 42px}}
+@media(max-width:760px){main{padding:0 12px 24px!important}.atas-surat{margin:0 -12px 14px}.bar-atas-surat{padding:6px 10px;min-height:58px}.panel-atur-surat{top:60px}.panel-surat{padding:14px 56px 12px}.panel-surat h1{font-size:1.16rem}.panel-surat p{font-size:.86rem}.ornamen-surat{height:74px}.ornamen-surat span{font-size:1.55rem;padding:10px 42px}}
 </style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
@@ -201,22 +215,44 @@ html[data-tema="gelap"] .atas-surat{background:#171410}html[data-tema="gelap"] .
 <main>
 <section class="atas-surat" aria-label="Kepala surat">
 <div class="bar-atas-surat"><a href="quran.html" aria-label="Kembali ke daftar surat">‹</a><div class="ikon-kanan">
-<button type="button" id="atasPenanda" aria-label="Penanda surat" title="Penanda">🔖</button>
+<button type="button" id="atasRotasi" aria-label="Rotasi layar vertikal / horizontal" title="Rotasi layar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3.5 9a9 9 0 0 1 3-3.4M20.5 15a9 9 0 0 1-3 3.4"/><path d="M6.8 2.8v3h-3M17.2 21.2v-3h3"/></svg></button>
 <button type="button" id="atasTema" aria-label="Mode gelap / terang" title="Mode gelap / terang">☀️</button>
-<button type="button" id="atasAtur" aria-label="Pengaturan tampilan surat" title="Pengaturan tampilan">⚙️</button>
-<button type="button" id="atasSuara" aria-label="Putar surat" title="Putar surat">🔊</button>
+<button type="button" id="atasAtur" aria-label="Pengaturan huruf Arab, Latin, dan Tajwid" title="Pengaturan tampilan" aria-expanded="false">⚙️</button>
+<button type="button" id="atasSuara" class="aktif" aria-label="Tampilkan / sembunyikan media player" title="Media player" aria-pressed="true">🔊</button>
 </div></div>
-<div class="panel-surat"><a class="panah-surat kiri" id="atasPrev" href="quran.html" aria-label="Surat sebelumnya">◀</a><h1 id="atasJudul">Surat</h1><p id="atasInfo">Memuat surat…</p><a class="panah-surat kanan" id="atasNext" href="quran.html" aria-label="Surat berikutnya">▶</a></div>
+<div class="panel-atur-surat" id="panelAturSurat" hidden><h2>Pengaturan tampilan</h2><div id="tempatAturSurat"></div></div>
+<div class="panel-surat"><a class="panah-surat kiri" id="atasPrev" href="quran.html" aria-label="Surat sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4.5v15c0 .9-1 1.5-1.8 1L6.6 13a1.15 1.15 0 0 1 0-2l7.6-7.5c.8-.5 1.8.1 1.8 1z"/></svg></a><h1 id="atasJudul">Surat</h1><p id="atasInfo">Memuat surat…</p><a class="panah-surat kanan" id="atasNext" href="quran.html" aria-label="Surat berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15c0 .9 1 1.5 1.8 1l7.6-7.5a1.15 1.15 0 0 0 0-2L9.8 3.5C9 3 8 3.6 8 4.5z"/></svg></a></div>
 <div class="ornamen-surat"><span id="atasArab" lang="ar" dir="rtl">سورة</span></div>
 </section>
-<h1 id="judulSurat">📖 Surat</h1>
-<p class="note" id="infoSurat">Memuat surat…</p>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
  var t=document.getElementById("atasTema");if(t)t.onclick=function(){var b=document.getElementById("btnTema");if(b)b.click();};
- var a=document.getElementById("atasAtur");if(a)a.onclick=function(){var x=document.getElementById("pilihFontArab");if(x){x.scrollIntoView({behavior:"smooth",block:"center"});var sel=x.querySelector("select");if(sel)sel.focus();}};
- var v=document.getElementById("atasSuara");if(v)v.onclick=function(){var b=document.getElementById("btnPutarSurat");if(b)b.click();};
- var p=document.getElementById("atasPenanda");if(p)p.onclick=function(){var el=document.querySelector(".ayat-penanda")||document.getElementById("ayat-1");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});};
+ /* Panel pengaturan: pindahkan kotak Huruf Arab + Latin + Tajwid ke panel */
+ var panel=document.getElementById("panelAturSurat"),tempat=document.getElementById("tempatAturSurat");
+ function pindahAtur(){var x=document.getElementById("pilihFontArab");if(x&&tempat&&x.parentNode!==tempat)tempat.appendChild(x);}
+ pindahAtur();
+ if(window.MutationObserver)new MutationObserver(pindahAtur).observe(document.body,{childList:true,subtree:true});
+ var a=document.getElementById("atasAtur");
+ if(a)a.onclick=function(e){e.stopPropagation();pindahAtur();var buka=panel.hidden;panel.hidden=!buka;a.classList.toggle("aktif",buka);a.setAttribute("aria-expanded",buka?"true":"false");};
+ document.addEventListener("click",function(e){if(panel&&!panel.hidden&&!panel.contains(e.target)){panel.hidden=true;if(a){a.classList.remove("aktif");a.setAttribute("aria-expanded","false");}}});
+ /* Tombol suara: tampilkan/sembunyikan media player */
+ var v=document.getElementById("atasSuara");
+ if(v)v.onclick=function(){var sembunyi=document.body.classList.toggle("sembunyi-pemutar");v.classList.toggle("aktif",!sembunyi);v.setAttribute("aria-pressed",sembunyi?"false":"true");};
+ /* Ikon rotasi: vertikal <-> horizontal */
+ var r=document.getElementById("atasRotasi"),horizontal=false;
+ function toastRotasi(pesan){var el=document.getElementById("toastRotasi");if(!el){el=document.createElement("div");el.id="toastRotasi";el.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#14532d;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center";document.body.appendChild(el);}el.textContent=pesan;el.style.display="block";clearTimeout(el._t);el._t=setTimeout(function(){el.style.display="none";},2600);}
+ if(r)r.onclick=function(){
+   horizontal=!horizontal;
+   r.classList.toggle("aktif",horizontal);
+   if(window.ReligizzAndroid&&ReligizzAndroid.rotasiLayar){try{ReligizzAndroid.rotasiLayar(horizontal);return;}catch(e){}}
+   var kunci=function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock(horizontal?"landscape":"portrait");return Promise.reject(new Error("tidak didukung"));};
+   kunci().catch(function(){
+     var el=document.documentElement;
+     var fs=el.requestFullscreen?el.requestFullscreen():Promise.reject(new Error("tidak didukung"));
+     Promise.resolve(fs).then(kunci).catch(function(){toastRotasi("Rotasi layar tidak didukung browser ini, putar HP-nya ya");});
+   });
+ };
+ window.addEventListener("pagehide",function(){if(window.ReligizzAndroid&&ReligizzAndroid.bebasRotasi){try{ReligizzAndroid.bebasRotasi();}catch(e){}}});
 });
 </script>
 <div class="card" style="margin-top:14px">
