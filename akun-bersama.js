@@ -41,6 +41,9 @@ panel.innerHTML=
 +'#panelAkun .ak-ikon{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#8a6508;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;padding:0}'
 +'#panelAkun .ak-tombol{width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;font-weight:800;cursor:pointer;font-size:1rem;font-family:inherit}'
 +'#panelAkun .ak-tombol2{width:100%;padding:12px;border:1.5px solid #c9a227;border-radius:999px;background:transparent;color:#14532d;font-weight:700;cursor:pointer;margin-top:10px;font-family:inherit}'
++'#panelAkun .ak-google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid #d8d2c4;color:#3c4043;box-shadow:0 2px 8px rgba(60,64,67,.14)}'
++'#panelAkun .ak-google svg{width:20px;height:20px;flex:none}'
++'html[data-tema="gelap"] #panelAkun .ak-google{background:#fff;color:#3c4043}'
 +'#panelAkun a{color:#0b8a4d}'
 +'#panelAkun .ak-fitur{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(201,162,39,.55);border-radius:14px;font-size:.88rem;line-height:1.65;background:rgba(255,255,255,.55)}'
 +'#panelAkun .ak-baris{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:16px 4px;border:0;border-bottom:1px solid rgba(20,83,45,.10);background:transparent;color:inherit;font-family:inherit;font-size:1.04rem;text-align:left;cursor:pointer}'
@@ -74,7 +77,7 @@ panel.innerHTML=
 +'<button type="button" class="ak-ikon" id="akPasswordMata" aria-label="Lihat password" style="right:6px">👁️</button></div>'
 +'<button type="button" class="ak-tombol" id="akMasuk">Masuk</button>'
 +'<button type="button" class="ak-tombol2" id="akDaftar">Daftar Akun Baru</button>'
-+'<button type="button" class="ak-tombol2" id="akGoogle">Masuk dengan Google</button>'
++'<button type="button" class="ak-tombol2 ak-google" id="akGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="ak-google-teks">Masuk dengan Google</span></button>'
 +'<a id="akPairingSafari" target="_blank" rel="noopener" style="display:none;text-align:center;margin-top:10px;padding:12px;border:1.5px solid #c9a227;border-radius:999px;color:#0b8a4d;font-weight:800;text-decoration:none">Buka Safari untuk Login Google</a>'
 +'<button type="button" class="ak-tombol2" id="akPairingManual" style="display:none">Login tidak terbaca di Layar Utama? Pakai cara Safari</button>'
 +'</div>'
@@ -347,7 +350,7 @@ function kirimPairing(idToken){
       return false;});
 }
 if(kodePairing&&!iosLayarUtama()){
-  $("akGoogle").textContent="Masuk Google & Kirim ke Layar Utama";
+  var gt=document.querySelector("#akGoogle .ak-google-teks");if(gt)gt.textContent="Masuk Google & Kirim ke Layar Utama";
   tahapPairing("Safari menerima kode pairing, menunggu tombol kirim diketuk");
   buka("Ketuk \u201CMasuk Google & Kirim ke Layar Utama\u201D di bawah. Setelah berhasil, kembali ke aplikasi Religizz di Layar Utama.");
 }
