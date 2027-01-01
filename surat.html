@@ -243,7 +243,7 @@ html[data-tema="gelap"] #sheetAyat .kepala-sheet b{color:#e8c96a}
 html[data-tema="gelap"] .mode-tampil button{background:#262115;color:#e8c96a}
 html[data-tema="gelap"] .mode-tampil button.aktif{background:linear-gradient(135deg,#1e7a46,#14532d);color:#fff}
 @media(max-width:760px){main{padding:0 12px 24px!important}.atas-surat{margin:0 -12px 14px}.bar-atas-surat{padding:6px 10px;min-height:58px}.panel-atur-surat{top:60px}.panel-surat{padding:14px 56px 12px}.panel-surat h1{font-size:1.16rem}.panel-surat p{font-size:.86rem}.ornamen-surat{height:74px}.ornamen-surat span{font-size:1.55rem;padding:10px 42px}}
-<style id="pemutarUrutanBaru">
+</style><style id="pemutarUrutanBaru">
 /* Bar atas surat ikut scroll, tidak fixed/sticky (Fariz 2027-01-01) */
 .atas-surat{position:relative!important;top:auto!important}.bar-atas-surat{position:static!important;top:auto!important}
 body>header{position:static!important}
@@ -272,6 +272,30 @@ body.mode-halaman main,body.mode-halaman main *,body.mode-halaman main *::before
 body.mode-halaman main>.card,body.mode-halaman #quranIsi,body.mode-halaman .ayat,body.mode-halaman .ayat-penanda,body.mode-halaman .ayat-diputar,body.mode-halaman .bismillah-awal{background:transparent!important}
 body.mode-halaman .akhir-ayat{background:transparent!important}
 body.mode-halaman .atas-surat{border-bottom:0!important}
+</style><style id="quran5perbaikan">
+/* 5 perbaikan Fariz 2027-01-01 */
+body>header,.atas-surat,.bar-atas-surat,.kembali-surat{position:static!important;top:auto!important;transform:none!important}
+body.mode-halaman main>.card,body.mode-halaman #quranIsi,body.mode-halaman #quranIsi *,body.mode-halaman #quranIsi *::before,body.mode-halaman #quranIsi *::after{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important}
+body.mode-halaman main>.card{background:transparent!important}
+body.mode-halaman .ayat::after{display:none!important;content:none!important}
+body.mode-halaman .akhir-ayat{background:transparent!important}
+body.mode-halaman .bismillah-awal{border:0!important}
+.mode-tampil button{border:1.5px solid #c9a44c!important}
+.mode-tampil button.aktif{border:1.5px solid #c9a44c!important;box-shadow:inset 0 0 0 1px rgba(255,243,207,.55)}
+#pemutarSurat{align-items:center!important;text-align:center!important;gap:4px!important;padding:8px 12px 10px!important}
+#pemutarSurat .baris-nama-pemutar,#pemutarSurat .baris-status-pemutar{justify-content:center!important;text-align:center!important;width:100%}
+#pemutarSurat #namaSuratPemutar{font-size:.84rem!important}
+#pemutarSurat #statusPemutar{font-size:.76rem!important}
+#pemutarSurat #infoAyatDiputar{flex:none!important;font-size:.74rem!important}
+#pemutarSurat .bar-ayat{width:82%!important;margin:0 auto}
+#pemutarSurat .baris-tombol-pemutar{justify-content:center!important;gap:12px!important;width:100%}
+#pemutarSurat .grup-kanan-pemutar{margin-left:0!important;gap:12px!important}
+#pemutarSurat button{height:38px!important}
+#pemutarSurat .btn-nav-ayat,#pemutarSurat #btnStopSurat{width:38px!important;height:38px!important}
+#pemutarSurat #btnPutarSurat{width:42px!important;height:42px!important;min-width:42px!important}
+#pemutarSurat #btnPutarSurat svg{width:20px!important;height:20px!important}
+#pemutarSurat .btn-nav-ayat svg{width:19px!important;height:19px!important}
+.atur-baris input[type=range]{touch-action:pan-x}
 </style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
@@ -295,7 +319,7 @@ body.mode-halaman .atas-surat{border-bottom:0!important}
 <button type="button" id="atasSuara" class="aktif" aria-label="Tampilkan / sembunyikan media player" title="Media player" aria-pressed="true">🔊</button>
 </div></div>
 <div class="panel-atur-surat" id="panelAturSurat" hidden><h2>Pengaturan tampilan</h2>
-<div class="atur-baris"><label for="sliderHurufAyat"><span>Besar huruf ayat</span><span id="nilaiHurufAyat">100%</span></label><input type="range" id="sliderHurufAyat" min="70" max="170" step="5" value="100" aria-label="Besar kecil huruf ayat"></div>
+<div class="atur-baris"><label for="sliderHurufAyat"><span>Besar huruf ayat</span><span id="nilaiHurufAyat">100%</span></label><input type="range" id="sliderHurufAyat" min="70" max="170" step="1" value="100" aria-label="Besar kecil huruf ayat"></div>
 <div class="atur-baris"><label><span>Mode tampilan</span></label><div class="mode-tampil"><button type="button" id="modeDaftar" class="aktif">Daftar per ayat</button><button type="button" id="modeHalaman">Halaman surat</button></div></div>
 <div id="tempatAturSurat"></div></div>
 <div class="panel-surat"><a class="panah-surat kiri" id="atasPrev" href="quran.html" aria-label="Surat sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4.5v15c0 .9-1 1.5-1.8 1L6.6 13a1.15 1.15 0 0 1 0-2l7.6-7.5c.8-.5 1.8.1 1.8 1z"/></svg></a><h1 id="atasJudul">Surat</h1><p id="atasInfo">Memuat surat…</p><a class="panah-surat kanan" id="atasNext" href="quran.html" aria-label="Surat berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15c0 .9 1 1.5 1.8 1l7.6-7.5a1.15 1.15 0 0 0 0-2L9.8 3.5C9 3 8 3.6 8 4.5z"/></svg></a></div>
@@ -314,9 +338,9 @@ document.addEventListener("DOMContentLoaded",function(){
  document.addEventListener("click",function(e){if(panel&&!panel.hidden&&!panel.contains(e.target)){panel.hidden=true;if(a){a.classList.remove("aktif");a.setAttribute("aria-expanded","false");}}});
  /* Slider besar huruf ayat + mode tampilan, tersimpan */
  var slider=document.getElementById("sliderHurufAyat"),nilai=document.getElementById("nilaiHurufAyat");
- function pakaiSkala(v){v=Math.max(70,Math.min(170,Number(v)||100));document.documentElement.style.setProperty("--skalaAyat",v/100);if(slider)slider.value=v;if(nilai)nilai.textContent=v+"%";try{localStorage.setItem("religizzSkalaAyat",String(v));}catch(e){}}
- try{pakaiSkala(localStorage.getItem("religizzSkalaAyat")||100);}catch(e){pakaiSkala(100);}
- if(slider)slider.addEventListener("input",function(){pakaiSkala(slider.value);});
+ function pakaiSkala(v,simpan){v=Math.max(70,Math.min(170,Number(v)||100));document.documentElement.style.setProperty("--skalaAyat",v/100);if(nilai)nilai.textContent=v+"%";if(simpan)try{localStorage.setItem("religizzSkalaAyat",String(v));}catch(e){}}
+ try{var skalaAwal=localStorage.getItem("religizzSkalaAyat")||100;if(slider)slider.value=skalaAwal;pakaiSkala(skalaAwal);}catch(e){pakaiSkala(100);}
+ if(slider){var rafSkala=0;slider.addEventListener("input",function(){if(rafSkala)return;rafSkala=requestAnimationFrame(function(){rafSkala=0;pakaiSkala(slider.value);});},{passive:true});slider.addEventListener("change",function(){pakaiSkala(slider.value,true);});}
  var btnDaftar=document.getElementById("modeDaftar"),btnHalaman=document.getElementById("modeHalaman");
  function pakaiMode(m){var halaman=m==="halaman";document.body.classList.toggle("mode-halaman",halaman);if(btnDaftar)btnDaftar.classList.toggle("aktif",!halaman);if(btnHalaman)btnHalaman.classList.toggle("aktif",halaman);try{localStorage.setItem("religizzModeQuran",halaman?"halaman":"daftar");}catch(e){}}
  try{pakaiMode(localStorage.getItem("religizzModeQuran")||"daftar");}catch(e){}
