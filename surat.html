@@ -329,6 +329,27 @@ html[data-tema="gelap"] .mode-tampil button.aktif{background:linear-gradient(135
 body.mode-halaman #pemutarSurat #btnTutupPemutar{border:1.5px solid #c9a44c!important;border-radius:50%!important;background:#fff8e1!important;box-shadow:none!important}
 html[data-tema="gelap"] #btnTutupPemutar{background:#262115!important;color:#e8c96a!important}
 #pemutarSurat .baris-nama-pemutar{padding:0 34px}
+</style><style id="modeTampilSamaPersis">
+/* Fariz 2027-01-01: Daftar per ayat & Halaman surat sama persis
+   bentuk/ukuran/gaya; aktif hanya ditandai titik hijau kecil. */
+main .panel-atur-surat .mode-tampil{display:flex!important;gap:8px!important}
+main .panel-atur-surat .mode-tampil>button#modeDaftar,
+main .panel-atur-surat .mode-tampil>button#modeHalaman,
+body.mode-halaman main .panel-atur-surat .mode-tampil>button#modeDaftar,
+body.mode-halaman main .panel-atur-surat .mode-tampil>button#modeHalaman{
+ flex:1 1 0!important;width:0!important;min-width:0!important;height:46px!important;min-height:46px!important;
+ padding:0 4px!important;margin:0!important;border-radius:999px!important;
+ border:1.5px solid #c9a44c!important;background:#fff!important;background-image:none!important;
+ color:#8a6508!important;font-size:.88rem!important;font-weight:800!important;line-height:1!important;
+ letter-spacing:0!important;text-align:center!important;white-space:nowrap!important;cursor:pointer!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ box-shadow:none!important;outline:0!important;opacity:1!important;transform:none!important}
+main .panel-atur-surat .mode-tampil>button.aktif::before{
+ content:""!important;width:8px!important;height:8px!important;flex:0 0 8px!important;
+ border-radius:50%!important;background:#1e7a46!important;margin-right:6px!important}
+html[data-tema="gelap"] main .panel-atur-surat .mode-tampil>button#modeDaftar,
+html[data-tema="gelap"] main .panel-atur-surat .mode-tampil>button#modeHalaman{
+ background:#262115!important;color:#e8c96a!important;border-color:#c9a44c!important}
 </style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
