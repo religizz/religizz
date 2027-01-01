@@ -24,18 +24,43 @@ panel.id="panelAkun";panel.hidden=true;
 panel.setAttribute("style","position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:101;display:flex;align-items:center;justify-content:center;padding:18px");
 panel.innerHTML=
 '<style>#panelAkun[hidden]{display:none!important}'
-+'#panelAkun .ak-input{width:100%;box-sizing:border-box;padding:12px 64px 12px 14px;border-radius:12px;border:1.5px solid #c9a227;background:#06231a;color:#fff;font-size:1rem}'
++'#panelAkun .ak-kotak{background:#fffaf0;color:#173d28;border:1.5px solid #e8c96a;border-radius:26px;max-width:430px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;max-height:92dvh;overflow:auto}'
++'#panelAkun .ak-hero{background:linear-gradient(165deg,#0b5c3f,#063d2b 58%,#04291d);color:#fff;padding:18px 22px 26px;text-align:center;position:relative;border-bottom:3px solid #e8c96a}'
++'#panelAkun .ak-atas{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}'
++'#panelAkun .ak-atas button,#panelAkun .ak-atas a{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:1.45rem;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0}'
++'#panelAkun .ak-avatar{width:118px;height:118px;border-radius:50%;background:#f2f2f2;border:4px solid rgba(255,255,255,.25);margin:4px auto 0;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#14532d;font-size:2.6rem;font-weight:800}'
++'#panelAkun .ak-badge{display:inline-block;margin-top:-17px;position:relative;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;font-weight:800;font-size:1.02rem;padding:9px 26px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:0;cursor:pointer;font-family:inherit}'
++'#panelAkun .ak-komunitas{margin:16px 8px 0;font-size:1.02rem;line-height:1.55;color:#e7f3ea}'
++'#panelAkun .ak-masukdaftar{display:block;width:calc(100% - 36px);margin:20px 18px 4px;padding:17px;border:0;border-radius:999px;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;font-weight:800;font-size:1.12rem;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(11,138,77,.35)}'
++'#panelAkun .ak-isi{padding:16px 20px 20px}'
++'#panelAkun .ak-input{width:100%;box-sizing:border-box;padding:12px 64px 12px 14px;border-radius:12px;border:1.5px solid #c9a227;background:#fff;color:#173d28;font-size:1rem}'
 +'#panelAkun .ak-bungkus{position:relative;margin-bottom:12px}'
-+'#panelAkun .ak-ikon{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#f6d365;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;padding:0}'
-+'#panelAkun .ak-tombol{width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#f6d365,#c9a227);color:#06231a;font-weight:800;cursor:pointer;font-size:1rem}'
-+'#panelAkun .ak-tombol2{width:100%;padding:12px;border:1.5px solid #c9a227;border-radius:999px;background:transparent;color:#fff;font-weight:700;cursor:pointer;margin-top:10px}'
-+'#panelAkun a{color:#f6d365}'
-+'#panelAkun .ak-fitur{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(201,162,39,.45);border-radius:14px;font-size:.88rem;line-height:1.65}'
++'#panelAkun .ak-ikon{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#8a6508;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;padding:0}'
++'#panelAkun .ak-tombol{width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;font-weight:800;cursor:pointer;font-size:1rem;font-family:inherit}'
++'#panelAkun .ak-tombol2{width:100%;padding:12px;border:1.5px solid #c9a227;border-radius:999px;background:transparent;color:#14532d;font-weight:700;cursor:pointer;margin-top:10px;font-family:inherit}'
++'#panelAkun a{color:#0b8a4d}'
++'#panelAkun .ak-fitur{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(201,162,39,.55);border-radius:14px;font-size:.88rem;line-height:1.65;background:rgba(255,255,255,.55)}'
++'#panelAkun .ak-baris{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:16px 4px;border:0;border-bottom:1px solid rgba(20,83,45,.10);background:transparent;color:inherit;font-family:inherit;font-size:1.04rem;text-align:left;cursor:pointer}'
++'#panelAkun .ak-baris .ak-ikonbaris{width:42px;height:42px;flex:none;border-radius:50%;background:rgba(11,138,77,.12);display:flex;align-items:center;justify-content:center;font-size:1.25rem}'
++'#panelAkun .ak-baris .ak-teksbaris{flex:1;min-width:0}#panelAkun .ak-baris small{display:block;opacity:.65;font-size:.86rem;margin-top:2px}'
++'#panelAkun .ak-baris .ak-panah{font-size:1.5rem;opacity:.55;flex:none}'
++'html[data-tema="gelap"] #panelAkun .ak-kotak{background:#18150e;color:#f3e5bb}'
++'html[data-tema="gelap"] #panelAkun .ak-input{background:#262115;color:#f3e5bb}'
++'html[data-tema="gelap"] #panelAkun .ak-tombol2{color:#f6d365}'
++'html[data-tema="gelap"] #panelAkun .ak-fitur{background:rgba(255,255,255,.05)}'
++'html[data-tema="gelap"] #panelAkun .ak-baris{border-bottom-color:rgba(246,211,101,.14)}'
 +'</style>'
-+'<div style="background:linear-gradient(160deg,#06231a,#0b3d2e);color:#fff;border:1.5px solid #c9a227;border-radius:24px;padding:22px;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;max-height:88vh;overflow:auto">'
-+'<button type="button" id="akTutup" aria-label="Tutup akun" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border:1.5px solid #c9a227;border-radius:50%;background:transparent;color:#f6d365;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer">✕</button>'
-+'<h3 style="margin:0 44px 4px 0;color:#f6d365">👤 Akun Religizz</h3>'
++'<div class="ak-kotak">'
++'<div class="ak-hero">'
++'<div class="ak-atas"><button type="button" id="akTutup" aria-label="Kembali">←</button>'
++'<a href="pengaturan-adzan.html" aria-label="Adzan" title="Adzan">⚙️</a></div>'
++'<div class="ak-avatar" id="akAvatar"><span id="akAvatarHuruf">👤</span></div>'
++'<button type="button" class="ak-badge" id="akBadge">Upgrade Premium</button>'
++'<p class="ak-komunitas" id="akTeksKomunitas">Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap</p>'
++'</div>'
 +'<div id="akBelum">'
++'<button type="button" class="ak-masukdaftar" id="akMasukDaftarBtn">Masuk/Daftar</button>'
++'<div class="ak-isi" id="akForm" hidden>'
 +'<div class="ak-fitur">✅ Agenda sholat pribadi<br>🕌 Adzan<br>🔖 Penanda Quran — terakhir dibaca &amp; penanda ayat<br>⭐ Doa favorit<br>🕌 Lokasi &amp; masjid favorit</div>'
 +'<div class="ak-bungkus"><input class="ak-input" id="akEmail" type="email" autocomplete="email" placeholder="Email" style="padding-right:44px">'
 +'<button type="button" class="ak-ikon" id="akEmailX" aria-label="Hapus email" style="right:6px" hidden>✕</button></div>'
@@ -45,18 +70,26 @@ panel.innerHTML=
 +'<button type="button" class="ak-tombol" id="akMasuk">Masuk</button>'
 +'<button type="button" class="ak-tombol2" id="akDaftar">Daftar Akun Baru</button>'
 +'<button type="button" class="ak-tombol2" id="akGoogle">Masuk dengan Google</button>'
-+'<a id="akPairingSafari" target="_blank" rel="noopener" style="display:none;text-align:center;margin-top:10px;padding:12px;border:1.5px solid #c9a227;border-radius:999px;color:#f6d365;font-weight:800;text-decoration:none">Buka Safari untuk Login Google</a>'
++'<a id="akPairingSafari" target="_blank" rel="noopener" style="display:none;text-align:center;margin-top:10px;padding:12px;border:1.5px solid #c9a227;border-radius:999px;color:#0b8a4d;font-weight:800;text-decoration:none">Buka Safari untuk Login Google</a>'
 +'<button type="button" class="ak-tombol2" id="akPairingManual" style="display:none">Login tidak terbaca di Layar Utama? Pakai cara Safari</button>'
 +'<p style="margin:12px 0 0;text-align:center;font-size:.88rem"><a href="#" id="akLupa">Lupa password / akun Google belum punya password?</a></p>'
 +'</div>'
-+'<div id="akSudah" hidden>'
-+'<p style="margin:0 0 6px;opacity:.9;font-size:.92rem;line-height:1.55">Masuk sebagai<br><b id="akEmailSaya" style="color:#f6d365"></b></p>'
++'</div>'
++'<div id="akSudah" hidden><div class="ak-isi" style="padding-bottom:4px">'
++'<p style="margin:0 0 6px;opacity:.9;font-size:.92rem;line-height:1.55;text-align:center">Masuk sebagai<br><b id="akEmailSaya" style="color:#0b8a4d"></b></p>'
 +'<div class="ak-fitur" id="akRingkasan">✅ Agenda sholat pribadi tersinkron<br>🕌 Adzan tersinkron<br>🔖 Penanda Quran tersinkron<br>⭐ Doa favorit tersinkron<br>🕌 Lokasi &amp; masjid favorit tersinkron</div>'
 +'<p style="margin:0 0 14px;opacity:.88;font-size:.88rem;line-height:1.55">Login akun yang sama di HP lain, kelimanya langsung sama. Akun lain datanya terpisah.</p>'
 +'<button type="button" class="ak-tombol2" id="akKeluar" style="margin-top:0">🚪 Keluar</button>'
++'</div></div>'
++'<div class="ak-isi" style="padding-top:6px">'
++'<button type="button" class="ak-baris" id="akUndang"><span class="ak-ikonbaris">🎁</span><span class="ak-teksbaris">Undang teman</span><span class="ak-panah">›</span></button>'
++'<button type="button" class="ak-baris" id="akPremium"><span class="ak-ikonbaris">👤</span><span class="ak-teksbaris">Akun Premium Saya<small>Upgrade Premium</small></span><span class="ak-panah">›</span></button>'
++'<button type="button" class="ak-baris" id="akUlasan"><span class="ak-ikonbaris">⭐</span><span class="ak-teksbaris">Beri kami ulasan</span><span class="ak-panah">›</span></button>'
++'<button type="button" class="ak-baris" id="akBagikan"><span class="ak-ikonbaris">🔗</span><span class="ak-teksbaris">Bagikan aplikasi Religizz Pro</span><span class="ak-panah">›</span></button>'
++'<div class="ak-baris" style="cursor:default"><span class="ak-ikonbaris">🔄</span><span class="ak-teksbaris">Aplikasi Anda adalah versi paling baru<small id="akVersi">Religizz Pro</small></span></div>'
++'<p id="akStatus" style="margin:14px 0 0;font-size:.88rem;line-height:1.55;color:#0b8a4d"></p>'
++'<p id="akDiag" style="margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(201,162,39,.35);font-size:.78rem;line-height:1.5;opacity:.75"></p>'
 +'</div>'
-+'<p id="akStatus" style="margin:14px 0 0;font-size:.88rem;line-height:1.55;color:#f6d365"></p>'
-+'<p id="akDiag" style="margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(201,162,39,.35);font-size:.78rem;line-height:1.5;opacity:.85"></p>'
 +'</div>';
 document.body.appendChild(panel);
 var status=$("akStatus");
@@ -120,14 +153,14 @@ $("akPasswordMata").onclick=function(){
   var inp=$("akPassword"),lihat=inp.type==="password";
   inp.type=lihat?"text":"password";this.textContent=lihat?"🙈":"👁️";inp.focus();
 };
-function buka(msg){panel.hidden=false;if(msg)pesan(msg);
+function buka(msg){panel.hidden=false;if(msg){pesan(msg);var f=$("akForm");if(f)f.hidden=false;}
   tampilkanTahapTerakhir();
   try{if(fbSiap&&iosLayarUtama()&&!window.__uid&&ambilPairingTertunda()
     &&pairingKodeAktif!==ambilPairingTertunda().kode)
     setTimeout(lanjutkanPairingTertunda,0);}catch(e){}
   try{if(fbSiap&&window.firebase&&firebase.auth){var u=auth().currentUser;
     if(u&&window.__uid!==u.uid)mulaiSinkron(u);}}catch(e){}
-  setTimeout(function(){try{if(!window.__uid)$("akEmail").focus();}catch(e){}},60);}
+  setTimeout(function(){try{var f=$("akForm");if(!window.__uid&&f&&!f.hidden)$("akEmail").focus();}catch(e){}},60);}
 function wajibLogin(fitur){
   if(window.__uid)return true;
   buka("🔐 Masuk dulu ya.");
@@ -135,6 +168,46 @@ function wajibLogin(fitur){
 }
 var btnAkun=$("btnAkun");if(btnAkun)btnAkun.onclick=function(){buka();};
 $("akTutup").onclick=function(){panel.hidden=true;};
+function bagikanReligizz(judul,teks){
+  var url="https://religizz.my.id/";
+  if(navigator.share){navigator.share({title:judul,text:teks,url:url}).catch(function(){});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(teks+" "+url).then(function(){
+      pesan("✅ Link Religizz Pro disalin, tinggal tempel ke temanmu.");},
+      function(){pesan("Bagikan link ini ya: "+url);});
+  else pesan("Bagikan link ini ya: "+url);
+}
+$("akMasukDaftarBtn").onclick=function(){
+  var f=$("akForm");f.hidden=!f.hidden;
+  if(!f.hidden){f.scrollIntoView({block:"nearest"});setTimeout(function(){$("akEmail").focus();},60);}
+};
+function infoPremium(){
+  pesan(window.__uid
+    ?"⭐ Religizz Pro: semua fitur lengkapnya gratis untuk akunmu, tidak ada pembayaran. Agenda, adzan, penanda Quran, doa favorit, dan lokasi tersinkron otomatis."
+    :"⭐ Religizz Pro: semua fitur lengkapnya gratis, tidak ada pembayaran. Ketuk Masuk/Daftar supaya agenda, adzan, penanda Quran, doa favorit, dan lokasimu tersinkron.");
+  if(!window.__uid)$("akForm").hidden=false;
+}
+$("akBadge").onclick=infoPremium;
+$("akPremium").onclick=infoPremium;
+$("akUndang").onclick=function(){bagikanReligizz("Undang teman ke Religizz Pro",
+  "Yuk pakai Religizz Pro: jadwal sholat, adzan, Quran, doa, dan masjid terdekat.");};
+$("akBagikan").onclick=function(){bagikanReligizz("Bagikan aplikasi Religizz Pro",
+  "Religizz Pro — jadwal sholat, adzan, Quran, doa, dan masjid terdekat.");};
+$("akUlasan").onclick=function(){bagikanReligizz("Beri kami ulasan",
+  "Saya pakai Religizz Pro untuk jadwal sholat, adzan, dan Quran. Coba juga ya:");};
+$("akVersi").textContent=diApk?"Versi 6.3":"Religizz Pro Web";
+function segarkanHeroAkun(user){
+  var huruf=$("akAvatarHuruf"),badge=$("akBadge"),teks=$("akTeksKomunitas");
+  if(user){
+    var nama=(user.displayName||user.email||"R").trim();
+    huruf.textContent=nama.charAt(0).toUpperCase();
+    badge.textContent="Religizz Pro";
+    teks.innerHTML="Assalamualaikum, "+esc(nama)+"<br>fitur lengkap Religizz Pro aktif untuk akunmu";
+  }else{
+    huruf.textContent="👤";badge.textContent="Upgrade Premium";
+    teks.innerHTML="Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap";
+  }
+}
 /* Pengaturan Adzan ada di menu bawah sebelah Agenda; tema tetap di header. */
 panel.addEventListener("click",function(e){if(e.target===panel)panel.hidden=true;});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")panel.hidden=true;});
@@ -673,7 +746,7 @@ function mulaiSinkron(user){
        walau Safari sudah login, supaya token bisa diserahkan. */
     $("akBelum").hidden=false;$("akSudah").hidden=true;
   }else{$("akBelum").hidden=true;$("akSudah").hidden=false;}
-  $("akEmailSaya").textContent=user.email||"";
+  $("akEmailSaya").textContent=user.email||"";segarkanHeroAkun(user);
   var ba=$("btnAkun")||btnAkun;
   if(ba){ba.textContent="👤";ba.title="Akun: "+(user.email||"");ba.classList.add("aktif");}
   if(window.dengarSholat)window.dengarSholat();
@@ -714,7 +787,7 @@ function berhentiSinkron(dariLogout){
        ikut naik ke akun berikut yang login di HP ini. */
     try{localStorage.removeItem("religizzPenanda");}catch(e){}
   }
-  $("akBelum").hidden=false;$("akSudah").hidden=true;
+  $("akBelum").hidden=false;$("akSudah").hidden=true;segarkanHeroAkun(null);
   var ba2=$("btnAkun")||btnAkun;
   if(ba2){ba2.title="Akun Religizz";ba2.classList.remove("aktif");}
   matikanListener();
