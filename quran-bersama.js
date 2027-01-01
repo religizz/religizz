@@ -137,11 +137,33 @@ async function bukaSurah(no,keAyat){
        +'<button type="button" data-tool="info" data-ayat="'+a.numberInSurah+'" title="Rincian ayat & surah">ℹ️<small>Rincian</small></button>'
        +'</div></div>';}).join("");
     document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>toolAyat(b.dataset.tool,Number(b.dataset.ayat),b));
-    document.querySelectorAll("[data-tools-ayat]").forEach(b=>b.onclick=()=>{
-      const tools=b.nextElementSibling;const buka=!tools.classList.contains("buka");
-      document.querySelectorAll(".ayat-tools.buka").forEach(x=>x.classList.remove("buka"));
-      document.querySelectorAll("[data-tools-ayat]").forEach(x=>{x.setAttribute("aria-expanded","false");x.querySelector("small").textContent="Menu ayat";});
-      if(buka){tools.classList.add("buka");b.setAttribute("aria-expanded","true");b.querySelector("small").textContent="Tutup menu";}
+    /* Menu ayat: klik kartu ayat -> pop-up sheet dari bawah (Fariz 2027-01-01) */
+    let latar=$("sheetAyatLatar"),sheet=$("sheetAyat");
+    if(!sheet){
+      latar=document.createElement("div");latar.id="sheetAyatLatar";
+      sheet=document.createElement("div");sheet.id="sheetAyat";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","Menu ayat");
+      sheet.innerHTML='<div class="pegangan"></div><div class="kepala-sheet"><b id="judulSheetAyat">Menu ayat</b><button type="button" id="btnTutupSheet" aria-label="Tutup menu ayat">✕</button></div><div id="isiSheetAyat"></div>';
+      document.body.appendChild(latar);document.body.appendChild(sheet);
+      latar.onclick=tutupSheetAyat;
+      sheet.querySelector("#btnTutupSheet").onclick=tutupSheetAyat;
+    }
+    function tutupSheetAyat(){sheet.classList.remove("buka");latar.classList.remove("buka");}
+    window.__tutupSheetAyat=tutupSheetAyat;
+    document.querySelectorAll("#quranIsi .ayat").forEach(el=>{
+      el.onclick=e=>{
+        if(e.target.closest("button,a"))return;
+        const no=Number(el.id.replace("ayat-",""));
+        const tools=el.querySelector(".ayat-tools");if(!tools)return;
+        $("judulSheetAyat").textContent="Menu ayat "+no+" — "+surahAktif.nama;
+        const isi=$("isiSheetAyat");isi.innerHTML="";
+        const salin=tools.cloneNode(true);salin.classList.add("buka");
+        salin.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{
+          toolAyat(b.dataset.tool,Number(b.dataset.ayat),b);
+          if(["penanda","tandai","copy","share","info","mulai"].indexOf(b.dataset.tool)>-1)tutupSheetAyat();
+        });
+        isi.appendChild(salin);
+        latar.classList.add("buka");sheet.classList.add("buka");
+      };
     });
     $("btnPutarSurat").onclick=togglePutarSurat;
     $("btnAyatSebelum").onclick=()=>{if(putarSuratState)mainkanAyatSurat(Math.max(0,putarSuratState.idx-1),true);};
