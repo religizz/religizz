@@ -40,6 +40,26 @@ var TOMBOL=[["btnNotifHdr","🔔","Notifikasi adzan dan artikel baru","Notifikas
 function siap(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
 siap(function(){
   var header=document.querySelector("header");if(!header)return;
+  /* Semua menu/halaman tanpa header bersama & menu bawah mengambang
+     (Fariz 2027-01-01): sisakan navigasi/back tiap halaman sendiri.
+     Elemen tetap dibangun tersembunyi agar fungsi bersama (tema,
+     notifikasi, akun, bahasa, share) tidak rusak. */
+  if(!document.getElementById("tanpaHeaderMenuSemua")){
+    var stH=document.createElement("style");stH.id="tanpaHeaderMenuSemua";
+    stH.textContent="body>header,#menuBawah,#menuApung{display:none!important}body{padding-bottom:0!important}"+
+    ".rg-kembali-beranda{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#14532d;text-decoration:none;margin:4px 0 14px;font-size:1.05rem}"+
+    "html[data-tema=\"gelap\"] .rg-kembali-beranda{color:#e8c96a}";
+    document.head.appendChild(stH);
+  }
+  /* Halaman tanpa jalan kembali sendiri: beri tautan Beranda kecil */
+  var berkas=(location.pathname.split("/").pop()||"index.html");
+  if(["artikel.html","menu.html","pengaturan-adzan.html","sholat.html"].indexOf(berkas)>-1){
+    var utama=document.querySelector("main");
+    if(utama&&!utama.querySelector(".rg-kembali-beranda")){
+      var kb=document.createElement("a");kb.className="rg-kembali-beranda";kb.href="./";kb.textContent="\u2190 Beranda";
+      utama.insertBefore(kb,utama.firstChild);
+    }
+  }
   /* Footer dihilangkan (Fariz 2026-12-30) */
   document.querySelectorAll("footer").forEach(function(ft){ft.remove();});
   /* CSS seragam */
