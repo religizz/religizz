@@ -350,6 +350,16 @@ main .panel-atur-surat .mode-tampil>button.aktif::before{
 html[data-tema="gelap"] main .panel-atur-surat .mode-tampil>button#modeDaftar,
 html[data-tema="gelap"] main .panel-atur-surat .mode-tampil>button#modeHalaman{
  background:#262115!important;color:#e8c96a!important;border-color:#c9a44c!important}
+</style><style id="ayatTanpaBorderSisi">
+/* Fariz 2027-01-01: kartu ayat tanpa border atas/kanan/kiri, pembatas bawah saja */
+main .ayat,html[data-tema="gelap"] main .ayat,main .ayat-penanda,main .ayat-diputar{
+ border-top:0!important;border-right:0!important;border-left:0!important;
+ border-bottom:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important}
+main>.card,html[data-tema="gelap"] main>.card{
+ border-top:0!important;border-right:0!important;border-left:0!important;
+ outline:0!important;box-shadow:none!important;border-radius:0!important}
+body:not(.mode-halaman) .ayat::after{border-bottom:2px dashed #d9b64a!important}
+html[data-tema="gelap"] body:not(.mode-halaman) .ayat::after{border-bottom-color:#8a6508!important}
 </style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
