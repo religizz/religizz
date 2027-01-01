@@ -931,11 +931,11 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 </div></div>
 <script>
 (function(){
-  var VERSI_APK="7.1";
+  var VERSI_APK="6.3";
   /* Panjang tiap chunk base64 APK versi ini — update bersama
      VERSI_APK dan file religizz-apk-*.txt. Chunk gagal / tak utuh
      = unduhan dibatalkan, jangan sampai APK rusak terunduh. */
-  var PANJANG_CHUNK_APK=[340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,297836];
+  var PANJANG_CHUNK_APK=[340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,340000,292324];
   function bandingVersi(a,b){
     var x=String(a).split("."),y=String(b).split(".");
     for(var i=0;i<Math.max(x.length,y.length);i++){
@@ -1000,7 +1000,7 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
       var bagian=PANJANG_CHUNK_APK.map(function(_,j){return "religizz-apk-"+String(j).padStart(2,"0")+".txt";});
       var b64="";
       for(var j=0;j<bagian.length;j++){
-        var r=await fetch(bagian[j]+"?v="+VERSI_APK+"-57");
+        var r=await fetch(bagian[j]+"?v="+VERSI_APK+"-58");
         if(!r.ok)throw new Error("chunk "+j+" gagal ("+r.status+")");
         var potong=(await r.text()).trim();
         if(potong.length!==PANJANG_CHUNK_APK[j])
