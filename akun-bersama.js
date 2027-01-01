@@ -107,7 +107,7 @@ panel.innerHTML=
 +'<div class="ak-hero">'
 +'<div class="ak-atas"><button type="button" id="akTutup" aria-label="Kembali">←</button>'
 +'<a href="pengaturan.html?v=20270101footer2" aria-label="Pengaturan" title="Pengaturan">⚙️</a></div>'
-+'<div class="ak-avatar" id="akAvatar"><span id="akAvatarHuruf">👤</span></div>'
++'<div class="ak-avatar" id="akAvatar"><img id="akAvatarFoto" alt="" style="display:none;width:100%;height:100%;object-fit:cover"><span id="akAvatarHuruf">👤</span></div>'
 +'<button type="button" class="ak-badge" id="akBadge">Upgrade Premium</button>'
 +'<p class="ak-komunitas" id="akTeksKomunitas">Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap</p>'
 +'<div id="akProfilLogin" hidden><p class="ak-namaakun" id="akNamaAkun"></p><p class="ak-sejak" id="akPenggunaSejak"></p><a class="ak-editprofil" href="edit-profil.html">✏️ Edit profil</a></div>'
@@ -266,7 +266,7 @@ function segarkanHeroAkun(user){
     $("akPenggunaSejak").textContent=sejak?"Pengguna sejak "+sejak:"Pengguna Religizz Pro";
     window.__akunProfil={nama:nama,email:user.email||"",sejak:sejak};
   }else{
-    huruf.textContent="👤";badge.textContent="Upgrade Premium";
+    huruf.textContent="👤";huruf.style.display="";var _af=$("akAvatarFoto");if(_af){_af.style.display="none";_af.removeAttribute("src");}badge.textContent="Upgrade Premium";
     teks.hidden=false;profil.hidden=true;
     teks.innerHTML="Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap";
     window.__akunProfil=null;
@@ -826,7 +826,7 @@ function mulaiSinkron(user){
   var uidSaya=user.uid;
   ref.once("value").then(function(snap){
     if(window.__uid!==uidSaya)return;
-    var v=snap.val()||{};
+    var v=snap.val()||{};try{var _f=v.profil&&v.profil.foto;var _img=$("akAvatarFoto");if(_img&&_f){_img.src=_f;_img.style.display="block";$("akAvatarHuruf").style.display="none";}}catch(e){}
     if(!v.pengaturan){ /* login pertama: isi dari HP ini */
       var pg=null;
       try{if(window.ReligizzAndroid&&window.ReligizzAndroid.ambilPengaturan)
