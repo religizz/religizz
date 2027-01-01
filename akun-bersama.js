@@ -77,7 +77,6 @@ panel.innerHTML=
 +'<button type="button" class="ak-tombol2" id="akGoogle">Masuk dengan Google</button>'
 +'<a id="akPairingSafari" target="_blank" rel="noopener" style="display:none;text-align:center;margin-top:10px;padding:12px;border:1.5px solid #c9a227;border-radius:999px;color:#0b8a4d;font-weight:800;text-decoration:none">Buka Safari untuk Login Google</a>'
 +'<button type="button" class="ak-tombol2" id="akPairingManual" style="display:none">Login tidak terbaca di Layar Utama? Pakai cara Safari</button>'
-+'<p style="margin:12px 0 0;text-align:center;font-size:.88rem"><a href="#" id="akLupa">Lupa password / akun Google belum punya password?</a></p>'
 +'</div>'
 +'</div>'
 +'<div id="akSudah" hidden><div class="ak-isi" style="padding-bottom:4px">'
@@ -142,8 +141,8 @@ function gagalToast(label){return function(){
   toastAkun("\u26A0\uFE0F Gagal "+label+", cek koneksi lalu coba lagi");};}
 function galat(e){
   var k=(e&&e.code)||"";
-  if(k.indexOf("wrong-password")>-1||k.indexOf("invalid-credential")>-1||k.indexOf("user-not-found")>-1)return "Email atau password salah. Coba lagi, atau pakai Lupa password.";
-  if(k.indexOf("email-already-in-use")>-1)return "Email ini sudah terdaftar. Pakai tombol Masuk, atau Lupa password bila lupa.";
+  if(k.indexOf("wrong-password")>-1||k.indexOf("invalid-credential")>-1||k.indexOf("user-not-found")>-1)return "Email atau password salah. Coba lagi.";
+  if(k.indexOf("email-already-in-use")>-1)return "Email ini sudah terdaftar. Pakai tombol Masuk.";
   if(k.indexOf("weak-password")>-1)return "Password minimal 6 karakter.";
   if(k.indexOf("invalid-email")>-1)return "Format email belum benar.";
   if(k.indexOf("too-many-requests")>-1)return "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.";
@@ -286,7 +285,7 @@ $("akDaftar").onclick=function(){
         pesan("✅ Akun dibuat dan langsung masuk. Email verifikasi sudah dikirim ke "+email+".");})
       .catch(function(e){pesan(galat(e));});});
 };
-$("akLupa").onclick=function(e){
+if($("akLupa"))$("akLupa").onclick=function(e){
   e.preventDefault();
   var email=$("akEmail").value.trim();
   if(!email)return pesan("Isi email dulu, lalu ketuk Lupa password — link membuat password baru dikirim ke email itu.");
