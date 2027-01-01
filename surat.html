@@ -317,6 +317,18 @@ body.mode-halaman #pemutarSurat .bar-ayat,body.mode-halaman #pemutarSurat #isiBa
 /* 3. Slider huruf lancar: ayat di luar layar tidak dirender ulang */
 body:not(.mode-halaman) .ayat{content-visibility:auto;contain-intrinsic-size:auto 190px}
 .atur-baris input[type=range]{touch-action:pan-x;-webkit-tap-highlight-color:transparent}
+</style><style id="quran6hal">
+/* 6 hal Quran (Fariz 2027-01-01): tombol mode sama-sama tombol,
+   media player ada ✕ tutup */
+.mode-tampil button{flex:1 1 0!important;min-height:46px!important;padding:11px 4px!important;border-radius:999px!important;border:1.5px solid #c9a44c!important;background:#fff!important;color:#8a6508!important;font-weight:800!important;font-size:.88rem!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.mode-tampil button.aktif{background:linear-gradient(135deg,#1e7a46,#14532d)!important;border-color:#14532d!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,243,207,.55)!important}
+html[data-tema="gelap"] .mode-tampil button{background:#262115!important;color:#e8c96a!important}
+html[data-tema="gelap"] .mode-tampil button.aktif{background:linear-gradient(135deg,#1e7a46,#14532d)!important;color:#fff!important}
+#pemutarSurat{position:relative}
+#btnTutupPemutar{position:absolute!important;top:6px!important;right:8px!important;width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border-radius:50%!important;border:1.5px solid #c9a44c!important;background:#fff8e1!important;color:#5c4a12!important;font-size:.85rem!important;font-weight:900!important;line-height:1!important;z-index:2}
+body.mode-halaman #pemutarSurat #btnTutupPemutar{border:1.5px solid #c9a44c!important;border-radius:50%!important;background:#fff8e1!important;box-shadow:none!important}
+html[data-tema="gelap"] #btnTutupPemutar{background:#262115!important;color:#e8c96a!important}
+#pemutarSurat .baris-nama-pemutar{padding:0 34px}
 </style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
@@ -364,7 +376,18 @@ document.addEventListener("DOMContentLoaded",function(){
  if(slider){var rafSkala=0,terakhirSkala=0;slider.addEventListener("input",function(){if(nilai)nilai.textContent=slider.value+"%";var kini=performance.now();if(kini-terakhirSkala<50){if(rafSkala)return;rafSkala=requestAnimationFrame(function(){rafSkala=0;terakhirSkala=performance.now();pakaiSkala(slider.value);});return;}terakhirSkala=kini;pakaiSkala(slider.value);},{passive:true});slider.addEventListener("change",function(){pakaiSkala(slider.value,true);});}
  var btnDaftar=document.getElementById("modeDaftar"),btnHalaman=document.getElementById("modeHalaman");
  function pakaiMode(m){var halaman=m==="halaman";document.body.classList.toggle("mode-halaman",halaman);if(btnDaftar)btnDaftar.classList.toggle("aktif",!halaman);if(btnHalaman)btnHalaman.classList.toggle("aktif",halaman);try{localStorage.setItem("religizzModeQuran",halaman?"halaman":"daftar");}catch(e){}}
- try{pakaiMode(localStorage.getItem("religizzModeQuran")||"daftar");}catch(e){}
+ try{
+   /* Default (Fariz 2027-01-01): daftar per ayat, latin tampil, tajwid warna.
+      Diterapkan sekali; pilihan sesudahnya tetap tersimpan. */
+   if(localStorage.getItem("religizzDefaultQuran6")!=="1"){
+     localStorage.setItem("religizzModeQuran","daftar");
+     localStorage.setItem("religizzArabSaja","0");
+     localStorage.setItem("religizzTajwidPolos","0");
+     localStorage.setItem("religizzDefaultQuran6","1");
+     document.documentElement.classList.remove("tanpa-warna-tajwid");
+   }
+   pakaiMode(localStorage.getItem("religizzModeQuran")||"daftar");
+ }catch(e){pakaiMode("daftar");}
  if(btnDaftar)btnDaftar.onclick=function(){pakaiMode("daftar");};
  if(btnHalaman)btnHalaman.onclick=function(){pakaiMode("halaman");};
  /* Tombol suara: tampilkan/sembunyikan media player */
@@ -406,7 +429,7 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
  if(f){var l=document.getElementById("faviconLink");if(l)l.href=f;}
 }).catch(function(){});
 </script>
-<script src="quran-bersama.js?v=20270101pemutarUrutan1"></script>
+<script src="quran-bersama.js?v=20270101quran6hal1"></script>
 <!-- menuBawahReligizz -->
 <style id="menuBawahCss">
 #menuBawah{display:none}
