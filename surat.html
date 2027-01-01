@@ -296,6 +296,27 @@ body.mode-halaman .bismillah-awal{border:0!important}
 #pemutarSurat #btnPutarSurat svg{width:20px!important;height:20px!important}
 #pemutarSurat .btn-nav-ayat svg{width:19px!important;height:19px!important}
 .atur-baris input[type=range]{touch-action:pan-x}
+</style><style id="quran3perbaikan2">
+/* 3 perbaikan Fariz 2027-01-01: player sama dua mode, bar atas tetap, slider lancar */
+/* 2. Bar atas back/rotasi/tema/atur/suara tetap di atas saat scroll:
+   section dibuat display:contents supaya sticky bisa jalan sepanjang main */
+.atas-surat{display:contents!important}
+.bar-atas-surat{position:sticky!important;top:0!important;z-index:1100!important;margin:0 calc(-1*clamp(14px,3vw,40px))!important;box-shadow:0 6px 18px rgba(20,83,45,.25)}
+.panel-surat,.ornamen-surat{margin-left:calc(-1*clamp(14px,3vw,40px));margin-right:calc(-1*clamp(14px,3vw,40px))}
+.ornamen-surat{margin-bottom:14px}
+.panel-atur-surat{position:fixed!important;top:66px!important;right:12px!important;z-index:1200!important}
+@media(max-width:760px){.bar-atas-surat{margin:0 -12px!important}.panel-surat,.ornamen-surat{margin-left:-12px;margin-right:-12px}.panel-atur-surat{top:62px!important}}
+/* 1. Media player mode halaman surat SAMA persis daftar per ayat:
+   kembalikan border/radius/bayangan/latar yang dicabut aturan tanpa-border */
+body.mode-halaman #pemutarSurat{border:2px solid #1e7a46!important;border-radius:16px!important;box-shadow:0 10px 28px rgba(20,83,45,.22)!important;background:rgba(255,253,245,.97)!important;direction:ltr!important;text-align:center!important}
+html[data-tema="gelap"] body.mode-halaman #pemutarSurat{background:rgba(24,32,22,.97)!important}
+body.mode-halaman #pemutarSurat *{border-radius:0}
+body.mode-halaman #pemutarSurat button{border-radius:999px!important}
+body.mode-halaman #pemutarSurat .btn-nav-ayat,body.mode-halaman #pemutarSurat #btnPutarSurat,body.mode-halaman #pemutarSurat #btnStopSurat{border-radius:50%!important}
+body.mode-halaman #pemutarSurat .bar-ayat,body.mode-halaman #pemutarSurat #isiBarAyat{border-radius:99px!important}
+/* 3. Slider huruf lancar: ayat di luar layar tidak dirender ulang */
+body:not(.mode-halaman) .ayat{content-visibility:auto;contain-intrinsic-size:auto 190px}
+.atur-baris input[type=range]{touch-action:pan-x;-webkit-tap-highlight-color:transparent}
 </style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
@@ -338,9 +359,9 @@ document.addEventListener("DOMContentLoaded",function(){
  document.addEventListener("click",function(e){if(panel&&!panel.hidden&&!panel.contains(e.target)){panel.hidden=true;if(a){a.classList.remove("aktif");a.setAttribute("aria-expanded","false");}}});
  /* Slider besar huruf ayat + mode tampilan, tersimpan */
  var slider=document.getElementById("sliderHurufAyat"),nilai=document.getElementById("nilaiHurufAyat");
- function pakaiSkala(v,simpan){v=Math.max(70,Math.min(170,Number(v)||100));document.documentElement.style.setProperty("--skalaAyat",v/100);if(nilai)nilai.textContent=v+"%";if(simpan)try{localStorage.setItem("religizzSkalaAyat",String(v));}catch(e){}}
+ function pakaiSkala(v,simpan){v=Math.max(70,Math.min(170,Number(v)||100));var isi=document.getElementById("quranIsi");(isi||document.documentElement).style.setProperty("--skalaAyat",v/100);if(nilai)nilai.textContent=v+"%";if(simpan)try{localStorage.setItem("religizzSkalaAyat",String(v));}catch(e){}}
  try{var skalaAwal=localStorage.getItem("religizzSkalaAyat")||100;if(slider)slider.value=skalaAwal;pakaiSkala(skalaAwal);}catch(e){pakaiSkala(100);}
- if(slider){var rafSkala=0;slider.addEventListener("input",function(){if(rafSkala)return;rafSkala=requestAnimationFrame(function(){rafSkala=0;pakaiSkala(slider.value);});},{passive:true});slider.addEventListener("change",function(){pakaiSkala(slider.value,true);});}
+ if(slider){var rafSkala=0,terakhirSkala=0;slider.addEventListener("input",function(){if(nilai)nilai.textContent=slider.value+"%";var kini=performance.now();if(kini-terakhirSkala<50){if(rafSkala)return;rafSkala=requestAnimationFrame(function(){rafSkala=0;terakhirSkala=performance.now();pakaiSkala(slider.value);});return;}terakhirSkala=kini;pakaiSkala(slider.value);},{passive:true});slider.addEventListener("change",function(){pakaiSkala(slider.value,true);});}
  var btnDaftar=document.getElementById("modeDaftar"),btnHalaman=document.getElementById("modeHalaman");
  function pakaiMode(m){var halaman=m==="halaman";document.body.classList.toggle("mode-halaman",halaman);if(btnDaftar)btnDaftar.classList.toggle("aktif",!halaman);if(btnHalaman)btnHalaman.classList.toggle("aktif",halaman);try{localStorage.setItem("religizzModeQuran",halaman?"halaman":"daftar");}catch(e){}}
  try{pakaiMode(localStorage.getItem("religizzModeQuran")||"daftar");}catch(e){}
