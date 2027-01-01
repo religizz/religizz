@@ -58,6 +58,9 @@ html[data-tema="gelap"] .akhir-ayat{background:radial-gradient(circle,#2e2712 55
 #pemutarSurat button{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;border:0;border-radius:999px;padding:0 16px;font-weight:800;cursor:pointer;font:inherit;white-space:nowrap}
 #btnPutarSurat{background:#1e7a46;color:#fff;min-width:96px}
 #btnStopSurat{background:#f3e3ae;color:#5c4a12;width:44px;padding:0;border-radius:50%}
+#pemutarSurat .btn-nav-ayat{width:44px;padding:0;border-radius:50%;background:#f3e3ae;color:#14532d;box-shadow:inset 0 0 0 1px rgba(20,83,45,.18)}
+#pemutarSurat .btn-nav-ayat svg{width:23px;height:23px;fill:currentColor;display:block}
+#pemutarSurat .btn-nav-ayat:disabled{opacity:.45;cursor:default}
 #btnStopSurat:disabled{opacity:.45;cursor:default}
 #pemutarSurat .tengah-pemutar{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
 #namaSuratPemutar{font-weight:900;color:#8a6508;font-size:.92rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#infoAyatDiputar{font-weight:800;color:#14532d;font-size:.82rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -201,7 +204,7 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
  if(f){var l=document.getElementById("faviconLink");if(l)l.href=f;}
 }).catch(function(){});
 </script>
-<script src="quran-bersama.js?v=20270101pemutar1"></script>
+<script src="quran-bersama.js?v=20270101pemutar2"></script>
 <!-- menuBawahReligizz -->
 <style id="menuBawahCss">
 #menuBawah{display:none}
