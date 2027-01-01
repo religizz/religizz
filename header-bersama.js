@@ -21,7 +21,7 @@
 var NAV=[["sholat.html#adzan","🕐 Jadwal Adzan",""],["agenda.html","✅ Agenda","agenda.html"],["artikel.html","📰 Artikel",""],
 ["quran.html","📖 Quran","quran.html"],["sholat.html?v=20261226c","🧎 Sholat","sholat.html"],["kiblat.html","🧭 Kiblat","kiblat.html"],["masjid.html","🕌 Masjid","masjid.html"],
 ["makkah-madinah.html","🕋 Makkah & Madinah","makkah-madinah.html"],["doa.html","🤲 Doa","doa.html"],
-["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 99 Name","asmaul-husna.html"],["zakat.html","🧮 Zakat","zakat.html"],["syahadat.html","☝️ Syahadat","syahadat.html"],
+["tasbih.html","📿 Tasbih","tasbih.html"],["asmaul-husna.html","🌟 99 Name","asmaul-husna.html"],["zakat.html","🧮 Zakat","zakat.html"],["syahadat.html","☝️ Syahadat","syahadat.html"],["pengaturan-adzan.html","🕌 Adzan","pengaturan-adzan.html"],
 ["https://farizgenz.github.io/farizgenz/","🏠 farizgenz",""]];
 var DIAPK=!!window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent);
 function mbIkon(n){return '<img class="rg-ikon rg-3d" src="ikon3d/'+n+'.svg?v=20261230cepat1" alt="" decoding="async">';}
@@ -34,7 +34,7 @@ var BAWAH=[["./","beranda",mbIkon("home"),"Beranda"],
 var TOMBOL=[["btnNotifHdr","🔔","Notifikasi adzan dan artikel baru","Notifikasi adzan & artikel baru"],
 ["btnTema","","Mode gelap / terang","Mode gelap / terang"],
 ["btnAkun","👤","Akun Religizz","Akun Religizz"],
-["btnPengaturan","⚙️","Pengaturan adzan","Pengaturan adzan"],
+["btnPengaturan",'<img class="rg-ikon rg-3d" src="ikon3d/adzan.svg?v=20261231adzan1" alt="" decoding="async" style="width:26px;height:26px">',"Adzan","Adzan"],
 ["btnAgendaHdr","✅","Agenda Sholat","Agenda Sholat"],
 ["btnKiblatHdr","🧭","Arah Kiblat","Arah Kiblat"]];
 function siap(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
@@ -114,8 +114,8 @@ siap(function(){
   if(!aksi){aksi=document.createElement("div");aksi.className="hdr-aksi";header.appendChild(aksi);}
   TOMBOL.forEach(function(t){
     var b=document.getElementById(t[0]);
-    if(!b){b=document.createElement("button");b.id=t[0];b.type="button";b.textContent=t[1];}
-    b.setAttribute("aria-label",t[2]);if(!b.title)b.title=t[3];
+    if(!b){b=document.createElement("button");b.id=t[0];b.type="button";}b.innerHTML=t[1];
+    b.setAttribute("aria-label",t[2]);b.title=t[3];
     b.removeAttribute("style");
     aksi.appendChild(b); /* append berurutan = urutan tetap */
   });

@@ -36,7 +36,7 @@ panel.innerHTML=
 +'<button type="button" id="akTutup" aria-label="Tutup akun" style="position:absolute;top:12px;right:12px;width:36px;height:36px;border:1.5px solid #c9a227;border-radius:50%;background:transparent;color:#f6d365;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer">✕</button>'
 +'<h3 style="margin:0 44px 4px 0;color:#f6d365">👤 Akun Religizz</h3>'
 +'<div id="akBelum">'
-+'<div class="ak-fitur">✅ Agenda sholat pribadi<br>⚙️ Pengaturan adzan<br>🔖 Penanda Quran — terakhir dibaca &amp; penanda ayat<br>⭐ Doa favorit<br>🕌 Lokasi &amp; masjid favorit</div>'
++'<div class="ak-fitur">✅ Agenda sholat pribadi<br>🕌 Adzan<br>🔖 Penanda Quran — terakhir dibaca &amp; penanda ayat<br>⭐ Doa favorit<br>🕌 Lokasi &amp; masjid favorit</div>'
 +'<div class="ak-bungkus"><input class="ak-input" id="akEmail" type="email" autocomplete="email" placeholder="Email" style="padding-right:44px">'
 +'<button type="button" class="ak-ikon" id="akEmailX" aria-label="Hapus email" style="right:6px" hidden>✕</button></div>'
 +'<div class="ak-bungkus"><input class="ak-input" id="akPassword" type="password" autocomplete="current-password" placeholder="Password">'
@@ -51,7 +51,7 @@ panel.innerHTML=
 +'</div>'
 +'<div id="akSudah" hidden>'
 +'<p style="margin:0 0 6px;opacity:.9;font-size:.92rem;line-height:1.55">Masuk sebagai<br><b id="akEmailSaya" style="color:#f6d365"></b></p>'
-+'<div class="ak-fitur" id="akRingkasan">✅ Agenda sholat pribadi tersinkron<br>⚙️ Pengaturan adzan tersinkron<br>🔖 Penanda Quran tersinkron<br>⭐ Doa favorit tersinkron<br>🕌 Lokasi &amp; masjid favorit tersinkron</div>'
++'<div class="ak-fitur" id="akRingkasan">✅ Agenda sholat pribadi tersinkron<br>🕌 Adzan tersinkron<br>🔖 Penanda Quran tersinkron<br>⭐ Doa favorit tersinkron<br>🕌 Lokasi &amp; masjid favorit tersinkron</div>'
 +'<p style="margin:0 0 14px;opacity:.88;font-size:.88rem;line-height:1.55">Login akun yang sama di HP lain, kelimanya langsung sama. Akun lain datanya terpisah.</p>'
 +'<button type="button" class="ak-tombol2" id="akKeluar" style="margin-top:0">🚪 Keluar</button>'
 +'</div>'
@@ -176,7 +176,7 @@ function ringkasan(){
   var el=$("akRingkasan");if(!el||!window.__uid)return;
   var t=data.quran&&data.quran.terakhir;
   var nPenanda=data.quran&&data.quran.penanda?Object.keys(data.quran.penanda).length:0;
-  el.innerHTML="✅ Agenda sholat pribadi tersinkron<br>⚙️ Pengaturan adzan tersinkron<br>"
+  el.innerHTML="✅ Agenda sholat pribadi tersinkron<br>🕌 Adzan tersinkron<br>"
     +"🔖 Penanda Quran: "+(t?esc(t.nama||("Surah "+t.surah))+" ayat "+t.ayat:"belum ada")
     +(nPenanda?" · "+nPenanda+" penanda ayat":"")+"<br>"
     +"⭐ Doa favorit: "+Object.keys(data.doaFavorit||{}).length+"<br>"
