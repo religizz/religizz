@@ -76,6 +76,9 @@ panel.innerHTML=
 +'#panelAkun .ak-avatar{width:118px;height:118px;border-radius:50%;background:#f2f2f2;border:4px solid rgba(255,255,255,.25);margin:4px auto 0;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#14532d;font-size:2.6rem;font-weight:800}'
 +'#panelAkun .ak-badge{display:inline-block;margin-top:-17px;position:relative;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;font-weight:800;font-size:1.02rem;padding:9px 26px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:0;cursor:pointer;font-family:inherit}'
 +'#panelAkun .ak-komunitas{margin:16px 8px 0;font-size:1.02rem;line-height:1.55;color:#e7f3ea}'
++'#panelAkun .ak-namaakun{margin:18px 8px 0;font-size:1.45rem;line-height:1.3;font-weight:800;color:#fff}'
++'#panelAkun .ak-sejak{margin:6px 8px 0;font-size:.95rem;line-height:1.5;color:#cfe8d8}'
++'#panelAkun .ak-editprofil{display:inline-flex;align-items:center;justify-content:center;margin:16px auto 2px;padding:11px 28px;border:1.5px solid #e8c96a;border-radius:999px;background:rgba(255,255,255,.10);color:#fff;font-weight:800;text-decoration:none}'
 +'#panelAkun .ak-masukdaftar{display:block;width:calc(100% - 36px);margin:20px 18px 4px;padding:17px;border:0;border-radius:999px;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;font-weight:800;font-size:1.12rem;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(11,138,77,.35)}'
 +'#panelAkun .ak-isi{padding:16px 20px 20px}'
 +'#panelAkun .ak-input{width:100%;box-sizing:border-box;padding:12px 64px 12px 14px;border-radius:12px;border:1.5px solid #c9a227;background:#fff;color:#173d28;font-size:1rem}'
@@ -107,6 +110,7 @@ panel.innerHTML=
 +'<div class="ak-avatar" id="akAvatar"><span id="akAvatarHuruf">👤</span></div>'
 +'<button type="button" class="ak-badge" id="akBadge">Upgrade Premium</button>'
 +'<p class="ak-komunitas" id="akTeksKomunitas">Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap</p>'
++'<div id="akProfilLogin" hidden><p class="ak-namaakun" id="akNamaAkun"></p><p class="ak-sejak" id="akPenggunaSejak"></p><a class="ak-editprofil" href="edit-profil.html">✏️ Edit profil</a></div>'
 +'</div>'
 +'<div id="akBelum">'
 +'<button type="button" class="ak-masukdaftar" id="akMasukDaftarBtn">Masuk/Daftar</button>'
@@ -124,12 +128,7 @@ panel.innerHTML=
 +'<button type="button" class="ak-tombol2" id="akPairingManual" style="display:none">Login tidak terbaca di Layar Utama? Pakai cara Safari</button>'
 +'</div>'
 +'</div>'
-+'<div id="akSudah" hidden><div class="ak-isi" style="padding-bottom:4px">'
-+'<p style="margin:0 0 6px;opacity:.9;font-size:.92rem;line-height:1.55;text-align:center">Masuk sebagai<br><b id="akEmailSaya" style="color:#0b8a4d"></b></p>'
-+'<div class="ak-fitur" id="akRingkasan">✅ Agenda sholat pribadi tersinkron<br>🕌 Adzan tersinkron<br>🔖 Penanda Quran tersinkron<br>⭐ Doa favorit tersinkron<br>🕌 Lokasi &amp; masjid favorit tersinkron</div>'
-+'<p style="margin:0 0 14px;opacity:.88;font-size:.88rem;line-height:1.55">Login akun yang sama di HP lain, kelimanya langsung sama. Akun lain datanya terpisah.</p>'
-+'<button type="button" class="ak-tombol2" id="akKeluar" style="margin-top:0">🚪 Keluar</button>'
-+'</div></div>'
++'<div id="akSudah" hidden></div>'
 +'<div class="ak-isi" id="akMenuBaris" style="padding-top:6px">'
 +'<button type="button" class="ak-baris" id="akUndang"><span class="ak-ikonbaris">🎁</span><span class="ak-teksbaris">Undang teman</span><span class="ak-panah">›</span></button>'
 +'<button type="button" class="ak-baris" id="akPremium"><span class="ak-ikonbaris">👤</span><span class="ak-teksbaris">Akun Premium Saya<small>Upgrade Premium</small></span><span class="ak-panah">›</span></button>'
@@ -246,17 +245,31 @@ $("akBagikan").onclick=function(){bagikanReligizz("Bagikan aplikasi Religizz Pro
   "Religizz Pro — jadwal sholat, adzan, Quran, doa, dan masjid terdekat.");};
 $("akUlasan").onclick=function(){bagikanReligizz("Beri kami ulasan",
   "Saya pakai Religizz Pro untuk jadwal sholat, adzan, dan Quran. Coba juga ya:");};
-$("akVersi").textContent=diApk?"Versi 6.5":"Religizz Pro Web";
+$("akVersi").textContent=diApk?"Versi 6.6":"Religizz Pro Web";
+function tanggalSejak(user){
+  var t=user&&user.metadata&&user.metadata.creationTime;
+  if(!t)return "";
+  var d=new Date(t);if(isNaN(d))return "";
+  try{return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});}
+  catch(e){return d.toDateString();}
+}
 function segarkanHeroAkun(user){
-  var huruf=$("akAvatarHuruf"),badge=$("akBadge"),teks=$("akTeksKomunitas");
+  var huruf=$("akAvatarHuruf"),badge=$("akBadge"),teks=$("akTeksKomunitas"),
+      profil=$("akProfilLogin");
   if(user){
-    var nama=(user.displayName||user.email||"R").trim();
+    var nama=(user.displayName||user.email||"Pengguna Religizz").trim();
+    var sejak=tanggalSejak(user);
     huruf.textContent=nama.charAt(0).toUpperCase();
     badge.textContent="Religizz Pro";
-    teks.innerHTML="Assalamualaikum, "+esc(nama)+"<br>fitur lengkap Religizz Pro aktif untuk akunmu";
+    teks.hidden=true;profil.hidden=false;
+    $("akNamaAkun").textContent=nama;
+    $("akPenggunaSejak").textContent=sejak?"Pengguna sejak "+sejak:"Pengguna Religizz Pro";
+    window.__akunProfil={nama:nama,email:user.email||"",sejak:sejak};
   }else{
     huruf.textContent="👤";badge.textContent="Upgrade Premium";
+    teks.hidden=false;profil.hidden=true;
     teks.innerHTML="Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap";
+    window.__akunProfil=null;
   }
 }
 /* Pengaturan Adzan ada di menu bawah sebelah Agenda; tema tetap di header. */
@@ -628,7 +641,7 @@ $("akGoogle").onclick=function(){
         return;}
       pesan(galat(e));});
 };
-$("akKeluar").onclick=function(){
+window.religizzKeluar=function(){
   /* Nama panggilan di header hilang seketika saat logout diklik */
   try{document.dispatchEvent(new Event("religizz:logout"));}catch(e){}
   denganAuth(function(){keluarSengaja=true;auth().signOut().then(function(){
@@ -802,7 +815,7 @@ function mulaiSinkron(user){
        walau Safari sudah login, supaya token bisa diserahkan. */
     $("akBelum").hidden=false;$("akSudah").hidden=true;
   }else{$("akBelum").hidden=true;$("akSudah").hidden=false;}
-  $("akEmailSaya").textContent=user.email||"";segarkanHeroAkun(user);
+  segarkanHeroAkun(user);
   var ba=$("btnAkun")||btnAkun;
   if(ba){ba.textContent="👤";ba.title="Akun: "+(user.email||"");ba.classList.add("aktif");}
   if(window.dengarSholat)window.dengarSholat();
