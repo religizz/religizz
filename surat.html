@@ -360,6 +360,36 @@ main>.card,html[data-tema="gelap"] main>.card{
  outline:0!important;box-shadow:none!important;border-radius:0!important}
 body:not(.mode-halaman) .ayat::after{border-bottom:2px dashed #d9b64a!important}
 html[data-tema="gelap"] body:not(.mode-halaman) .ayat::after{border-bottom-color:#8a6508!important}
+</style><style id="panelAturSamaDuaMode">
+/* Fariz 2027-01-01: panel Pengaturan tampilan sama persis di Daftar per ayat
+   dan Halaman surat (aturan tanpa-border mode halaman tidak mencabut panel) */
+body.mode-halaman main .panel-atur-surat,body:not(.mode-halaman) main .panel-atur-surat{
+ position:fixed!important;top:66px!important;right:12px!important;z-index:1200!important;
+ width:min(320px,calc(100vw - 24px))!important;background:#fffdf5!important;
+ border:1.5px solid #e8c96a!important;border-radius:18px!important;
+ box-shadow:0 18px 42px rgba(20,83,45,.30)!important;padding:14px!important;outline:0!important}
+@media(max-width:760px){body.mode-halaman main .panel-atur-surat,body:not(.mode-halaman) main .panel-atur-surat{top:62px!important}}
+html[data-tema="gelap"] body.mode-halaman main .panel-atur-surat,
+html[data-tema="gelap"] body:not(.mode-halaman) main .panel-atur-surat{background:#262115!important;border-color:#8a6508!important}
+main .panel-atur-surat h2{margin:0 0 10px!important;font-size:1rem!important;color:#14532d!important;border:0!important;box-shadow:none!important}
+html[data-tema="gelap"] main .panel-atur-surat h2{color:#e8c96a!important}
+main .panel-atur-surat .atur-baris{margin:0 0 14px!important;border:0!important;box-shadow:none!important}
+main .panel-atur-surat .atur-baris label{display:flex!important;justify-content:space-between!important;font-weight:800!important;color:#8a6508!important;font-size:.92rem!important;margin-bottom:8px!important;border:0!important}
+main .panel-atur-surat input[type=range]{width:100%!important;accent-color:#1e7a46!important;height:34px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}
+main .panel-atur-surat #pilihFontArab{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;overflow:visible!important}
+main .panel-atur-surat #pilihFontArab label{font-weight:800!important;color:#8a6508!important}
+main .panel-atur-surat #pilihFontArab select,
+main .panel-atur-surat #btnLatinGlobal,
+main .panel-atur-surat #btnTajwidGlobal{
+ width:100%!important;min-height:44px!important;justify-content:center!important;align-items:center!important;
+ padding:8px 16px!important;border-radius:999px!important;border:1.5px solid #e8c96a!important;
+ background:#fff!important;color:#8a6508!important;font-weight:800!important;font-size:.95rem!important;
+ cursor:pointer!important;display:inline-flex!important;gap:6px!important;box-shadow:none!important;outline:0!important}
+html[data-tema="gelap"] main .panel-atur-surat #pilihFontArab select,
+html[data-tema="gelap"] main .panel-atur-surat #btnLatinGlobal,
+html[data-tema="gelap"] main .panel-atur-surat #btnTajwidGlobal{background:#262115!important;color:#e8c96a!important;border-color:#8a6508!important}
+main .panel-atur-surat #btnLatinGlobal.aktif{background:linear-gradient(135deg,#1e7a46,#14532d)!important;border-color:#14532d!important;color:#fff!important}
+main .panel-atur-surat #btnTajwidGlobal.aktif{background:linear-gradient(135deg,#9333ea,#6d28d9)!important;border-color:#6d28d9!important;color:#fff!important}
 </style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
