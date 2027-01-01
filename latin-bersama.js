@@ -8,7 +8,7 @@
 (function(){
 "use strict";
 var path=location.pathname;
-if(!/(doa|doa-detail|quran|surat|asmaul-husna)\.html/.test(path))return;
+if(!/(doa|doa-detail|surat|asmaul-husna)\.html/.test(path))return; /* daftar Quran Digital tanpa Latin/Tajwid (Fariz 2027-01-01) */
 function aktif(){try{return localStorage.getItem("religizzArabSaja")==="1";}catch(e){return false;}}
 function itemSemua(){return document.querySelectorAll(".ayat,.doa-item");}
 function sinkronMata(el){

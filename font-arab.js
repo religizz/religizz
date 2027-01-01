@@ -46,7 +46,7 @@ siap(function(){
     setTimeout(function(){mo.disconnect();},15000);
   }
   var path=location.pathname;
-  var adaPilihan=/(quran|surat|doa|doa-detail|sholat|asmaul-husna)\.html/.test(path);
+  var adaPilihan=/(surat|doa|doa-detail|sholat|asmaul-husna)\.html/.test(path); /* daftar Quran Digital tanpa Huruf Arab (Fariz 2027-01-01) */
   if(!adaPilihan||document.getElementById("pilihFontArab"))return;
   var h1=document.querySelector("main h1")||document.querySelector("h1");
   if(!h1)return;
