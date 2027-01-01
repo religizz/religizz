@@ -167,7 +167,24 @@ html[data-tema="gelap"] #menuBawah a{color:#e8c96a}html[data-tema="gelap"] #menu
 try{document.documentElement.classList.add("header-mockup");var st0=document.createElement("style");st0.textContent="html.header-mockup header .logo,html.header-mockup header>nav,html.header-mockup #btnPengaturan,html.header-mockup #btnMenuDesktop{display:none!important}html.header-mockup header{position:static!important}";document.head.appendChild(st0);if(window.ReligizzAndroid||/ReligizzApp\//i.test(navigator.userAgent)){document.documentElement.classList.add("apk-religizz");
 var st=document.createElement("style");st.textContent="html.apk-religizz header{position:static!important;margin-bottom:5px;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.apk-religizz body{padding-top:0}html.apk-religizz header .logo,html.apk-religizz #btnPengaturan,html.apk-religizz #btnMenuDesktop{display:none!important}html.apk-religizz header{border-bottom:0!important;box-shadow:none!important}#hdrSalam{display:none}html.apk-religizz #hdrSalam{display:block;opacity:0;animation:hdrSalamNaik 5s ease forwards;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#14532d;font-size:.98rem}html[data-tema=\"gelap\"].apk-religizz #hdrSalam{color:#e8c96a}html.apk-religizz .hdr-apk-kiri{display:flex;align-items:center;gap:10px;min-width:0;flex:1}html.apk-religizz .hdr-apk-kiri #btnAkun{width:42px;height:42px;border-radius:50%;border:1.5px solid #e8c96a;background:#fff;font-size:1.2rem;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}"+(location.pathname.indexOf("surat.html")>-1&&innerWidth<=760?"html.apk-religizz body{padding-top:0}":"");
 st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)}30%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}";window.__hdrSalamMulai=Date.now();document.head.appendChild(st);}}catch(e){}</script>
-<style id="transisiGeser">html,body{overflow-x:clip}main{animation:geserKiri .28s cubic-bezier(.22,.8,.3,1) both;will-change:transform}@keyframes geserKiri{from{transform:translateX(34px)}to{transform:translateX(0)}}@media (prefers-reduced-motion:reduce){main{animation:none}}</style><link rel="stylesheet" href="tema-krem.css?v=20270101geser1"><style id="pemutarAyatTetap">main{animation-fill-mode:backwards!important;will-change:auto!important}@media(max-width:760px){#pemutarSurat{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;top:auto!important;z-index:1000!important;display:flex!important;visibility:visible!important;opacity:1!important}#pemutarSurat .btn-nav-ayat{width:42px;padding:0;border-radius:50%;background:#f3e3ae;color:#14532d;font-size:1rem}#pemutarSurat .btn-nav-ayat:disabled{opacity:.45}}</style></head><body>
+<style id="transisiGeser">html,body{overflow-x:clip}main{animation:geserKiri .28s cubic-bezier(.22,.8,.3,1) both;will-change:transform}@keyframes geserKiri{from{transform:translateX(34px)}to{transform:translateX(0)}}@media (prefers-reduced-motion:reduce){main{animation:none}}</style><link rel="stylesheet" href="tema-krem.css?v=20270101geser1"><style id="pemutarAyatTetap">main{animation-fill-mode:backwards!important;will-change:auto!important}@media(max-width:760px){#pemutarSurat{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;top:auto!important;z-index:1000!important;display:flex!important;visibility:visible!important;opacity:1!important}#pemutarSurat .btn-nav-ayat{width:42px;padding:0;border-radius:50%;background:#f3e3ae;color:#14532d;font-size:1rem}#pemutarSurat .btn-nav-ayat:disabled{opacity:.45}}</style><style id="atasSuratBaru">
+main{padding-top:0!important}
+.atas-surat{margin:0 calc(-1*clamp(14px,3vw,40px)) 16px;background:#fff8e6;border-bottom:1px solid #ecd28a}
+.bar-atas-surat{display:flex;align-items:center;min-height:64px;padding:8px clamp(14px,3vw,40px);background:linear-gradient(135deg,#14532d,#1e7a46);color:#fff}
+.bar-atas-surat a,.bar-atas-surat button{color:#fff;text-decoration:none;background:transparent;border:0;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;font-size:1.55rem;cursor:pointer}
+.bar-atas-surat .ikon-kanan{margin-left:auto;display:flex;gap:4px}
+.panel-surat{position:relative;text-align:center;padding:20px 64px 18px;background:linear-gradient(180deg,#fffdf5,#fff3cf);box-shadow:inset 0 -8px 18px rgba(138,101,8,.08)}
+.panel-surat h1{font-size:1.65rem;color:#3f3413;margin:0}
+.panel-surat p{margin:4px 0 0;color:#5c4a12;font-size:1.05rem}
+.panah-surat{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;display:flex;align-items:center;justify-content:center;color:#b8860b;text-decoration:none;font-size:2rem;background:rgba(255,255,255,.55);box-shadow:0 0 18px rgba(138,101,8,.18)}
+.panah-surat.kiri{left:0;border-radius:0 14px 14px 0}.panah-surat.kanan{right:0;border-radius:14px 0 0 14px}
+.panah-surat[hidden]{display:none}
+.ornamen-surat{height:76px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#14532d 0 14px,#e8c96a 14px 16px,#fff3cf 16px 30px,#1e7a46 30px 44px);border-top:3px solid #e8c96a;border-bottom:3px solid #e8c96a}
+.ornamen-surat span{background:linear-gradient(135deg,#14532d,#1e7a46);color:#fff;font-size:2rem;line-height:1;padding:12px 54px;border-radius:8px 38px;box-shadow:0 4px 14px rgba(20,83,45,.35)}
+#judulSurat,#infoSurat{display:none}
+html[data-tema="gelap"] .atas-surat{background:#171410}html[data-tema="gelap"] .panel-surat{background:linear-gradient(180deg,#262115,#171410)}html[data-tema="gelap"] .panel-surat h1{color:#f3e9cf}html[data-tema="gelap"] .panel-surat p{color:#cbbd8f}
+@media(max-width:760px){main{padding:0 12px 24px!important}.atas-surat{margin:0 -12px 14px}.bar-atas-surat{padding:6px 10px;min-height:58px}.panel-surat{padding:18px 56px 16px}.panel-surat h1{font-size:1.45rem}.ornamen-surat{height:68px}.ornamen-surat span{font-size:1.7rem;padding:10px 42px}}
+</style></head><body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
 <div id="hdrSalam" aria-live="polite">Assalamualaikum</div>
@@ -182,9 +199,26 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
 <button id="btnPengaturan" type="button" aria-label="Adzan" title="Adzan"><img class="rg-ikon rg-3d" src="ikon3d/adzan.svg?v=20261231adzan1" alt="" decoding="async" style="width:26px;height:26px"></button>
 </div></header><script>/* Salam APK fade-in 5 detik sejak awal (Fariz 2026-12-30) */try{if(document.documentElement.classList.contains("apk-religizz")){var h=document.querySelector("header"),k=document.createElement("div");k.className="hdr-apk-kiri";k.appendChild(document.getElementById("btnAkun"));k.appendChild(document.getElementById("hdrSalam"));h.insertBefore(k,h.firstChild);}}catch(e){}</script>
 <main>
-<p class="kembali-surat" style="margin:0 0 10px"><a href="quran.html" style="font-weight:800;color:#1e7a46;text-decoration:none">← Daftar 114 Surat</a></p>
+<section class="atas-surat" aria-label="Kepala surat">
+<div class="bar-atas-surat"><a href="quran.html" aria-label="Kembali ke daftar surat">‹</a><div class="ikon-kanan">
+<button type="button" id="atasPenanda" aria-label="Penanda surat" title="Penanda">🔖</button>
+<button type="button" id="atasTema" aria-label="Mode gelap / terang" title="Mode gelap / terang">☀️</button>
+<button type="button" id="atasAtur" aria-label="Pengaturan tampilan surat" title="Pengaturan tampilan">⚙️</button>
+<button type="button" id="atasSuara" aria-label="Putar surat" title="Putar surat">🔊</button>
+</div></div>
+<div class="panel-surat"><a class="panah-surat kiri" id="atasPrev" href="quran.html" aria-label="Surat sebelumnya">◀</a><h1 id="atasJudul">Surat</h1><p id="atasInfo">Memuat surat…</p><a class="panah-surat kanan" id="atasNext" href="quran.html" aria-label="Surat berikutnya">▶</a></div>
+<div class="ornamen-surat"><span id="atasArab" lang="ar" dir="rtl">سورة</span></div>
+</section>
 <h1 id="judulSurat">📖 Surat</h1>
 <p class="note" id="infoSurat">Memuat surat…</p>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ var t=document.getElementById("atasTema");if(t)t.onclick=function(){var b=document.getElementById("btnTema");if(b)b.click();};
+ var a=document.getElementById("atasAtur");if(a)a.onclick=function(){var x=document.getElementById("pilihFontArab");if(x){x.scrollIntoView({behavior:"smooth",block:"center"});var sel=x.querySelector("select");if(sel)sel.focus();}};
+ var v=document.getElementById("atasSuara");if(v)v.onclick=function(){var b=document.getElementById("btnPutarSurat");if(b)b.click();};
+ var p=document.getElementById("atasPenanda");if(p)p.onclick=function(){var el=document.querySelector(".ayat-penanda")||document.getElementById("ayat-1");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});};
+});
+</script>
 <div class="card" style="margin-top:14px">
 <div id="quranIsi"><p class="note">⏳ Memuat surat…</p></div>
 </div>
@@ -204,7 +238,7 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
  if(f){var l=document.getElementById("faviconLink");if(l)l.href=f;}
 }).catch(function(){});
 </script>
-<script src="quran-bersama.js?v=20270101pemutar2"></script>
+<script src="quran-bersama.js?v=20270101atasSurat1"></script>
 <!-- menuBawahReligizz -->
 <style id="menuBawahCss">
 #menuBawah{display:none}

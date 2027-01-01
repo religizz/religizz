@@ -111,7 +111,7 @@ async function bukaSurah(no,keAyat){
       halaman:(arab.ayahs[arab.ayahs.length-1].page-arab.ayahs[0].page+1),
       ayat:arab.ayahs.map((a,i)=>({no:a.numberInSurah,global:a.number,juz:a.juz,halaman:a.page,arab:bersihArab(a.text),latin:latin.ayahs[i].text,arti:arti.ayahs[i].text}))};
     const penanda=ambilPenanda();
-    $("quranIsi").innerHTML="<h3 style='color:#8a6508'>"+arab.number+". "+esc(surahAktif.nama)+" ("+esc(surahAktif.artiNama)+") — "+esc(arab.name)+"</h3>"
+    $("quranIsi").innerHTML=""
      +'<div id="pemutarSurat"><button type="button" id="btnPutarSurat" aria-label="Putar surat ini">▶ Putar</button><button type="button" id="btnAyatSebelum" class="btn-nav-ayat" disabled aria-label="Ayat sebelumnya" title="Ayat sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5.8v12.4c0 .9-1 1.5-1.8 1L9.6 12.9a1.15 1.15 0 0 1 0-1.8l8.6-6.3c.8-.5 1.8.1 1.8 1z"/></svg></button><button type="button" id="btnAyatBerikut" class="btn-nav-ayat" disabled aria-label="Ayat berikutnya" title="Ayat berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM4 5.8v12.4c0 .9 1 1.5 1.8 1l8.6-6.3a1.15 1.15 0 0 0 0-1.8L5.8 4.8C5 4.3 4 4.9 4 5.8z"/></svg></button>'
      +'<span class="tengah-pemutar"><span id="namaSuratPemutar">'+arab.number+'. '+esc(surahAktif.nama)+'</span><span id="infoAyatDiputar">'+arab.numberOfAyahs+' ayat · Mishary Alafasy</span>'
      +'<span class="bar-ayat"><span id="isiBarAyat" style="display:block"></span></span></span>'
@@ -151,6 +151,11 @@ async function bukaSurah(no,keAyat){
     document.title=arab.number+". "+surahAktif.nama+" — Quran Religizz";
     const judul=$("judulSurat");if(judul)judul.textContent="📖 "+arab.number+". "+surahAktif.nama;
     const info=$("infoSurat");if(info)info.textContent=surahAktif.artiNama+" · "+arab.numberOfAyahs+" ayat · "+(arab.revelationType==="Meccan"?"Makkiyah":"Madaniyah")+" · "+arab.name;
+    const at=$("atasJudul");if(at)at.textContent=arab.number+". "+surahAktif.nama;
+    const ai=$("atasInfo");if(ai)ai.textContent=(arab.revelationType==="Meccan"?"Makkiyah":"Madaniyah")+", "+arab.numberOfAyahs+" ayat";
+    const aa=$("atasArab");if(aa)aa.textContent=arab.name;
+    const ap=$("atasPrev");if(ap){ap.hidden=arab.number<=1;ap.href="surat.html?no="+(arab.number-1);}
+    const an=$("atasNext");if(an){an.hidden=arab.number>=114;an.href="surat.html?no="+(arab.number+1);}
     paintNavSurat(arab.number);
     if(keAyat){const el=$("ayat-"+keAyat);if(el)setTimeout(()=>gulirKeAyat(el),150);}
     else window.scrollTo({top:0});
