@@ -159,23 +159,7 @@ function init(){
   if(bell&&bell.parentElement)bell.parentElement.insertBefore(btn,bell);
   else header.appendChild(btn);
  }
- /* Menu Bahasa Aplikasi di panel Akun (Fariz 2026-12-31, dipindah
-    dari Pengaturan Adzan; tombol globe header tetap). */
- (function kartuBahasaAkun(coba){
-  if(document.getElementById("rgBahasaKartu"))return;
-  if(!/akun\.html$/.test(location.pathname))return;var panel=document.getElementById("panelAkun");
-  var status=document.getElementById("akStatus");
-  if(!panel||!status){if((coba||0)<50)setTimeout(function(){kartuBahasaAkun((coba||0)+1);},200);return;}
-  var card=document.createElement("div");card.id="rgBahasaKartu";
-  card.style.cssText="display:flex;align-items:center;gap:16px;justify-content:space-between";
-  var cur=BAHASA.filter(function(b){return b[0]===lang;})[0][1];
-  card.innerHTML="<div class='rg-bahasa-kiri'><span class='rg-bahasa-ikon'><img src='ikon3d/translate.svg?v=20261230translate1' alt=''></span><span class='rg-bahasa-teks'><span class='rg-bahasa-judul'>"+tr("Bahasa")+"</span><br><span class='rg-bahasa-sub'>"+tr("Bahasa aplikasi")+"</span></span></div>";
-
-  var b2=document.createElement("button");b2.type="button";b2.textContent=cur+" ›";
-  b2.style.cssText="flex:none;white-space:nowrap;cursor:pointer";card.onclick=picker;
-  b2.onclick=picker;card.appendChild(b2);
-  status.parentNode.insertBefore(card,status);
- })(0);
+ /* Menu Bahasa hanya di Pengaturan (Fariz 2027-01-01): tidak ditampilkan di Akun. */
  apply(document.body);
  if(lang!=="id"){
   var mo=new MutationObserver(function(muts){
