@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>/* Anti kilasan desain lama (Fariz 2026-12-30): tema+mode APK sebelum paint pertama, body disembunyikan sampai header/menu/ikon final siap (DOMContentLoaded = script akhir halaman selesai), latar krem/gelap polos selama memuat. */(function(){var d=document.documentElement;d.classList.add("rg-muat");try{if(localStorage.getItem("religizzTema")==="gelap")d.dataset.tema="gelap";}catch(e){}if(window.ReligizzAndroid||/ReligizzApp\//.test(navigator.userAgent))d.classList.add("apk-religizz");d.classList.add("header-mockup"); var buka=function(){if(!d.classList.contains("rg-muat"))return;d.classList.remove("rg-muat");d.classList.add("rg-siap");};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(buka);});else buka();setTimeout(buka,250);})();</script><style id="rgAntiKilasan">html{background:#faf4e6}html[data-tema="gelap"]{background:#14110b}html.rg-muat body{opacity:1!important}html.rg-siap body{opacity:1}html.rg-muat main,html.rg-muat .hero{animation-play-state:paused!important}</style>
+<html data-tema="gelap" lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>/* Anti kilasan desain lama (Fariz 2026-12-30): tema+mode APK sebelum paint pertama, body disembunyikan sampai header/menu/ikon final siap (DOMContentLoaded = script akhir halaman selesai), latar krem/gelap polos selama memuat. */(function(){var d=document.documentElement;d.classList.add("rg-muat");try{if(localStorage.getItem("religizzTema")==="gelap")d.dataset.tema="gelap";}catch(e){}if(window.ReligizzAndroid||/ReligizzApp\//.test(navigator.userAgent))d.classList.add("apk-religizz");d.classList.add("header-mockup"); var buka=function(){if(!d.classList.contains("rg-muat"))return;d.classList.remove("rg-muat");d.classList.add("rg-siap");};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(buka);});else buka();setTimeout(buka,250);})();</script><style id="rgAntiKilasan">html{background:#faf4e6}html[data-tema="gelap"]{background:#14110b}html.rg-muat body{opacity:1!important}html.rg-siap body{opacity:1}html.rg-muat main,html.rg-muat .hero{animation-play-state:paused!important}</style>
 <title>Akun — Religizz</title>
 <meta name="theme-color" content="#faf4e6">
 <link rel="manifest" href="manifest.webmanifest">
@@ -176,7 +176,7 @@ html.ios-login #akDiag{display:block!important}
 #rgBahasaKartu .rg-bahasa-judul{font-size:1.04rem;white-space:nowrap}
 #rgBahasaKartu .rg-bahasa-sub{opacity:.65;font-size:.86rem;white-space:nowrap}
 #rgBahasaKartu button{flex:none;white-space:nowrap;padding:6px 2px!important;border:0!important;background:transparent!important;color:inherit!important;font:inherit;font-size:1rem;opacity:.85;cursor:pointer}
-</style></head>
+</style><style>body::before{display:none!important}</style></head>
 <body>
 <header>
 <div class="logo"><a href="./" aria-label="Beranda Religizz"><img id="logoImg" alt="Logo Religizz" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 80'%3E%3Cpath d='M40 8c4 10 18 14 18 28H22C22 22 36 18 40 8z' fill='%23d4a017'/%3E%3Crect x='18' y='38' width='44' height='30' rx='4' fill='%231e7a46'/%3E%3Crect x='34' y='48' width='12' height='20' rx='6' fill='%23fff7e0'/%3E%3Crect x='12' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Crect x='62' y='30' width='6' height='38' fill='%23b8860b'/%3E%3Ctext x='80' y='52' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%238a6508'%3EReligi%3Ctspan fill='%231e7a46'%3Ezz%3C/tspan%3E%3C/text%3E%3C/svg%3E" style="display:inline-block;height:64px;width:auto;max-width:250px;object-fit:contain;vertical-align:middle"></a></div>
@@ -254,5 +254,14 @@ html[data-tema="gelap"] .pg-btn.garis{color:#f6d365}html[data-tema="gelap"] .pg-
 <script src="ikon.js?v=20261230cepat1"></script>
 <script src="akun-bersama.js?v=20270101akunRapi1"></script>
 <script src="font-arab.js?v=20261230cepat1"></script>
-<script src="header-bersama.js?v=20270101berandaHeaderMenu1"></script>
-<script src="bahasa.js?v=20270101akunRapi1"></script><script src="pengaturan-bersama.js?v=20270101akunhalaman1"></script></body></html>
+<script src="header-bersama.js?v=20270101akunBawah1"></script>
+<script src="bahasa.js?v=20270101akunRapi1"></script><script src="pengaturan-bersama.js?v=20270101akunhalaman1"></script><style id="akunBawahBersih">/* Sisa bawah Akun dibersihkan (Fariz 2027-01-01): tidak ada ruang/bayangan di bawah panel */
+html body{padding-bottom:0!important;margin-bottom:0!important;background:#fffaf0}
+html[data-tema="gelap"] body{background:#18150e}
+main{padding-bottom:0!important;margin-bottom:0!important}
+.pg{margin-bottom:0!important;padding-bottom:0!important}
+#panelAkun{margin:0!important;padding:0!important}
+#panelAkun .ak-kotak{margin:0 auto!important}
+#panelAkun .ak-isi:last-child{padding-bottom:14px!important}
+#akStatus:empty,#akDiag:empty{display:none!important;margin:0!important;padding:0!important}
+</style><script>setTimeout(function(){window.scrollTo(0,document.body.scrollHeight);document.title="PAD="+getComputedStyle(document.body).paddingBottom+" H="+document.documentElement.scrollHeight+" Y="+window.scrollY;},1800)</script></body></html>

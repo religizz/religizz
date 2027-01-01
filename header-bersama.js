@@ -96,7 +96,7 @@ siap(function(){
     "header .hdr-aksi{margin-left:auto!important;gap:6px!important}"+
     "header .hdr-aksi button{width:38px!important;height:38px!important;font-size:1rem!important}"+
     "#btnPengaturan,#btnAgendaHdr,#btnKiblatHdr{display:none!important}"+
-    "body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}}"+
+    (diBeranda?"body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}":"body{padding-bottom:0!important}")+"}"+
     "#menuApung{display:none}"+
     "@media(max-width:760px){#menuApung{display:flex;flex-direction:column;align-items:center;position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:98;-webkit-tap-highlight-color:transparent}"+
     "#menuApung .ma-items{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:10px;visibility:hidden;pointer-events:none}"+
