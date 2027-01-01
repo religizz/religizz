@@ -175,26 +175,158 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
 <button id="btnPengaturan" type="button" aria-label="Adzan" title="Adzan"><img class="rg-ikon rg-3d" src="ikon3d/adzan.svg?v=20261231adzan1" alt="" decoding="async" style="width:26px;height:26px"></button>
 </div></header><script>/* Salam APK fade-in 5 detik sejak awal (Fariz 2026-12-30) */try{if(document.documentElement.classList.contains("apk-religizz")){var h=document.querySelector("header"),k=document.createElement("div");k.className="hdr-apk-kiri";k.appendChild(document.getElementById("btnAkun"));k.appendChild(document.getElementById("hdrSalam"));h.insertBefore(k,h.firstChild);}}catch(e){}</script>
 <main><style>
-.pg{max-width:680px;margin:0 auto}
-.pg-kembali{display:inline-flex;gap:8px;align-items:center;font-weight:800;color:#14532d;text-decoration:none;margin:4px 0 14px}
-.pg h1{margin:0 0 6px;color:#14532d;font-size:1.7rem}.pg .sub{opacity:.75;line-height:1.6;margin:0 0 18px}
-.pg-kartu{background:linear-gradient(165deg,#0b5c3f,#063d2b 60%,#04291d);color:#fff;border:1.5px solid #e8c96a;border-radius:24px;padding:8px 20px 14px;box-shadow:0 16px 40px rgba(6,61,43,.25)}
-.pg-kartu h2{font-size:1.15rem;margin:20px 0 6px;color:#fff}
-.pg-baris{display:flex;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:15px 2px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:transparent;color:#fff;font:inherit;font-size:1.03rem;text-align:left;text-decoration:none;cursor:pointer}
-.pg-baris:last-child{border-bottom:0}.pg-ikon{width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:1.15rem}
-.pg-teks{flex:1;min-width:0}.pg-teks small{display:block;opacity:.7;font-size:.86rem;margin-top:2px}.pg-panah{font-size:1.5rem;opacity:.7;flex:none}
-.pg-isi{background:rgba(255,255,255,.92);border:1.5px solid #ecd28a;border-radius:22px;padding:22px;line-height:1.7;box-shadow:0 10px 30px rgba(138,101,8,.10)}
-.pg-isi h2{color:#14532d;margin:18px 0 6px;font-size:1.1rem}.pg-isi h2:first-child{margin-top:0}
-.pg-btn{display:inline-flex;padding:13px 24px;border:0;border-radius:999px;background:linear-gradient(180deg,#19b26b,#0b8a4d);color:#fff;font-weight:800;text-decoration:none;cursor:pointer;font:inherit;margin:8px 8px 0 0}
-.pg-btn.garis{background:transparent;color:#14532d;border:1.5px solid #c9a227}
-.pg-status{margin-top:14px;color:#0b8a4d;font-weight:700}
-.pg-footer{text-align:center;opacity:.75;font-size:.9rem;line-height:1.7;margin-top:22px}
-.pg-pilihan{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.pg-pilihan button{padding:12px 20px;border-radius:999px;border:1.5px solid #c9a227;background:#fff;color:#14532d;font:inherit;font-weight:800;cursor:pointer}
-.pg-pilihan button.aktif{background:#0b8a4d;color:#fff;border-color:#0b8a4d}
-html[data-tema="gelap"] .pg-isi{background:#1d1910;color:#f3e5bb}html[data-tema="gelap"] .pg h1,html[data-tema="gelap"] .pg-kembali{color:#e8c96a}
-html[data-tema="gelap"] .pg-btn.garis{color:#f6d365}html[data-tema="gelap"] .pg-pilihan button{background:#262115;color:#f3e5bb}
-</style><div class="pg"><a class="pg-kembali" href="akun.html" style="font-size:1.7rem;margin:4px 0 18px">← Edit Profil</a><div class="pg-isi" style="text-align:center;padding:34px 22px"><div id="epAvatar" style="width:96px;height:96px;border-radius:50%;background:linear-gradient(165deg,#0b5c3f,#04291d);color:#fff;border:3px solid #e8c96a;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800">👤</div><h2 id="epNama" style="margin:18px 0 4px;font-size:1.35rem">Edit Profil</h2><p id="epSejak" style="margin:0;opacity:.75"></p><p style="margin:22px auto 0;max-width:420px;line-height:1.65;opacity:.85">Isi Edit Profil menyusul. Nanti di halaman ini kamu bisa mengubah profil akunmu.</p></div></div></main>
+/* Edit Profil seperti screenshot Fariz 2027-01-01: emerald gelap, semua fungsional */
+#ep{--ep-bg:#06382f;--ep-bg2:#052e33;--ep-kartu:rgba(255,255,255,.07);--ep-teks:#fff;--ep-redup:rgba(255,255,255,.62);--ep-hijau:#19b26b;background:linear-gradient(180deg,var(--ep-bg2) 0,var(--ep-bg) 180px,#06382f 100%);color:var(--ep-teks);min-height:100dvh;padding-bottom:110px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#ep .ep-sampul{position:relative;height:190px;background:linear-gradient(160deg,#0a4a3a,#06382f 55%,#04291d);background-size:cover;background-position:center}
+#ep .ep-atas{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;gap:12px}
+#ep .ep-kembali{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font-size:1.45rem;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#ep .ep-kembali .ep-panah{font-size:1.7rem;line-height:1}
+#ep #epBtnSampul{background:#fff;color:#10231b;border:0!important;border-radius:999px;padding:13px 24px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#ep .ep-foto-bungkus{display:flex;justify-content:center;margin-top:-86px;position:relative;z-index:2}
+#ep #epFoto{width:172px;height:172px;border-radius:50%;background:rgba(4,41,29,.55);border:2px solid rgba(255,255,255,.85)!important;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:0;position:relative}
+#ep #epFoto img{width:100%;height:100%;object-fit:cover;display:none}
+#ep #epFoto .ep-kamera{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+#ep #epFoto.ada-foto .ep-kamera{position:absolute;right:10px;bottom:10px;width:42px;height:42px;font-size:1.1rem;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#ep #epFoto.ada-foto img{display:block}
+#ep .ep-isi{padding:26px 22px 0;max-width:720px;margin:0 auto}
+#ep h2{color:#fff;font-size:1.55rem;margin:26px 0 18px}
+#ep h2:first-child{margin-top:6px}
+#ep label.ep-label{display:block;color:var(--ep-redup);font-size:1.02rem;margin:20px 0 10px}
+#ep .ep-kotak{position:relative;background:var(--ep-kartu);border:1.5px solid rgba(255,255,255,.16)!important;border-radius:20px;display:flex;align-items:center}
+#ep .ep-kotak input{flex:1;min-width:0;background:transparent;border:0!important;outline:0;color:#fff;font-size:1.12rem;padding:20px 18px;font-family:inherit}
+#ep .ep-kotak input::placeholder{color:rgba(255,255,255,.4)}
+#ep .ep-kotak input:disabled{color:rgba(255,255,255,.45)}
+#ep .ep-x{flex:none;width:34px;height:34px;margin-right:8px;border:0!important;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ep .ep-x[hidden]{display:none}
+#ep .ep-info{flex:none;width:30px;height:30px;margin-right:16px;border:0!important;border-radius:50%;background:rgba(255,255,255,.35);color:#06382f;font-weight:800;font-style:italic;font-family:Georgia,serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ep #epVerifikasi{display:inline-block;margin-top:14px;color:#2ee59d;font-size:1.05rem;font-weight:600;background:none;border:0!important;padding:0;cursor:pointer;font-family:inherit;text-align:left}
+#ep #epVerifikasi.sudah{color:var(--ep-redup);cursor:default}
+#ep .ep-sandi-baris{width:100%;text-align:left;cursor:pointer;color:#fff;font-family:inherit}
+#ep .ep-sandi-baris .ep-titik{flex:1;font-size:1.12rem;letter-spacing:3px;padding:20px 18px}
+#ep .ep-sandi-baris .ep-panah2{font-size:1.6rem;color:var(--ep-redup);padding-right:20px}
+#ep #epSandiPanel{margin-top:12px;background:var(--ep-kartu);border:1.5px solid rgba(255,255,255,.16)!important;border-radius:20px;padding:6px 16px 18px}
+#ep #epSandiPanel[hidden]{display:none}
+#ep .ep-mata{flex:none;width:38px;height:38px;margin-right:10px;border:0!important;border-radius:50%;background:transparent;font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ep .ep-tambah{flex:none;color:#2ee59d;font-weight:700;font-size:1.08rem;padding-right:6px}
+#ep .ep-catatan{color:rgba(255,255,255,.78);line-height:1.55;font-size:1.02rem;margin:16px 0 0}
+#ep .ep-jk{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#ep .ep-jk button{background:var(--ep-kartu);border:2px solid rgba(255,255,255,.14)!important;border-radius:22px;padding:22px 10px 18px;color:#fff;font-size:1.25rem;font-weight:600;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:14px}
+#ep .ep-jk button.aktif{border-color:#2ee59d!important;background:rgba(25,178,107,.18);box-shadow:0 0 0 2px rgba(46,229,157,.35)}
+#ep .ep-jk svg{width:104px;height:104px}
+#ep .ep-tertaut{display:flex;align-items:center;gap:16px;background:var(--ep-kartu);border:1.5px solid rgba(255,255,255,.16)!important;border-radius:20px;padding:20px 18px;font-size:1.15rem;width:100%;color:#fff;font-family:inherit;text-align:left;cursor:pointer}
+#ep .ep-tertaut .ep-g{width:30px;height:30px;flex:none}
+#ep .ep-tertaut .ep-teks{flex:1;min-width:0}
+#ep .ep-centang{flex:none;width:36px;height:36px;border-radius:50%;background:#12b76a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800}
+#ep .ep-perangkat{display:flex;align-items:center;gap:18px;background:var(--ep-kartu);border:1.5px solid rgba(255,255,255,.16)!important;border-radius:20px;padding:20px 18px;margin-bottom:12px}
+#ep .ep-perangkat .ep-minus{flex:none;width:38px;height:38px;border-radius:50%;background:#f1948a;color:#7b1d12;border:0!important;font-size:1.3rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ep .ep-perangkat b{display:block;font-size:1.22rem;font-weight:600}
+#ep .ep-perangkat small{color:var(--ep-redup);font-size:1rem}
+#ep .ep-hapus{display:block;width:100%;background:#f1948a;color:#2b0f0a;border:0!important;border-radius:999px;padding:19px;font-size:1.18rem;font-weight:600;cursor:pointer;font-family:inherit;margin-top:6px}
+#ep .ep-keluar{display:block;width:100%;background:rgba(255,255,255,.14);color:#fff;border:0!important;border-radius:999px;padding:19px;font-size:1.18rem;font-weight:600;cursor:pointer;font-family:inherit;margin-top:16px}
+#ep .ep-simpan-bungkus{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(6,56,47,0),#06382f 38%)}
+#ep #epSimpan{display:block;width:100%;max-width:676px;margin:0 auto;background:linear-gradient(180deg,#1ed07f,#12b76a);color:#052e1b;border:0!important;border-radius:999px;padding:20px;font-size:1.22rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+#ep #epSimpan:disabled{opacity:.55;cursor:default}
+#ep #epStatus{margin:20px 0 0;text-align:center;color:#2ee59d;font-weight:700;line-height:1.55;min-height:1.4em}
+#ep #epBelum{padding:60px 26px;text-align:center}
+#ep #epBelum a{display:inline-block;margin-top:18px;background:linear-gradient(180deg,#1ed07f,#12b76a);color:#052e1b;font-weight:800;text-decoration:none;padding:16px 34px;border-radius:999px}
+#ep .ep-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:22px}
+#ep .ep-modal[hidden]{display:none}
+#ep .ep-modal-kotak{background:#0a4536;color:#fff;border-radius:24px;padding:28px 24px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#ep .ep-modal-kotak h3{margin:0 0 12px;font-size:1.3rem;color:#fff}
+#ep .ep-modal-kotak p{line-height:1.6;color:rgba(255,255,255,.85);margin:0 0 10px}
+#ep .ep-modal-aksi{display:flex;gap:12px;margin-top:20px}
+#ep .ep-modal-aksi button{flex:1;padding:15px;border-radius:999px;border:0!important;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit}
+#ep .ep-batal{background:rgba(255,255,255,.16);color:#fff}
+#ep .ep-ya{background:#f1948a;color:#2b0f0a}
+#ep input[type="date"]{color-scheme:dark}
+#ep input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.7}
+@media(max-width:430px){#ep .ep-kembali{font-size:1.28rem}#ep #epBtnSampul{padding:11px 18px;font-size:.98rem}#ep #epFoto{width:150px;height:150px}#ep .ep-foto-bungkus{margin-top:-75px}#ep .ep-sampul{height:170px}}
+</style>
+<div id="ep">
+  <div class="ep-sampul" id="epSampul">
+    <div class="ep-atas">
+      <a class="ep-kembali" href="akun.html"><span class="ep-panah">←</span> Edit Profil</a>
+      <button type="button" id="epBtnSampul">Gambar Sampul</button>
+    </div>
+  </div>
+  <div class="ep-foto-bungkus">
+    <button type="button" id="epFoto" aria-label="Ganti foto profil"><img id="epFotoImg" alt="Foto profil"><span class="ep-kamera">📷</span></button>
+  </div>
+  <input type="file" id="epFileSampul" accept="image/*" hidden>
+  <input type="file" id="epFileFoto" accept="image/*" hidden>
+
+  <div id="epBelum" hidden>
+    <h2 style="margin-top:0">Masuk dulu ya</h2>
+    <p class="ep-catatan">Edit Profil hanya untuk yang sudah masuk akun Religizz Pro.</p>
+    <a href="daftar-masuk.html">Masuk/Daftar</a>
+  </div>
+
+  <form class="ep-isi" id="epForm" autocomplete="off">
+    <h2>Perbarui Profil</h2>
+
+    <label class="ep-label" for="epNama">Nama</label>
+    <div class="ep-kotak"><input id="epNama" type="text" maxlength="80" placeholder="Nama kamu"><button type="button" class="ep-x" id="epNamaX" aria-label="Hapus nama" hidden>✕</button></div>
+
+    <label class="ep-label" for="epEmail">Email</label>
+    <div class="ep-kotak"><input id="epEmail" type="email" disabled><button type="button" class="ep-info" id="epEmailInfo" aria-label="Info email">i</button></div>
+    <button type="button" id="epVerifikasi">Verifikasi Email</button>
+
+    <label class="ep-label">Sandi</label>
+    <button type="button" class="ep-kotak ep-sandi-baris" id="epSandiBaris"><span class="ep-titik" id="epSandiTitik">••••••••••••••</span><span class="ep-panah2">›</span></button>
+    <div id="epSandiPanel" hidden>
+      <label class="ep-label" for="epSandiLama" id="epSandiLamaLabel">Sandi saat ini</label>
+      <div class="ep-kotak" id="epSandiLamaKotak"><input id="epSandiLama" type="password" autocomplete="current-password" placeholder="Sandi saat ini"><button type="button" class="ep-x" data-x="epSandiLama" aria-label="Hapus" hidden>✕</button><button type="button" class="ep-mata" data-mata="epSandiLama" aria-label="Lihat sandi">👁️</button></div>
+      <label class="ep-label" for="epSandiBaru" id="epSandiBaruLabel">Sandi baru</label>
+      <div class="ep-kotak"><input id="epSandiBaru" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter"><button type="button" class="ep-x" data-x="epSandiBaru" aria-label="Hapus" hidden>✕</button><button type="button" class="ep-mata" data-mata="epSandiBaru" aria-label="Lihat sandi">👁️</button></div>
+      <p class="ep-catatan" id="epSandiCatatan" style="font-size:.94rem"></p>
+    </div>
+
+    <label class="ep-label" for="epUltah">Ulang tahun</label>
+    <div class="ep-kotak"><input id="epUltah" type="date"><span class="ep-tambah" id="epUltahTambah">Tambahkan</span><button type="button" class="ep-info" id="epUltahInfo" aria-label="Info ulang tahun">i</button></div>
+    <p class="ep-catatan">Anda dapat mengonfirmasi dan menyimpan tanggal lahir Anda satu kali saja. Harap periksa dengan cermat.</p>
+
+    <label class="ep-label">Jenis Kelamin <button type="button" class="ep-info" id="epJkInfo" aria-label="Info jenis kelamin" style="margin:0 0 0 6px;vertical-align:middle;width:24px;height:24px;font-size:.85rem">i</button></label>
+    <div class="ep-jk">
+      <button type="button" id="epPria" aria-pressed="false">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="epBgP" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#bfeef2"/><stop offset="100%" stop-color="#5fb8c4"/></radialGradient><linearGradient id="epBajuP" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7ac74f"/><stop offset="100%" stop-color="#3e8e2f"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#epBgP)"/><path d="M22 118c4-24 20-34 38-34s34 10 38 34z" fill="url(#epBajuP)"/><path d="M52 86h16l-8 14z" fill="#2f6d23"/><rect x="57" y="88" width="6" height="26" rx="3" fill="#2f6d23"/><circle cx="60" cy="58" r="24" fill="#f6c9a8"/><path d="M36 52c0-16 10-26 24-26s24 10 24 26l-4 2c-12-5-28-5-40 0z" fill="#3a3f44"/><rect x="36" y="48" width="48" height="7" rx="3.5" fill="#22262a"/></svg>
+        Pria
+      </button>
+      <button type="button" id="epWanita" aria-pressed="false">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="epBgW" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#bfeef2"/><stop offset="100%" stop-color="#5fb8c4"/></radialGradient><linearGradient id="epHijabW" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8e063"/><stop offset="100%" stop-color="#56ab2f"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="url(#epBgW)"/><path d="M60 14c24 0 38 18 38 42 0 30 8 44 14 62H8c6-18 14-32 14-62 0-24 14-42 38-42z" fill="url(#epHijabW)"/><ellipse cx="60" cy="56" rx="21" ry="25" fill="#f6c9a8"/><path d="M39 52c2-16 10-24 21-24s19 8 21 24c-6-9-13-13-21-13s-15 4-21 13z" fill="#7ac74f"/></svg>
+        Wanita
+      </button>
+    </div>
+
+    <h2>Akun tertaut</h2>
+    <button type="button" class="ep-tertaut" id="epGoogle">
+      <svg class="ep-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      <span class="ep-teks" id="epGoogleTeks">Tautkan dengan Google</span>
+      <span class="ep-centang" id="epGoogleCentang" hidden>✓</span>
+    </button>
+
+    <h2>Perangkat-perangkat terhubung</h2>
+    <div id="epPerangkat"></div>
+
+    <h2>Others</h2>
+    <button type="button" class="ep-hapus" id="epHapus">Hapus akun Anda</button>
+    <button type="button" class="ep-keluar" id="epKeluar">Keluar</button>
+
+    <p id="epStatus" role="status"></p>
+    <div class="ep-simpan-bungkus"><button type="submit" id="epSimpan">Simpan Perubahan</button></div>
+  </form>
+
+  <div class="ep-modal" id="epModal" hidden>
+    <div class="ep-modal-kotak">
+      <h3 id="epModalJudul"></h3>
+      <p id="epModalIsi"></p>
+      <div class="ep-modal-aksi">
+        <button type="button" class="ep-batal" id="epModalBatal">Batal</button>
+        <button type="button" class="ep-ya" id="epModalYa">Ya, hapus</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
 <!-- menuBawahReligizz -->
 <style id="menuBawahCss">
 #menuBawah{display:none}
@@ -235,7 +367,309 @@ html[data-tema="gelap"] .pg-btn.garis{color:#f6d365}html[data-tema="gelap"] .pg-
 <!-- /menuBawahReligizz -->
 <!-- headerSeragam -->
 <script src="ikon.js?v=20261230cepat1"></script>
-<script src="akun-bersama.js?v=20270101akunProfil1"></script>
+<script src="akun-bersama.js?v=20270101editProfil1"></script>
 <script src="font-arab.js?v=20261230cepat1"></script>
 <script src="header-bersama.js?v=20270101akunBawah1"></script>
-<script src="bahasa.js?v=20270101akunTanpaBahasa1"></script><script src="pengaturan-bersama.js?v=20270101akunhalaman1"></script><script>(function(){function isi(){var p=window.__akunProfil;if(!p)return;document.getElementById("epNama").textContent=p.nama;document.getElementById("epAvatar").textContent=(p.nama||"R").charAt(0).toUpperCase();document.getElementById("epSejak").textContent=p.sejak?"Pengguna sejak "+p.sejak:"";}isi();document.addEventListener("religizz-akun",isi);setInterval(isi,1000);})();</script></body></html>
+<script src="bahasa.js?v=20270101akunTanpaBahasa1"></script><script src="pengaturan-bersama.js?v=20270101akunhalaman1"></script><script>(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+var status=$("epStatus");
+function pesan(t){status.textContent=t||"";if(t)status.scrollIntoView({behavior:"smooth",block:"nearest"});}
+var user=null,profil={},jenisKelamin="",fotoBaru=null,sampulBaru=null,ultahTersimpan="";
+var idPerangkat="";
+try{idPerangkat=localStorage.getItem("religizzIdPerangkat")||"";
+  if(!idPerangkat){idPerangkat="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    localStorage.setItem("religizzIdPerangkat",idPerangkat);}}catch(e){idPerangkat="p"+Date.now().toString(36);}
+function namaPerangkat(){
+  var ua=navigator.userAgent;
+  if(/ReligizzApp\//.test(ua)){
+    var m=ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/);
+    if(m&&m[1])return m[1].trim();
+    return "HP Android (aplikasi Religizz)";
+  }
+  if(/iPhone/.test(ua))return "iPhone";
+  if(/iPad/.test(ua))return "iPad";
+  var m2=ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build|\))/);
+  if(m2&&m2[1])return m2[1].trim();
+  if(/Windows/.test(ua))return "Komputer Windows";
+  if(/Macintosh/.test(ua))return "Mac";
+  return "Perangkat ini";
+}
+function punyaProvider(id){return !!(user&&user.providerData&&user.providerData.some(function(p){return p.providerId===id;}));}
+function refProfil(){return firebase.database().ref("users/"+user.uid+"/profil");}
+function galat(e){
+  var k=(e&&e.code)||"";
+  if(k.indexOf("wrong-password")>-1||k.indexOf("invalid-credential")>-1)return "Sandi saat ini salah. Coba lagi.";
+  if(k.indexOf("weak-password")>-1)return "Sandi baru minimal 6 karakter.";
+  if(k.indexOf("requires-recent-login")>-1)return "Demi keamanan, keluar lalu masuk lagi dulu, baru ulangi.";
+  if(k.indexOf("credential-already-in-use")>-1||k.indexOf("email-already-in-use")>-1)return "Akun Google/email itu sudah dipakai akun lain.";
+  if(k.indexOf("popup-closed")>-1||k.indexOf("cancelled-popup")>-1)return "Jendela Google ditutup sebelum selesai.";
+  if(k.indexOf("network")>-1)return "Koneksi bermasalah. Cek internet lalu coba lagi.";
+  return "Gagal: "+((e&&e.message)||e);
+}
+/* ✕ dan mata pada semua input */
+document.querySelectorAll("[data-x]").forEach(function(x){
+  var inp=$(x.getAttribute("data-x"));
+  inp.addEventListener("input",function(){x.hidden=!inp.value;});
+  x.onclick=function(){inp.value="";x.hidden=true;inp.focus();};
+});
+document.querySelectorAll("[data-mata]").forEach(function(m){
+  var inp=$(m.getAttribute("data-mata"));
+  m.onclick=function(){var lihat=inp.type==="password";inp.type=lihat?"text":"password";m.textContent=lihat?"🙈":"👁️";inp.focus();};
+});
+$("epNama").addEventListener("input",function(){$("epNamaX").hidden=!this.value;});
+$("epNamaX").onclick=function(){$("epNama").value="";this.hidden=true;$("epNama").focus();};
+
+/* Gambar: perkecil sebelum simpan ke akun (owner-only) */
+function bacaGambar(file,maks,cb){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){pesan("File itu bukan gambar.");return;}
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    var skala=Math.min(1,maks/Math.max(img.width,img.height));
+    var c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(img.width*skala));c.height=Math.max(1,Math.round(img.height*skala));
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    cb(c.toDataURL("image/jpeg",0.82));
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);pesan("Gambar tidak bisa dibaca.");};
+  img.src=url;
+}
+$("epBtnSampul").onclick=function(){$("epFileSampul").click();};
+$("epFoto").onclick=function(){$("epFileFoto").click();};
+$("epFileSampul").addEventListener("change",function(){
+  bacaGambar(this.files[0],1200,function(d){sampulBaru=d;tampilSampul(d);pesan("Gambar sampul dipilih. Ketuk Simpan Perubahan untuk menyimpan.");});
+  this.value="";});
+$("epFileFoto").addEventListener("change",function(){
+  bacaGambar(this.files[0],420,function(d){fotoBaru=d;tampilFoto(d);pesan("Foto profil dipilih. Ketuk Simpan Perubahan untuk menyimpan.");});
+  this.value="";});
+function tampilSampul(d){if(d)$("epSampul").style.backgroundImage="url("+d+")";}
+function tampilFoto(d){if(!d)return;$("epFotoImg").src=d;$("epFoto").classList.add("ada-foto");}
+
+/* Jenis kelamin */
+function pilihJk(v){
+  jenisKelamin=v;
+  $("epPria").classList.toggle("aktif",v==="pria");$("epPria").setAttribute("aria-pressed",v==="pria");
+  $("epWanita").classList.toggle("aktif",v==="wanita");$("epWanita").setAttribute("aria-pressed",v==="wanita");
+}
+$("epPria").onclick=function(){pilihJk("pria");};
+$("epWanita").onclick=function(){pilihJk("wanita");};
+$("epJkInfo").onclick=function(){pesan("Jenis kelamin membantu Religizz menyesuaikan tampilan profilmu.");};
+$("epEmailInfo").onclick=function(){pesan("Email adalah identitas akunmu dan tidak bisa diubah dari sini.");};
+$("epUltahInfo").onclick=function(){pesan("Tanggal lahir hanya bisa disimpan satu kali, jadi periksa dengan cermat sebelum Simpan Perubahan.");};
+$("epUltah").addEventListener("change",function(){$("epUltahTambah").textContent=this.value?"Terpilih":"Tambahkan";});
+
+/* Sandi */
+$("epSandiBaris").onclick=function(){
+  var p=$("epSandiPanel");p.hidden=!p.hidden;
+  if(!p.hidden)$("epSandiTitik").textContent="Ubah sandi";
+  else $("epSandiTitik").textContent="••••••••••••••";
+};
+function aturSandi(){
+  var adaPw=punyaProvider("password");
+  $("epSandiLamaLabel").hidden=!adaPw;$("epSandiLamaKotak").hidden=!adaPw;
+  $("epSandiBaruLabel").textContent=adaPw?"Sandi baru":"Buat sandi untuk akun ini";
+  $("epSandiCatatan").textContent=adaPw
+    ?"Isi sandi saat ini dan sandi baru, lalu ketuk Simpan Perubahan."
+    :"Akunmu masuk dengan Google. Isi sandi baru di sini kalau mau juga bisa masuk pakai email + sandi, lalu ketuk Simpan Perubahan.";
+}
+
+/* Verifikasi email */
+function aturVerifikasi(){
+  var b=$("epVerifikasi");
+  if(user&&user.emailVerified){b.textContent="Email sudah terverifikasi ✓";b.classList.add("sudah");}
+  else{b.textContent="Verifikasi Email";b.classList.remove("sudah");}
+}
+$("epVerifikasi").onclick=function(){
+  if(!user||user.emailVerified)return;
+  this.disabled=true;var b=this;
+  user.sendEmailVerification().then(function(){
+    pesan("📧 Email verifikasi terkirim ke "+user.email+". Buka email itu lalu ketuk tautannya.");
+  }).catch(function(e){pesan(galat(e));}).then(function(){b.disabled=false;});
+};
+
+/* Akun tertaut Google */
+function aturGoogle(){
+  var tertaut=punyaProvider("google.com");
+  $("epGoogleTeks").textContent=tertaut?"Tertaut dengan Google":"Tautkan dengan Google";
+  $("epGoogleCentang").hidden=!tertaut;
+}
+$("epGoogle").onclick=function(){
+  if(!user||punyaProvider("google.com"))return;
+  if(window.ReligizzAndroid||/ReligizzApp\//.test(navigator.userAgent)){
+    pesan("Menautkan Google dari dalam aplikasi belum bisa. Buka religizz.my.id di Chrome, masuk dengan email ini, lalu tautkan Google dari Edit Profil di sana.");
+    return;
+  }
+  var provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  user.linkWithPopup(provider).then(function(){
+    aturGoogle();pesan("✅ Akun Google berhasil ditautkan.");
+  }).catch(function(e){pesan(galat(e));});
+};
+
+/* Perangkat terhubung */
+function tampilPerangkat(daftar){
+  var wadah=$("epPerangkat");wadah.innerHTML="";
+  var kunci=Object.keys(daftar||{});
+  if(kunci.indexOf(idPerangkat)<0)kunci.unshift(idPerangkat);
+  kunci.sort(function(a,b){return (a===idPerangkat?-1:b===idPerangkat?1:0);});
+  kunci.forEach(function(k){
+    var d=(daftar&&daftar[k])||{};
+    var ini=k===idPerangkat;
+    var div=document.createElement("div");div.className="ep-perangkat";
+    var minus=document.createElement("button");minus.type="button";minus.className="ep-minus";
+    minus.textContent="−";minus.setAttribute("aria-label","Putuskan perangkat ini");
+    minus.onclick=function(){
+      if(ini){pesan("Ini perangkat yang sedang kamu pakai, jadi tidak diputuskan dari sini. Pakai tombol Keluar di bawah kalau mau keluar.");return;}
+      refProfil().child("perangkat/"+k).remove().then(function(){
+        pesan("Perangkat diputuskan dari akunmu.");muatProfil();
+      }).catch(function(e){pesan(galat(e));});
+    };
+    var teks=document.createElement("div");
+    var b=document.createElement("b");b.textContent=d.nama||(ini?namaPerangkat():"Perangkat lain");
+    var s=document.createElement("small");
+    s.textContent=ini?"Perangkat ini":(d.terakhir?"Terakhir aktif "+new Date(d.terakhir).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"Perangkat lain");
+    teks.appendChild(b);teks.appendChild(s);
+    div.appendChild(minus);div.appendChild(teks);wadah.appendChild(div);
+  });
+}
+
+/* Muat profil tersimpan */
+function muatProfil(){
+  return refProfil().once("value").then(function(snap){
+    profil=snap.val()||{};
+    if(profil.foto)tampilFoto(profil.foto);
+    if(profil.sampul)tampilSampul(profil.sampul);
+    if(profil.jenisKelamin)pilihJk(profil.jenisKelamin);
+    ultahTersimpan=profil.tanggalLahir||"";
+    if(ultahTersimpan){
+      $("epUltah").value=ultahTersimpan;$("epUltah").disabled=true;
+      $("epUltahTambah").textContent="Tersimpan";
+    }
+    tampilPerangkat(profil.perangkat||{});
+  });
+}
+function daftarkanPerangkat(){
+  var p={};p[idPerangkat]={nama:namaPerangkat(),terakhir:Date.now()};
+  return refProfil().child("perangkat").update(p).catch(function(){});
+}
+
+/* Simpan Perubahan */
+$("epForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!user){pesan("Masuk dulu ya.");return;}
+  var nama=$("epNama").value.trim();
+  if(!nama){pesan("Nama tidak boleh kosong.");$("epNama").focus();return;}
+  var ultah=$("epUltah").value;
+  if(ultah&&!ultahTersimpan){
+    var d=new Date(ultah+"T00:00:00");
+    if(isNaN(d)||d>new Date()){pesan("Tanggal lahir belum benar.");return;}
+  }
+  var btn=$("epSimpan");btn.disabled=true;btn.textContent="Menyimpan…";
+  var janji=Promise.resolve();
+  /* Sandi (bila panel dibuka dan diisi) */
+  var sandiBaru=$("epSandiBaru").value;
+  if(!$("epSandiPanel").hidden&&sandiBaru){
+    if(sandiBaru.length<6){btn.disabled=false;btn.textContent="Simpan Perubahan";pesan("Sandi baru minimal 6 karakter.");return;}
+    if(punyaProvider("password")){
+      var lama=$("epSandiLama").value;
+      if(!lama){btn.disabled=false;btn.textContent="Simpan Perubahan";pesan("Isi sandi saat ini dulu ya.");return;}
+      janji=janji.then(function(){
+        var kred=firebase.auth.EmailAuthProvider.credential(user.email,lama);
+        return user.reauthenticateWithCredential(kred);
+      }).then(function(){return user.updatePassword(sandiBaru);});
+    }else{
+      janji=janji.then(function(){
+        var kred=firebase.auth.EmailAuthProvider.credential(user.email,sandiBaru);
+        return user.linkWithCredential(kred);
+      });
+    }
+  }
+  janji.then(function(){
+    var ubah={nama:nama,updatedAt:Date.now()};
+    if(jenisKelamin)ubah.jenisKelamin=jenisKelamin;
+    if(fotoBaru)ubah.foto=fotoBaru;
+    if(sampulBaru)ubah.sampul=sampulBaru;
+    if(ultah&&!ultahTersimpan)ubah.tanggalLahir=ultah;
+    return Promise.all([
+      refProfil().update(ubah),
+      user.updateProfile({displayName:nama}).catch(function(){})
+    ]);
+  }).then(function(){
+    if(ultah&&!ultahTersimpan){
+      ultahTersimpan=ultah;$("epUltah").disabled=true;$("epUltahTambah").textContent="Tersimpan";
+    }
+    fotoBaru=null;sampulBaru=null;
+    $("epSandiLama").value="";$("epSandiBaru").value="";
+    document.querySelectorAll("[data-x]").forEach(function(x){x.hidden=true;});
+    aturSandi();
+    pesan("✅ Perubahan profil tersimpan ke akunmu.");
+  }).catch(function(err){
+    pesan(galat(err));
+  }).then(function(){btn.disabled=false;btn.textContent="Simpan Perubahan";});
+});
+
+/* Keluar */
+$("epKeluar").onclick=function(){
+  if(window.religizzKeluar)window.religizzKeluar();
+  setTimeout(function(){location.href="akun.html";},600);
+};
+
+/* Hapus akun */
+var modal=$("epModal");
+$("epHapus").onclick=function(){
+  $("epModalJudul").textContent="Hapus akun Anda?";
+  $("epModalIsi").textContent="Akun "+(user?user.email:"")+" beserta agenda sholat, penanda Quran, doa favorit, lokasi, dan profilmu akan dihapus permanen. Ini tidak bisa dibatalkan.";
+  modal.hidden=false;
+};
+$("epModalBatal").onclick=function(){modal.hidden=true;};
+modal.addEventListener("click",function(e){if(e.target===modal)modal.hidden=true;});
+$("epModalYa").onclick=function(){
+  if(!user)return;
+  var btn=this;btn.disabled=true;btn.textContent="Menghapus…";
+  function hapus(){
+    return firebase.database().ref("users/"+user.uid).remove()
+      .catch(function(){})
+      .then(function(){return user.delete();});
+  }
+  hapus().then(function(){
+    modal.hidden=true;
+    pesan("Akunmu sudah dihapus. Sampai jumpa lagi.");
+    setTimeout(function(){location.href="./";},900);
+  }).catch(function(e){
+    btn.disabled=false;btn.textContent="Ya, hapus";modal.hidden=true;
+    if((e&&e.code||"").indexOf("requires-recent-login")>-1)
+      pesan("Demi keamanan, keluar lalu masuk lagi dulu, baru hapus akun dari sini.");
+    else pesan(galat(e));
+  });
+};
+
+/* Tunggu login dari akun-bersama.js */
+var sudahMuat=false;
+function mulai(u){
+  if(sudahMuat&&user&&u&&user.uid===u.uid)return;
+  user=u;
+  if(!u){
+    $("epForm").hidden=true;$("epBelum").hidden=false;
+    return;
+  }
+  sudahMuat=true;
+  $("epForm").hidden=false;$("epBelum").hidden=true;
+  $("epNama").value=(u.displayName||"").trim();
+  $("epNamaX").hidden=!$("epNama").value;
+  $("epEmail").value=u.email||"";
+  if(u.photoURL)tampilFoto(u.photoURL);
+  aturVerifikasi();aturGoogle();aturSandi();
+  daftarkanPerangkat().then(muatProfil).catch(function(){});
+}
+var coba=0;
+var penunggu=setInterval(function(){
+  coba++;
+  if(window.firebase&&firebase.auth&&firebase.apps&&firebase.apps.length){
+    clearInterval(penunggu);
+    firebase.auth().onAuthStateChanged(mulai);
+  }else if(coba>100){clearInterval(penunggu);mulai(null);}
+},150);
+})();
+</script></body></html>
