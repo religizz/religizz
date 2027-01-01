@@ -13,6 +13,8 @@ var CONFIG={"apiKey": "AIzaSyDNIrnpUe_GAvkrS-jm2Vk01tlwcUENnTk", "authDomain": "
 var diApk=/ReligizzApp\//.test(navigator.userAgent);
 var diHalamanAkun=/akun\.html$/.test(location.pathname);
 var diHalamanMasuk=/daftar-masuk\.html$/.test(location.pathname);
+function simpanAsalMasuk(){try{if(!diHalamanMasuk)sessionStorage.setItem("religizzAsalMasuk",JSON.stringify({url:location.pathname.split("/").pop()+location.search||"./",t:Date.now()}));}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="daftar-masuk.html"]'):null;if(a)simpanAsalMasuk();},true);
 var menerapkanRemote=false,lokasiTerakhir="",refs=[];
 var data={quran:null,doaFavorit:{},masjidFavorit:{},pengaturan:null,lokasi:null};
 function $(id){return document.getElementById(id);}
@@ -165,7 +167,7 @@ $("akPasswordMata").onclick=function(){
   var inp=$("akPassword"),lihat=inp.type==="password";
   inp.type=lihat?"text":"password";this.textContent=lihat?"🙈":"👁️";inp.focus();
 };
-function buka(msg){if(kodePairing&&!diHalamanAkun){try{if(msg)sessionStorage.setItem("religizzAkunPesan",msg);}catch(e){}location.href="akun.html?loginPair="+kodePairing;return;}if(!diHalamanMasuk){try{if(msg)sessionStorage.setItem("religizzAkunPesan",msg);}catch(e){}location.href="daftar-masuk.html";return;}panel.hidden=false;if(msg){pesan(msg);var f=$("akForm");if(f)f.hidden=false;}
+function buka(msg){if(kodePairing&&!diHalamanAkun){try{if(msg)sessionStorage.setItem("religizzAkunPesan",msg);}catch(e){}location.href="akun.html?loginPair="+kodePairing;return;}if(!diHalamanMasuk){try{if(msg)sessionStorage.setItem("religizzAkunPesan",msg);}catch(e){}simpanAsalMasuk();location.href="daftar-masuk.html";return;}panel.hidden=false;if(msg){pesan(msg);var f=$("akForm");if(f)f.hidden=false;}
   tampilkanTahapTerakhir();
   try{if(fbSiap&&iosLayarUtama()&&!window.__uid&&ambilPairingTertunda()
     &&pairingKodeAktif!==ambilPairingTertunda().kode)
@@ -179,7 +181,7 @@ function wajibLogin(fitur){
   return false;
 }
 var btnAkun=$("btnAkun");if(btnAkun)btnAkun.onclick=function(){if(diHalamanAkun)window.scrollTo({top:0,behavior:"smooth"});else location.href="akun.html";};
-$("akTutup").onclick=function(){if(history.length>1)history.back();else location.href="./";};
+$("akTutup").onclick=function(){location.href="./";};
 function bagikanReligizz(judul,teks){
   var url="https://religizz.my.id/";
   if(navigator.share){navigator.share({title:judul,text:teks,url:url}).catch(function(){});return;}
@@ -189,12 +191,12 @@ function bagikanReligizz(judul,teks){
       function(){pesan("Bagikan link ini ya: "+url);});
   else pesan("Bagikan link ini ya: "+url);
 }
-$("akMasukDaftarBtn").onclick=function(){location.href="daftar-masuk.html";};
+$("akMasukDaftarBtn").onclick=function(){simpanAsalMasuk();location.href="daftar-masuk.html";};
 function infoPremium(){
   pesan(window.__uid
     ?"⭐ Religizz Pro: semua fitur lengkapnya gratis untuk akunmu, tidak ada pembayaran. Agenda, adzan, penanda Quran, doa favorit, dan lokasi tersinkron otomatis."
     :"⭐ Religizz Pro: semua fitur lengkapnya gratis, tidak ada pembayaran. Ketuk Masuk/Daftar supaya agenda, adzan, penanda Quran, doa favorit, dan lokasimu tersinkron.");
-  if(!window.__uid){if(diHalamanMasuk)$("akForm").hidden=false;else{try{sessionStorage.setItem("religizzAkunPesan","\u2B50 Religizz Pro: semua fitur lengkapnya gratis, tidak ada pembayaran. Masuk/Daftar supaya agenda, adzan, penanda Quran, doa favorit, dan lokasimu tersinkron.");}catch(e){}location.href="daftar-masuk.html";}}
+  if(!window.__uid){if(diHalamanMasuk)$("akForm").hidden=false;else{try{sessionStorage.setItem("religizzAkunPesan","\u2B50 Religizz Pro: semua fitur lengkapnya gratis, tidak ada pembayaran. Masuk/Daftar supaya agenda, adzan, penanda Quran, doa favorit, dan lokasimu tersinkron.");}catch(e){}simpanAsalMasuk();location.href="daftar-masuk.html";}}
 }
 $("akBadge").onclick=infoPremium;
 $("akPremium").onclick=infoPremium;
