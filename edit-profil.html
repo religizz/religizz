@@ -406,6 +406,7 @@ function galat(e){
   if(k.indexOf("credential-already-in-use")>-1||k.indexOf("email-already-in-use")>-1)return "Akun Google/email itu sudah dipakai akun lain.";
   if(k.indexOf("popup-closed")>-1||k.indexOf("cancelled-popup")>-1)return "Jendela Google ditutup sebelum selesai.";
   if(k.indexOf("network")>-1)return "Koneksi bermasalah. Cek internet lalu coba lagi.";
+  if(k.indexOf("PERMISSION_DENIED")>-1||/permission denied/i.test((e&&e.message)||""))return "Simpan ditolak server. Tutup-buka aplikasi saat online lalu coba lagi; kalau masih gagal, kabari ya.";
   return "Gagal: "+((e&&e.message)||e);
 }
 /* ✕ dan mata pada semua input */
@@ -552,7 +553,7 @@ function muatProfil(){
   });
 }
 function daftarkanPerangkat(){
-  var p={};p[idPerangkat]={nama:namaPerangkat(),terakhir:Date.now()};
+  var p={};p[idPerangkat]={nama:namaPerangkat().slice(0,80),terakhir:Date.now()};
   return refProfil().child("perangkat").update(p).catch(function(){});
 }
 
