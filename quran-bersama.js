@@ -79,7 +79,48 @@ async function unduhQuranOffline(){
 }
 const ALIAS_SURAH={1:"alfatihah fatihah",2:"albaqarah baqarah",3:"aliimran imran",18:"alkahfi kahfi",19:"maryam",36:"yasin yasiin",55:"arrahman rahman",56:"alwaqiah waqiah",67:"almulk mulk",78:"annaba naba",97:"alqadr qadr lailatulqadar",105:"alfil fil",108:"alkautsar kautsar",112:"alikhlas ikhlas",113:"alfalaq falaq",114:"annas nas"};
 const normSurah=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+/* Terbaru: surat yang baru dibaca (Fariz 2027-01-01), tersimpan lokal,
+   terbaru paling depan, tanpa dobel, maks 10. */
+function ambilTerbaru(){try{const v=JSON.parse(localStorage.getItem("religizzQuranTerbaru")||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
+function catatTerbaru(no,nama,ayat){
+  try{
+    let list=ambilTerbaru().filter(x=>x&&x.no!==no);
+    list.unshift({no:no,nama:nama,ayat:ayat||1,waktu:Date.now()});
+    localStorage.setItem("religizzQuranTerbaru",JSON.stringify(list.slice(0,10)));
+  }catch(e){}
+}
+function paintTerbaru(){
+  const box=$("quranTerbaru");if(!box)return;
+  const list=ambilTerbaru();
+  if(!list.length){box.innerHTML='<p class="note" style="margin:6px 0 0">Belum ada surat yang dibaca. Surat yang kamu buka akan muncul di sini.</p>';return;}
+  box.innerHTML='<div class="terbaru-geser">'+list.map(x=>{
+    const s=daftarSurah.find(y=>y.number===x.no);
+    const nama=x.nama||(s?(s.namaIndo||s.englishName):("Surat "+x.no));
+    return '<a class="terbaru-item" href="surat.html?no='+x.no+(x.ayat&&x.ayat>1?'&ayat='+x.ayat:'')+'"><span class="surah-no">'+x.no+'</span><span class="surah-info"><b>'+esc(nama)+'</b><small>'+(x.ayat&&x.ayat>1?'Ayat '+x.ayat:'Mulai dari awal')+'</small></span></a>';
+  }).join("")+'</div>';
+}
+/* Awal tiap juz (surat:ayat) standar mushaf Madinah */
+const AWAL_JUZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+let filterDaftarQuran="surat";
+function namaSuratNo(no){const s=daftarSurah.find(x=>x.number===no);return s?(s.namaIndo||s.englishName):("Surat "+no);}
+function akhirJuz(i){
+  if(i>=29)return[114,6];
+  let[no,ayat]=AWAL_JUZ[i+1];ayat--;
+  if(ayat<1){no--;const s=daftarSurah.find(x=>x.number===no);ayat=s?s.numberOfAyahs:1;}
+  return[no,ayat];
+}
+function paintJuz(q){
+  const nq=normSurah(q);
+  const kartu=AWAL_JUZ.map((awal,i)=>{
+    const akhir=akhirJuz(i);
+    const teks="juz"+(i+1)+" "+namaSuratNo(awal[0])+" "+namaSuratNo(akhir[0]);
+    if(nq&&!normSurah(teks).includes(nq)&&String(i+1)!==nq)return"";
+    return '<a class="surah-item" href="surat.html?no='+awal[0]+'&ayat='+awal[1]+'"><span class="surah-no">'+(i+1)+'</span><span class="surah-info"><b>Juz '+(i+1)+'</b><small>'+esc(namaSuratNo(awal[0]))+' ayat '+awal[1]+' – '+esc(namaSuratNo(akhir[0]))+' ayat '+akhir[1]+'</small></span><span class="surah-arab">الجزء '+(i+1)+'</span></a>';
+  }).join("");
+  $("surahList").innerHTML=kartu||'<p class="note">Juz tidak ditemukan.</p>';
+}
 function paintSurah(q){
+  if(filterDaftarQuran==="juz"){paintJuz(q);return;}
   const nq=normSurah(q);
   const list=daftarSurah.filter(s=>!nq||normSurah(s.englishName).includes(nq)||normSurah(s.namaIndo).includes(nq)||normSurah(s.artiIndo).includes(nq)||normSurah(s.englishNameTranslation).includes(nq)||(ALIAS_SURAH[s.number]||"").split(" ").some(a=>a.includes(nq))||String(s.number)===nq);
   $("surahList").innerHTML=list.map(s=>'<a class="surah-item" href="surat.html?no='+s.number+'"><span class="surah-no">'+s.number+'</span><span class="surah-info"><b>'+esc(s.namaIndo||s.englishName)+'</b><small>'+esc(s.artiIndo||s.englishNameTranslation)+' · '+s.numberOfAyahs+' ayat · '+(s.revelationType==="Meccan"?"Makkiyah":"Madaniyah")+'</small></span><span class="surah-arab">'+esc(s.name)+'</span></a>').join("")||'<p class="note">Surah tidak ditemukan.</p>';
@@ -110,9 +151,10 @@ async function bukaSurah(no,keAyat){
     surahAktif={no:arab.number,nama:infoIndo.namaIndo||arab.englishName,namaArab:arab.name,artiNama:infoIndo.artiIndo||arab.englishNameTranslation,turun:arab.revelationType,jumlah:arab.numberOfAyahs,
       halaman:(arab.ayahs[arab.ayahs.length-1].page-arab.ayahs[0].page+1),
       ayat:arab.ayahs.map((a,i)=>({no:a.numberInSurah,global:a.number,juz:a.juz,halaman:a.page,arab:bersihArab(a.text),latin:latin.ayahs[i].text,arti:arti.ayahs[i].text}))};
+    catatTerbaru(arab.number,surahAktif.nama,keAyat||1);
     const penanda=ambilPenanda();
     $("quranIsi").innerHTML=""
-     +'<div id="pemutarSurat"><div class="baris-nama-pemutar"><span id="namaSuratPemutar">'+arab.number+'. '+esc(surahAktif.nama)+'</span></div>'
+     +'<div id="pemutarSurat"><button type="button" id="btnTutupPemutar" aria-label="Tutup media player" title="Tutup media player">✕</button><div class="baris-nama-pemutar"><span id="namaSuratPemutar">'+arab.number+'. '+esc(surahAktif.nama)+'</span></div>'
      +'<div class="baris-status-pemutar"><span id="statusPemutar">Putar</span><span id="infoAyatDiputar">'+arab.numberOfAyahs+' ayat · Mishary Alafasy</span></div>'
      +'<span class="bar-ayat"><span id="isiBarAyat" style="display:block"></span></span>'
      +'<div class="baris-tombol-pemutar"><button type="button" id="btnAyatSebelum" class="btn-nav-ayat" disabled aria-label="Ayat sebelumnya" title="Ayat sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM20 5.8v12.4c0 .9-1 1.5-1.8 1L9.6 12.9a1.15 1.15 0 0 1 0-1.8l8.6-6.3c.8-.5 1.8.1 1.8 1z"/></svg></button>'
@@ -166,6 +208,7 @@ async function bukaSurah(no,keAyat){
         latar.classList.add("buka");sheet.classList.add("buka");
       };
     });
+    $("btnTutupPemutar").onclick=()=>{hentikanPutarSurat();document.body.classList.add("sembunyi-pemutar");const v=$("atasSuara");if(v){v.classList.remove("aktif");v.setAttribute("aria-pressed","false");}};
     $("btnPutarSurat").onclick=togglePutarSurat;
     $("btnAyatSebelum").onclick=()=>{if(putarSuratState)mainkanAyatSurat(Math.max(0,putarSuratState.idx-1),true);};
     $("btnAyatBerikut").onclick=()=>{if(putarSuratState)mainkanAyatSurat(putarSuratState.idx+1,true);};
@@ -670,8 +713,14 @@ document.addEventListener("religizz-akun",()=>{paintPenandaBanner();segarkanLabe
   if($("surahList")){
     const cari=$("cariSurah");
     if(cari)cari.oninput=e=>paintSurah(e.target.value.trim().toLowerCase());
+    const fSurat=$("filterPerSurat"),fJuz=$("filterPerJuz");
+    const pakaiFilter=m=>{filterDaftarQuran=m;if(fSurat){fSurat.classList.toggle("aktif",m==="surat");fSurat.setAttribute("aria-pressed",m==="surat"?"true":"false");}if(fJuz){fJuz.classList.toggle("aktif",m==="juz");fJuz.setAttribute("aria-pressed",m==="juz"?"true":"false");}paintSurah(cari?cari.value:"");};
+    if(fSurat)fSurat.onclick=()=>pakaiFilter("surat");
+    if(fJuz)fJuz.onclick=()=>pakaiFilter("juz");
+    paintTerbaru();
     paintPenandaBanner();
     await muatDaftarSurah();
+    paintTerbaru();
     paintPenandaBanner();
     unduhQuranOffline();
   }
