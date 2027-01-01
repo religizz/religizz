@@ -11,6 +11,7 @@
 if(window.ReligizzAkun)return;
 var CONFIG={"apiKey": "AIzaSyDNIrnpUe_GAvkrS-jm2Vk01tlwcUENnTk", "authDomain": "religizz.firebaseapp.com", "databaseURL": "https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app", "projectId": "religizz", "storageBucket": "religizz.firebasestorage.app", "messagingSenderId": "525199010299", "appId": "1:525199010299:web:dce3d0a166ee8a2596c35e"};
 var diApk=/ReligizzApp\//.test(navigator.userAgent);
+var diHalamanAkun=/akun\.html$/.test(location.pathname);
 var menerapkanRemote=false,lokasiTerakhir="",refs=[];
 var data={quran:null,doaFavorit:{},masjidFavorit:{},pengaturan:null,lokasi:null};
 function $(id){return document.getElementById(id);}
@@ -21,10 +22,10 @@ function slug(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\
 /* ---------- Panel akun (identik semua halaman) ---------- */
 var panel=document.createElement("div");
 panel.id="panelAkun";panel.hidden=true;
-panel.setAttribute("style","position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:101;display:flex;align-items:center;justify-content:center;padding:18px");
+panel.setAttribute("style",diHalamanAkun?"display:block":"display:none");
 panel.innerHTML=
 '<style>#panelAkun[hidden]{display:none!important}'
-+'#panelAkun .ak-kotak{background:#fffaf0;color:#173d28;border:1.5px solid #e8c96a;border-radius:26px;max-width:430px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;max-height:92dvh;overflow:auto}'
++'#panelAkun .ak-kotak{background:#fffaf0;color:#173d28;border:1.5px solid #e8c96a;border-radius:26px;max-width:680px;width:100%;margin:0 auto;box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;max-height:92dvh;overflow:auto}'
 +'#panelAkun .ak-hero{background:linear-gradient(165deg,#0b5c3f,#063d2b 58%,#04291d);color:#fff;padding:18px 22px 26px;text-align:center;position:relative;border-bottom:3px solid #e8c96a}'
 +'#panelAkun .ak-atas{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}'
 +'#panelAkun .ak-atas button,#panelAkun .ak-atas a{width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:1.45rem;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0}'
@@ -53,7 +54,7 @@ panel.innerHTML=
 +'<div class="ak-kotak">'
 +'<div class="ak-hero">'
 +'<div class="ak-atas"><button type="button" id="akTutup" aria-label="Kembali">←</button>'
-+'<a href="pengaturan-adzan.html" aria-label="Adzan" title="Adzan">⚙️</a></div>'
++'<a href="pengaturan.html" aria-label="Pengaturan" title="Pengaturan">⚙️</a></div>'
 +'<div class="ak-avatar" id="akAvatar"><span id="akAvatarHuruf">👤</span></div>'
 +'<button type="button" class="ak-badge" id="akBadge">Upgrade Premium</button>'
 +'<p class="ak-komunitas" id="akTeksKomunitas">Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap</p>'
@@ -91,7 +92,8 @@ panel.innerHTML=
 +'<p id="akDiag" style="margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(201,162,39,.35);font-size:.78rem;line-height:1.5;opacity:.75"></p>'
 +'</div>'
 +'</div>';
-document.body.appendChild(panel);
+var wadahAkun=document.getElementById("akunHalaman");
+if(diHalamanAkun&&wadahAkun){panel.hidden=false;wadahAkun.appendChild(panel);}else document.body.appendChild(panel);
 var status=$("akStatus");
 function pesan(t){status.textContent=t||"";}
 /* Penanda versi + tahap pairing iPhone, terlihat di panel akun supaya
@@ -153,7 +155,7 @@ $("akPasswordMata").onclick=function(){
   var inp=$("akPassword"),lihat=inp.type==="password";
   inp.type=lihat?"text":"password";this.textContent=lihat?"🙈":"👁️";inp.focus();
 };
-function buka(msg){panel.hidden=false;if(msg){pesan(msg);var f=$("akForm");if(f)f.hidden=false;}
+function buka(msg){if(!diHalamanAkun){try{if(msg)sessionStorage.setItem("religizzAkunPesan",msg);}catch(e){}location.href="akun.html"+(kodePairing?"?loginPair="+kodePairing:"?masuk=1");return;}panel.hidden=false;if(msg){pesan(msg);var f=$("akForm");if(f)f.hidden=false;}
   tampilkanTahapTerakhir();
   try{if(fbSiap&&iosLayarUtama()&&!window.__uid&&ambilPairingTertunda()
     &&pairingKodeAktif!==ambilPairingTertunda().kode)
@@ -166,8 +168,8 @@ function wajibLogin(fitur){
   buka("🔐 Masuk dulu ya.");
   return false;
 }
-var btnAkun=$("btnAkun");if(btnAkun)btnAkun.onclick=function(){buka();};
-$("akTutup").onclick=function(){panel.hidden=true;};
+var btnAkun=$("btnAkun");if(btnAkun)btnAkun.onclick=function(){if(diHalamanAkun)window.scrollTo({top:0,behavior:"smooth"});else location.href="akun.html";};
+$("akTutup").onclick=function(){if(history.length>1)history.back();else location.href="./";};
 function bagikanReligizz(judul,teks){
   var url="https://religizz.my.id/";
   if(navigator.share){navigator.share({title:judul,text:teks,url:url}).catch(function(){});return;}
@@ -209,8 +211,8 @@ function segarkanHeroAkun(user){
   }
 }
 /* Pengaturan Adzan ada di menu bawah sebelah Agenda; tema tetap di header. */
-panel.addEventListener("click",function(e){if(e.target===panel)panel.hidden=true;});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")panel.hidden=true;});
+
+
 $("akPassword").addEventListener("keydown",function(e){if(e.key==="Enter")$("akMasuk").click();});
 $("akEmail").addEventListener("keydown",function(e){if(e.key==="Enter")$("akPassword").focus();});
 
@@ -836,6 +838,7 @@ fbJanji.then(function(fb){
       if(u&&window.__uid!==u.uid)mulaiSinkron(u);}catch(e){}});
 });
 
+if(diHalamanAkun){var qAkun=new URLSearchParams(location.search);var pesanAkun="";try{pesanAkun=sessionStorage.getItem("religizzAkunPesan")||"";sessionStorage.removeItem("religizzAkunPesan");}catch(e){}if(qAkun.get("masuk")==="1"||pesanAkun){$("akForm").hidden=false;if(pesanAkun)pesan(pesanAkun);}}
 tampilkanTahapTerakhir();
 window.ReligizzAkun={
   buka:buka,wajibLogin:wajibLogin,slug:slug,kunciMasjid:kunciMasjid,

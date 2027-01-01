@@ -163,7 +163,7 @@ function init(){
     dari Pengaturan Adzan; tombol globe header tetap). */
  (function kartuBahasaAkun(coba){
   if(document.getElementById("rgBahasaKartu"))return;
-  var panel=document.getElementById("panelAkun");
+  if(!/akun\.html$/.test(location.pathname))return;var panel=document.getElementById("panelAkun");
   var status=document.getElementById("akStatus");
   if(!panel||!status){if((coba||0)<50)setTimeout(function(){kartuBahasaAkun((coba||0)+1);},200);return;}
   var card=document.createElement("div");card.id="rgBahasaKartu";
