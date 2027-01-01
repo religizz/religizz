@@ -131,7 +131,7 @@ function paintJuz(q){
       const rentang=sebagian?("Ayat "+x.ayatMulai+"–"+x.ayatAkhir+" di juz ini"):(s.numberOfAyahs+" ayat");
       return '<a class="surah-item" href="surat.html?no='+s.number+(x.ayatMulai>1?'&ayat='+x.ayatMulai:'')+'"><span class="surah-no">'+s.number+'</span><span class="surah-info"><b>'+esc(s.namaIndo||s.englishName)+'</b><small>'+esc(s.artiIndo||s.englishNameTranslation)+' · '+rentang+' · '+(s.revelationType==="Meccan"?"Makkiyah":"Madaniyah")+'</small></span><span class="surah-arab">'+esc(s.name)+'</span></a>';
     }).join("");
-    return '<section class="juz-grup" aria-label="Juz '+(i+1)+'"><h3><span class="surah-no">'+(i+1)+'</span><span>Juz '+(i+1)+' <small>'+esc(namaSuratNo(awal[0]))+' ayat '+awal[1]+' – '+esc(namaSuratNo(akhir[0]))+' ayat '+akhir[1]+' · '+suratJuz.length+' surat</small></span><span class="surah-arab">الجزء '+(i+1)+'</span></h3><div class="juz-kartu">'+kartu+'</div></section>';
+    return '<section class="juz-grup" aria-label="Juz '+(i+1)+'"><h3>Juz '+(i+1)+'</h3><div class="juz-kartu">'+kartu+'</div></section>';
   }).join("");
   $("surahList").innerHTML=grup||'<p class="note">Juz tidak ditemukan.</p>';
 }
