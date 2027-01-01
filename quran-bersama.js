@@ -111,13 +111,29 @@ function akhirJuz(i){
 }
 function paintJuz(q){
   const nq=normSurah(q);
-  const kartu=AWAL_JUZ.map((awal,i)=>{
+  const grup=AWAL_JUZ.map((awal,i)=>{
     const akhir=akhirJuz(i);
-    const teks="juz"+(i+1)+" "+namaSuratNo(awal[0])+" "+namaSuratNo(akhir[0]);
-    if(nq&&!normSurah(teks).includes(nq)&&String(i+1)!==nq)return"";
-    return '<a class="surah-item" href="surat.html?no='+awal[0]+'&ayat='+awal[1]+'"><span class="surah-no">'+(i+1)+'</span><span class="surah-info"><b>Juz '+(i+1)+'</b><small>'+esc(namaSuratNo(awal[0]))+' ayat '+awal[1]+' – '+esc(namaSuratNo(akhir[0]))+' ayat '+akhir[1]+'</small></span><span class="surah-arab">الجزء '+(i+1)+'</span></a>';
+    /* Surat-surat yang termasuk juz ini: dari surat awal s.d. surat akhir,
+       dengan rentang ayatnya di dalam juz ini (Fariz 2027-01-01). */
+    const suratJuz=[];
+    for(let no=awal[0];no<=akhir[0];no++){
+      const s=daftarSurah.find(x=>x.number===no);if(!s)continue;
+      const ayatMulai=no===awal[0]?awal[1]:1;
+      const ayatAkhir=no===akhir[0]?akhir[1]:s.numberOfAyahs;
+      suratJuz.push({s:s,ayatMulai:ayatMulai,ayatAkhir:ayatAkhir});
+    }
+    const cocokJuz=!nq||("juz"+(i+1)).includes(nq)||String(i+1)===nq;
+    const cocokSurat=x=>!nq||normSurah(x.s.englishName).includes(nq)||normSurah(x.s.namaIndo).includes(nq)||normSurah(x.s.artiIndo).includes(nq)||(ALIAS_SURAH[x.s.number]||"").split(" ").some(a=>a.includes(nq))||String(x.s.number)===nq;
+    const tampil=cocokJuz?suratJuz:suratJuz.filter(cocokSurat);
+    if(!tampil.length)return"";
+    const kartu=tampil.map(x=>{
+      const s=x.s,sebagian=x.ayatMulai>1||x.ayatAkhir<s.numberOfAyahs;
+      const rentang=sebagian?("Ayat "+x.ayatMulai+"–"+x.ayatAkhir+" di juz ini"):(s.numberOfAyahs+" ayat");
+      return '<a class="surah-item" href="surat.html?no='+s.number+(x.ayatMulai>1?'&ayat='+x.ayatMulai:'')+'"><span class="surah-no">'+s.number+'</span><span class="surah-info"><b>'+esc(s.namaIndo||s.englishName)+'</b><small>'+esc(s.artiIndo||s.englishNameTranslation)+' · '+rentang+' · '+(s.revelationType==="Meccan"?"Makkiyah":"Madaniyah")+'</small></span><span class="surah-arab">'+esc(s.name)+'</span></a>';
+    }).join("");
+    return '<section class="juz-grup" aria-label="Juz '+(i+1)+'"><h3><span class="surah-no">'+(i+1)+'</span><span>Juz '+(i+1)+' <small>'+esc(namaSuratNo(awal[0]))+' ayat '+awal[1]+' – '+esc(namaSuratNo(akhir[0]))+' ayat '+akhir[1]+' · '+suratJuz.length+' surat</small></span><span class="surah-arab">الجزء '+(i+1)+'</span></h3><div class="juz-kartu">'+kartu+'</div></section>';
   }).join("");
-  $("surahList").innerHTML=kartu||'<p class="note">Juz tidak ditemukan.</p>';
+  $("surahList").innerHTML=grup||'<p class="note">Juz tidak ditemukan.</p>';
 }
 function paintSurah(q){
   if(filterDaftarQuran==="juz"){paintJuz(q);return;}
