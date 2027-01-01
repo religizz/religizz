@@ -145,7 +145,7 @@ siap(function(){
   /* Fungsi tombol di halaman tanpa panel: ke Beranda + buka panelnya */
   function ke(url){location.href=url;}
   var akun=document.getElementById("btnAkun"),pg=document.getElementById("btnPengaturan");
-  if(!document.getElementById("panelAkun"))akun.onclick=function(){ke("./?akun=1");};
+  akun.onclick=function(){ke("akun.html");};
   pg.onclick=function(){ke("pengaturan-adzan.html");};
   var ag=document.getElementById("btnAgendaHdr"),kb=document.getElementById("btnKiblatHdr");
   ag.onclick=function(){ke("agenda.html");};
@@ -430,7 +430,7 @@ siap(function(){
   }
   /* Tiba dari halaman lain: buka panel Akun/Pengaturan */
   var q=new URLSearchParams(location.search);
-  if(q.get("akun")==="1"&&document.getElementById("panelAkun"))setTimeout(function(){akun.click();},400);
+  if(q.get("akun")==="1")location.replace("akun.html");
   if(q.get("pengaturan")==="1")location.replace("pengaturan-adzan.html"); /* tautan lama */
 });
 
