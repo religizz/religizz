@@ -171,7 +171,7 @@ html[data-tema="gelap"] .filter-daftar button.aktif{background:linear-gradient(1
 /* Per Juz: grup juz + kartu surat-surat di dalamnya (Fariz 2027-01-01) */
 .juz-grup{grid-column:1/-1}
 .juz-grup h3{display:flex;align-items:center;gap:12px;margin:14px 0 12px;font-size:1.25rem;color:#14532d}
-.juz-grup h3 small{display:block;font-size:.82rem;font-weight:700;color:#8a6508;margin-top:2px}
+.juz-grup h3>span:nth-child(2){min-width:0}.juz-grup h3 small{display:block;font-size:.82rem;font-weight:700;color:#8a6508;margin-top:2px;overflow-wrap:break-word}
 .juz-grup h3 .surah-arab{margin-left:auto}
 .juz-kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 html[data-tema="gelap"] .juz-grup h3{color:#e8c96a}
