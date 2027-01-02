@@ -51,7 +51,7 @@ footer{text-align:center;padding:26px;color:#8a6508;font-weight:700}
 @media(max-width:760px){.ayat-tools{gap:6px}.ayat-tools button{min-width:46px;height:42px;padding:3px 5px;font-size:.92rem;border-radius:11px}.ayat-tools button small{font-size:.58rem}}
 .ayat.tanpa-latin-arti .latin,.ayat.tanpa-latin-arti .arti{display:none}
 .ayat-diputar{background:linear-gradient(135deg,#e7f6ec,#fff3cf);border-color:#1e7a46;box-shadow:0 8px 24px rgba(30,122,70,.18)}
-.ayat-diputar .nomor{background:#1e7a46}
+.ayat-diputar .nomor{background:#1e7a46;border-color:#1e7a46;color:#fff}
 .akhir-ayat{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.55em;height:1.55em;padding:0 .18em;margin:0 .12em;border:2px solid #b8860b;outline:1.5px solid #1e7a46;outline-offset:2px;border-radius:50%;background:radial-gradient(circle,#fff8e1 55%,#f3e3ae);color:#14532d;font-size:.52em;font-weight:800;line-height:1;direction:rtl}
 html[data-tema="gelap"] .akhir-ayat{background:radial-gradient(circle,#2e2712 55%,#14301f);color:#f3e3ae;border-color:#d4af37}
 #pemutarSurat{position:sticky;top:76px;z-index:55;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;background:rgba(255,253,245,.97);border:2px solid #1e7a46;border-radius:16px;padding:8px 10px;margin:12px 0 6px;box-shadow:0 10px 28px rgba(20,83,45,.22)}
@@ -69,7 +69,8 @@ html[data-tema="gelap"] .akhir-ayat{background:radial-gradient(circle,#2e2712 55
 @media(max-width:760px){#pemutarSurat{gap:8px;padding:8px}#pemutarSurat button{height:42px;padding:0 13px}#btnPutarSurat{min-width:88px}#btnStopSurat{width:42px;padding:0}}
 .arab{font-size:1.9rem;line-height:2.1;text-align:right;direction:rtl;font-family:'Traditional Arabic','Amiri',serif;color:#2c2408}
 .latin{color:#1e7a46;font-style:italic;margin-top:6px}.arti{color:#5c4a12;margin-top:4px}
-.nomor{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#d4a017;color:#fff;font-weight:800;align-items:center;justify-content:center}
+.nomor{display:inline-flex;min-width:30px;height:30px;padding:0 3px;border-radius:50%;background:transparent;border:2px solid #b8860b;color:#8a6508;font-weight:800;align-items:center;justify-content:center;box-sizing:border-box}
+html[data-tema="gelap"] .nomor{border-color:#d4af37;color:#e8c96a}
 .nav-surat{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .nav-surat a{flex:1;min-width:150px;text-decoration:none;text-align:center}
 @media(max-width:760px){.logo{font-size:1.65rem}#logoImg{height:50px!important;max-width:170px!important}.hdr-aksi{margin-left:auto}.hdr-aksi button{width:42px;height:42px}.arab{font-size:1.55rem}}
