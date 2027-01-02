@@ -931,6 +931,11 @@ fetch("https://religizz-default-rtdb.asia-southeast1.firebasedatabase.app/religi
 </div></div>
 <script>
 (function(){
+  /* Aplikasi Play Store (UA mengandung "PlayStore", mis.
+     "ReligizzApp/6.6 PlayStore" — tahan ganti versi): TIDAK PERNAH
+     ditawari unduh/update APK sideload; update lewat Play Store.
+     Web biasa + APK sideload tetap seperti sebelumnya. */
+  if(/PlayStore/i.test(navigator.userAgent||""))return;
   var VERSI_APK="6.6";
   /* Panjang tiap chunk base64 APK versi ini — update bersama
      VERSI_APK dan file religizz-apk-*.txt. Chunk gagal / tak utuh

@@ -239,6 +239,10 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
 #ep .ep-modal-aksi button{flex:1;padding:15px;border-radius:999px;border:0!important;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit}
 #ep .ep-batal{background:rgba(255,255,255,.16);color:#fff}
 #ep .ep-ya{background:#f1948a;color:#2b0f0a}
+#ep .ep-ya:disabled{opacity:.45;cursor:default}
+#ep .ep-modal-kotak ul{margin:0 0 12px;padding-left:20px;line-height:1.65;color:rgba(255,255,255,.88)}
+#ep .ep-modal .ep-kotak{margin-top:12px}
+#ep .ep-modal-catatan{font-size:.92rem}
 #ep input[type="date"]{color-scheme:dark}
 #ep input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.7}
 @media(max-width:430px){#ep .ep-kembali{font-size:1.28rem}#ep #epBtnSampul{padding:11px 18px;font-size:.98rem}#ep #epFoto{width:150px;height:150px}#ep .ep-foto-bungkus{margin-top:-75px}#ep .ep-sampul{height:170px}}
@@ -320,6 +324,16 @@ st.textContent+="@keyframes hdrSalamNaik{0%{opacity:0;transform:translateY(20px)
     <div class="ep-modal-kotak">
       <h3 id="epModalJudul"></h3>
       <p id="epModalIsi"></p>
+      <div id="epHapusAdminKotak" hidden>
+        <p class="ep-modal-catatan">⚠️ Ini akun <b>admin</b> Religizz. Untuk memastikan tidak terhapus tanpa sengaja, ketik <b>HAPUS</b> di bawah ini:</p>
+        <div class="ep-kotak"><input id="epHapusAdminKetik" type="text" autocomplete="off" placeholder="Ketik HAPUS"><button type="button" class="ep-x" data-x="epHapusAdminKetik" aria-label="Hapus" hidden>✕</button></div>
+      </div>
+      <div id="epHapusSandiKotak" hidden>
+        <p class="ep-modal-catatan">Demi keamanan, masukkan sandi akunmu untuk konfirmasi:</p>
+        <div class="ep-kotak"><input id="epHapusSandi" type="password" autocomplete="current-password" placeholder="Sandi akun"><button type="button" class="ep-x" data-x="epHapusSandi" aria-label="Hapus" hidden>✕</button><button type="button" class="ep-mata" data-mata="epHapusSandi" aria-label="Lihat sandi">👁️</button></div>
+      </div>
+      <p class="ep-modal-catatan" id="epHapusGoogleCatatan" hidden>Demi keamanan, kamu akan diminta masuk lagi dengan akun Google yang sama sebelum akun dihapus.</p>
+      <p class="ep-modal-catatan" id="epHapusStatus" role="status"></p>
       <div class="ep-modal-aksi">
         <button type="button" class="ep-batal" id="epModalBatal">Batal</button>
         <button type="button" class="ep-ya" id="epModalYa">Ya, hapus</button>
@@ -618,32 +632,131 @@ $("epKeluar").onclick=function(){
   setTimeout(function(){location.href="akun.html";},600);
 };
 
-/* Hapus akun */
+/* Hapus akun (syarat Play Store 2027-01-02).
+   Urutan aman: konfirmasi -> login ulang (reauth) DULU -> hapus data
+   users/{uid} -> hapus akun Auth. Data tidak disentuh sebelum reauth
+   berhasil, jadi requires-recent-login tidak meninggalkan akun tanpa
+   data; kegagalan hapus data membatalkan penghapusan akun. */
 var modal=$("epModal");
-$("epHapus").onclick=function(){
+var EMAIL_ADMIN="farizzen11@gmail.com";
+function hapusStatus(t){$("epHapusStatus").textContent=t||"";}
+function segarkanTombolHapus(){
+  var admin=user&&(user.email||"").toLowerCase()===EMAIL_ADMIN;
+  var ok=!admin||$("epHapusAdminKetik").value.trim()==="HAPUS";
+  $("epModalYa").disabled=!ok;
+}
+function bukaModalHapus(){
+  if(!user){pesan("Masuk dulu ya.");return;}
+  var admin=(user.email||"").toLowerCase()===EMAIL_ADMIN;
   $("epModalJudul").textContent="Hapus akun Anda?";
-  $("epModalIsi").textContent="Akun "+(user?user.email:"")+" beserta agenda sholat, penanda Quran, doa favorit, lokasi, dan profilmu akan dihapus permanen. Ini tidak bisa dibatalkan.";
+  $("epModalIsi").innerHTML="Akun <b></b> dan semua data tersinkronnya akan dihapus permanen dan tidak bisa dibatalkan:"
+    +"<ul><li>Akun login (email/Google) Religizz</li>"
+    +"<li>Agenda sholat</li>"
+    +"<li>Penanda Quran (terakhir dibaca &amp; penanda ayat)</li>"
+    +"<li>Doa favorit</li>"
+    +"<li>Pengaturan adzan</li>"
+    +"<li>Lokasi &amp; masjid favorit</li>"
+    +"<li>Profil (nama, foto, sampul, tanggal lahir, jenis kelamin, perangkat terhubung)</li></ul>"
+    +"Data di HP ini yang tidak tersinkron (jadwal &amp; adzan offline) tidak ikut terhapus.";
+  $("epModalIsi").querySelector("b").textContent=user.email||"";
+  $("epHapusAdminKotak").hidden=!admin;
+  $("epHapusAdminKetik").value="";
+  $("epHapusSandiKotak").hidden=!punyaProvider("password");
+  $("epHapusSandi").value="";
+  $("epHapusGoogleCatatan").hidden=punyaProvider("password")||!punyaProvider("google.com");
+  document.querySelectorAll("#epModal [data-x]").forEach(function(x){x.hidden=true;});
+  hapusStatus("");
+  var btn=$("epModalYa");btn.textContent="Ya, hapus";
+  segarkanTombolHapus();
   modal.hidden=false;
-};
+}
+$("epHapus").onclick=bukaModalHapus;
+$("epHapusAdminKetik").addEventListener("input",segarkanTombolHapus);
 $("epModalBatal").onclick=function(){modal.hidden=true;};
 modal.addEventListener("click",function(e){if(e.target===modal)modal.hidden=true;});
+
+/* Login ulang sesuai provider akun */
+function reauthHapus(){
+  if(punyaProvider("password")){
+    var sandi=$("epHapusSandi").value;
+    if(!sandi)return Promise.reject(new Error("Isi sandi akunmu dulu ya."));
+    var kred=firebase.auth.EmailAuthProvider.credential(user.email,sandi);
+    return user.reauthenticateWithCredential(kred);
+  }
+  if(punyaProvider("google.com")){
+    var diApk=/ReligizzApp\//.test(navigator.userAgent);
+    if(diApk&&window.ReligizzAndroid&&window.ReligizzAndroid.masukGoogle){
+      /* Bridge native: token Google masuk lewat __religizzGoogleToken;
+         selama reauth, token dipakai untuk reauthenticate (bukan
+         sign-in biasa) supaya akun tidak berganti. */
+      return new Promise(function(res,rej){
+        var asli=window.__religizzGoogleToken,gagalAsli=window.__religizzGoogleGagal;
+        var selesai=false;
+        var batas=setTimeout(function(){
+          if(selesai)return;selesai=true;
+          window.__religizzGoogleToken=asli;window.__religizzGoogleGagal=gagalAsli;
+          rej(new Error("Login ulang Google belum selesai. Coba lagi ya."));
+        },120000);
+        window.__religizzGoogleToken=function(idToken){
+          if(selesai)return;selesai=true;clearTimeout(batas);
+          window.__religizzGoogleToken=asli;window.__religizzGoogleGagal=gagalAsli;
+          var kred2=firebase.auth.GoogleAuthProvider.credential(idToken);
+          user.reauthenticateWithCredential(kred2).then(res,rej);
+        };
+        window.__religizzGoogleGagal=function(msg){
+          if(selesai)return;selesai=true;clearTimeout(batas);
+          window.__religizzGoogleToken=asli;window.__religizzGoogleGagal=gagalAsli;
+          rej(new Error(msg||"Login ulang Google gagal, coba lagi ya."));
+        };
+        hapusStatus("Membuka pemilih akun Google… pilih akun yang sama ("+(user.email||"")+").");
+        try{window.ReligizzAndroid.masukGoogle();}
+        catch(e){window.__religizzGoogleGagal("Login Google gagal dibuka: "+e.message);}
+      });
+    }
+    var provider=new firebase.auth.GoogleAuthProvider();
+    try{provider.setCustomParameters({login_hint:user.email||""});}catch(e){}
+    return user.reauthenticateWithPopup(provider);
+  }
+  return Promise.resolve(); /* provider lain: coba langsung */
+}
 $("epModalYa").onclick=function(){
   if(!user)return;
-  var btn=this;btn.disabled=true;btn.textContent="Menghapus…";
-  function hapus(){
-    return firebase.database().ref("users/"+user.uid).remove()
-      .catch(function(){})
-      .then(function(){return user.delete();});
-  }
-  hapus().then(function(){
+  var btn=this,uidHapus=user.uid,emailHapus=(user.email||"").toLowerCase();
+  btn.disabled=true;btn.textContent="Menghapus…";hapusStatus("");
+  reauthHapus()
+  .then(function(){
+    if(!user||user.uid!==uidHapus)
+      throw new Error("Akun yang masuk berubah, penghapusan dibatalkan demi keamanan.");
+    hapusStatus("Menghapus data tersinkron…");
+    return firebase.database().ref("users/"+uidHapus).remove();
+  })
+  .then(function(){
+    hapusStatus("Menghapus akun login…");
+    return user.delete();
+  })
+  .then(function(){
+    /* Bersihkan jejak akun ini di HP: "Lanjutkan sebagai" tidak boleh
+       menawarkan akun yang sudah dihapus. */
+    try{
+      var terakhir=JSON.parse(localStorage.getItem("religizzAkunTerakhir")||"null");
+      if(terakhir&&(terakhir.email||"").toLowerCase()===emailHapus)
+        localStorage.removeItem("religizzAkunTerakhir");
+    }catch(e){}
+    try{document.dispatchEvent(new Event("religizz:logout"));}catch(e){}
     modal.hidden=true;
-    pesan("Akunmu sudah dihapus. Sampai jumpa lagi.");
-    setTimeout(function(){location.href="./";},900);
-  }).catch(function(e){
-    btn.disabled=false;btn.textContent="Ya, hapus";modal.hidden=true;
-    if((e&&e.code||"").indexOf("requires-recent-login")>-1)
-      pesan("Demi keamanan, keluar lalu masuk lagi dulu, baru hapus akun dari sini.");
-    else pesan(galat(e));
+    pesan("✅ Akunmu beserta semua data tersinkronnya sudah dihapus permanen. Sampai jumpa lagi.");
+    setTimeout(function(){location.href="./";},1400);
+  })
+  .catch(function(e){
+    btn.textContent="Ya, hapus";segarkanTombolHapus();
+    var k=(e&&e.code)||"";
+    if(k.indexOf("user-mismatch")>-1)
+      hapusStatus("Akun Google yang dipilih berbeda dari akun yang sedang masuk. Penghapusan dibatalkan; coba lagi dan pilih "+(user?user.email:"akun yang sama")+".");
+    else if(k.indexOf("requires-recent-login")>-1)
+      hapusStatus("Demi keamanan, keluar lalu masuk lagi dulu, baru hapus akun dari sini. Data dan akunmu belum dihapus.");
+    else if(e&&e.message&&!/^Gagal:/.test(e.message)&&!k)
+      hapusStatus(e.message);
+    else hapusStatus(galat(e));
   });
 };
 
@@ -658,6 +771,13 @@ function mulai(u){
   }
   sudahMuat=true;
   $("epForm").hidden=false;$("epBelum").hidden=true;
+  /* Dari menu Hapus Akun di Pengaturan (edit-profil.html?hapus=1):
+     langsung buka pop-up konfirmasinya sekali. */
+  if(/[?&]hapus=1(&|$)/.test(location.search)&&!window.__epHapusDibuka){
+    window.__epHapusDibuka=true;
+    setTimeout(function(){bukaModalHapus();
+      $("epHapus").scrollIntoView({behavior:"smooth",block:"center"});},350);
+  }
   $("epNama").value=(u.displayName||"").trim();
   $("epNamaX").hidden=!$("epNama").value;
   $("epEmail").value=u.email||"";
