@@ -55,6 +55,67 @@ function jadwalKembaliSetelahLogin(){
     if(kembali)history.back();else location.replace(asal);
   },800);}
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="daftar-masuk.html"]'):null;if(a)simpanAsalMasuk();},true);
+
+/* ---------- Lanjutkan sebagai (Fariz 2027-01-02) ----------
+   Akun terakhir yang login disimpan di HP ini (nama/email/provider),
+   supaya sesudah logout / klik Masuk/Daftar muncul halaman
+   "Lanjutkan sebagai" seperti video. Password TIDAK pernah disimpan. */
+function akunTerakhir(){
+  try{var a=JSON.parse(localStorage.getItem("religizzAkunTerakhir")||"null");
+    return (a&&a.email)?a:null;}catch(e){return null;}
+}
+function simpanAkunTerakhir(user,profil){
+  if(!user||!user.email)return;
+  var providers=(user.providerData||[]).map(function(x){return x.providerId;});
+  var provider=providers.indexOf("google.com")>-1?"google.com":(providers[0]||"password");
+  var lama=akunTerakhir()||{};
+  var foto=(profil&&profil.foto)||user.photoURL||lama.foto||"";
+  if(foto&&foto.length>140000&&foto.indexOf("data:")===0)foto="";
+  try{localStorage.setItem("religizzAkunTerakhir",JSON.stringify({
+    nama:((profil&&profil.nama)||user.displayName||lama.nama||user.email).slice(0,80),
+    email:user.email,provider:provider,foto:foto,t:Date.now()}));}catch(e){}
+}
+var lsTimer=null,lsAdegan=0;
+function lsPutarAdegan(){
+  var kotak=$("lanjutSebagai");if(!kotak)return;
+  var adegan=kotak.querySelectorAll(".ls-adegan");
+  if(!adegan.length)return;
+  clearInterval(lsTimer);
+  lsTimer=setInterval(function(){
+    if(!document.documentElement.classList.contains("mode-lanjut"))return;
+    adegan[lsAdegan].classList.remove("aktif");
+    lsAdegan=(lsAdegan+1)%adegan.length;
+    adegan[lsAdegan].classList.add("aktif");
+    kotak.className="adegan-"+lsAdegan;
+  },3400);
+}
+function tampilLanjutSebagai(){
+  var a=akunTerakhir(),kotak=$("lanjutSebagai");
+  if(!a||!kotak||kodePairing)return false;
+  var logo=$("mdLogo"),ls=$("lsLogo");
+  if(logo&&ls&&!ls.src)ls.src=logo.src;
+  $("lsNama").textContent=a.nama||a.email;
+  $("lsEmail").textContent=a.email;
+  var av=$("lsAvatar");
+  if(a.foto){av.innerHTML="";var img=document.createElement("img");
+    img.alt="";img.src=a.foto;av.appendChild(img);}
+  else av.textContent=(a.nama||a.email).charAt(0).toUpperCase();
+  document.documentElement.classList.add("mode-lanjut");
+  lsPutarAdegan();
+  return true;
+}
+function sembunyiLanjutSebagai(){
+  document.documentElement.classList.remove("mode-lanjut");
+  clearInterval(lsTimer);
+}
+function metodeLainLanjut(){
+  var a=akunTerakhir();
+  sembunyiLanjutSebagai();
+  var f=$("akForm");if(f)f.hidden=false;
+  if(a&&a.email){var em=$("akEmail");em.value=a.email;
+    var x=$("akEmailX");if(x)x.hidden=false;}
+  setTimeout(function(){try{$("akPassword").focus();}catch(e){}},80);
+}
 var menerapkanRemote=false,lokasiTerakhir="",refs=[];
 var data={quran:null,doaFavorit:{},masjidFavorit:{},pengaturan:null,lokasi:null};
 function $(id){return document.getElementById(id);}
@@ -593,7 +654,7 @@ $("akGoogle").onclick=function(){
     return;
   }
   var provider=new firebase.auth.GoogleAuthProvider();
-  try{provider.setCustomParameters({prompt:"select_account"});}catch(e){}
+  try{provider.setCustomParameters(window.__lanjutEmail?{login_hint:window.__lanjutEmail}:{prompt:"select_account"});}catch(e){}
   if(googleMenggantung){googleMenggantung=false;googleRedirect(provider);return;}
   if(googleSedang)return;
   googleSedang=true;$("akGoogle").disabled=true;
@@ -644,9 +705,16 @@ $("akGoogle").onclick=function(){
 window.religizzKeluar=function(){
   /* Nama panggilan di header hilang seketika saat logout diklik */
   try{document.dispatchEvent(new Event("religizz:logout"));}catch(e){}
-  denganAuth(function(){keluarSengaja=true;auth().signOut().then(function(){
-    try{document.dispatchEvent(new Event("religizz:logout"));}catch(e){}
-    pesan("Sudah keluar. Adzan offline di HP ini tetap jalan seperti biasa.");});});
+  denganAuth(function(){
+    var u=null;try{u=auth().currentUser;}catch(e){}
+    if(u)simpanAkunTerakhir(u);
+    simpanAsalMasuk();
+    keluarSengaja=true;auth().signOut().then(function(){
+      try{document.dispatchEvent(new Event("religizz:logout"));}catch(e){}
+      /* Sesudah logout langsung ke halaman Lanjutkan sebagai */
+      if(diHalamanMasuk){tampilLanjutSebagai();}
+      else location.href="daftar-masuk.html?lanjut=1";
+    });});
 };
 
 /* ---------- Simpan per fitur (dipakai halaman) ---------- */
@@ -816,6 +884,8 @@ function mulaiSinkron(user){
     $("akBelum").hidden=false;$("akSudah").hidden=true;
   }else{$("akBelum").hidden=true;$("akSudah").hidden=false;}
   segarkanHeroAkun(user);
+  simpanAkunTerakhir(user);
+  sembunyiLanjutSebagai();
   var ba=$("btnAkun")||btnAkun;
   if(ba){ba.textContent="👤";ba.title="Akun: "+(user.email||"");ba.classList.add("aktif");}
   if(window.dengarSholat)window.dengarSholat();
@@ -826,7 +896,7 @@ function mulaiSinkron(user){
   var uidSaya=user.uid;
   ref.once("value").then(function(snap){
     if(window.__uid!==uidSaya)return;
-    var v=snap.val()||{};try{var _f=v.profil&&v.profil.foto;var _img=$("akAvatarFoto");if(_img&&_f){_img.src=_f;_img.style.display="block";$("akAvatarHuruf").style.display="none";}}catch(e){}
+    var v=snap.val()||{};try{if(v.profil)simpanAkunTerakhir(user,v.profil);}catch(e){}try{var _f=v.profil&&v.profil.foto;var _img=$("akAvatarFoto");if(_img&&_f){_img.src=_f;_img.style.display="block";$("akAvatarHuruf").style.display="none";}}catch(e){}
     if(!v.pengaturan){ /* login pertama: isi dari HP ini */
       var pg=null;
       try{if(window.ReligizzAndroid&&window.ReligizzAndroid.ambilPengaturan)
@@ -907,7 +977,30 @@ fbJanji.then(function(fb){
 });
 
 if(diHalamanAkun&&new URLSearchParams(location.search).get("masuk")==="1"){location.replace("daftar-masuk.html");}
-if(diHalamanMasuk){var pesanMasuk="";try{pesanMasuk=sessionStorage.getItem("religizzAkunPesan")||"";sessionStorage.removeItem("religizzAkunPesan");}catch(e){}$("akForm").hidden=false;if(pesanMasuk)pesan(pesanMasuk);setTimeout(function(){try{if(!window.__uid)$("akEmail").focus();}catch(e){}},80);}
+if(diHalamanMasuk){
+  var pesanMasuk="";try{pesanMasuk=sessionStorage.getItem("religizzAkunPesan")||"";sessionStorage.removeItem("religizzAkunPesan");}catch(e){}
+  $("akForm").hidden=false;if(pesanMasuk)pesan(pesanMasuk);
+  var _q=new URLSearchParams(location.search);
+  var _lanjut=_q.get("metode")!=="1"&&!kodePairing&&tampilLanjutSebagai();
+  if(!_lanjut){sembunyiLanjutSebagai();
+    setTimeout(function(){try{if(!window.__uid)$("akEmail").focus();}catch(e){}},80);}
+  var _lsAkun=$("lsAkun"),_lsMetode=$("lsMetodeLain"),_lsTanya=$("lsTanya"),_lsSilang=$("lsSilang");
+  if(_lsMetode)_lsMetode.onclick=metodeLainLanjut;
+  if(_lsTanya)_lsTanya.onclick=function(){var b=$("mdTanya");if(b)b.click();};
+  if(_lsSilang)_lsSilang.onclick=function(){var x=$("mdSilang");if(x)x.click();else location.href="akun.html";};
+  if(_lsAkun)_lsAkun.onclick=function(){
+    var a=akunTerakhir();if(!a){metodeLainLanjut();return;}
+    if(a.provider==="google.com"){
+      window.__lanjutEmail=a.email;
+      sembunyiLanjutSebagai();
+      var f=$("akForm");if(f)f.hidden=false;
+      $("akGoogle").click();
+    }else{
+      metodeLainLanjut();
+      pesan("Masukkan password untuk lanjut sebagai "+a.email+".");
+    }
+  };
+}
 tampilkanTahapTerakhir();
 window.ReligizzAkun={
   buka:buka,wajibLogin:wajibLogin,slug:slug,kunciMasjid:kunciMasjid,
