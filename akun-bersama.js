@@ -987,7 +987,13 @@ if(diHalamanMasuk){
   var _lsAkun=$("lsAkun"),_lsMetode=$("lsMetodeLain"),_lsTanya=$("lsTanya"),_lsSilang=$("lsSilang");
   if(_lsMetode)_lsMetode.onclick=metodeLainLanjut;
   if(_lsTanya)_lsTanya.onclick=function(){var b=$("mdTanya");if(b)b.click();};
-  if(_lsSilang)_lsSilang.onclick=function(){var x=$("mdSilang");if(x)x.click();else location.href="akun.html";};
+  /* X halaman Lanjutkan sebagai selalu ke Akun (Fariz 2027-01-02),
+     bukan ke menu asal; replace menghapus halaman ini dari riwayat. */
+  if(_lsSilang)_lsSilang.onclick=function(){
+    try{sessionStorage.removeItem("religizzAsalMasuk");
+      sessionStorage.removeItem("religizzLoginDiminta");}catch(e){}
+    location.replace("akun.html");
+  };
   if(_lsAkun)_lsAkun.onclick=function(){
     var a=akunTerakhir();if(!a){metodeLainLanjut();return;}
     if(a.provider==="google.com"){
