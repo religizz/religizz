@@ -106,7 +106,7 @@ panel.innerHTML=
 +'<div class="ak-kotak">'
 +'<div class="ak-hero">'
 +'<div class="ak-atas"><button type="button" id="akTutup" aria-label="Kembali">←</button>'
-+'<a href="pengaturan.html?v=20270101footer2" aria-label="Pengaturan" title="Pengaturan">⚙️</a></div>'
++'<a href="pengaturan.html?v=20270102editProfilLogin1" aria-label="Pengaturan" title="Pengaturan">⚙️</a></div>'
 +'<div class="ak-avatar" id="akAvatar"><img id="akAvatarFoto" alt="" style="display:none;width:100%;height:100%;object-fit:cover"><span id="akAvatarHuruf">👤</span></div>'
 +'<button type="button" class="ak-badge" id="akBadge">Upgrade Premium</button>'
 +'<p class="ak-komunitas" id="akTeksKomunitas">Bergabung dengan komunitas Muslim global<br>untuk akses ke fitur lengkap</p>'
